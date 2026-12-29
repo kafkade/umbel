@@ -23,6 +23,3 @@ DerivedData/
 *.pem
 *.provisionprofile
 *.mobileprovision
-
-# The brand hand-off patch for kafkade/brand (umbel#28); the kit itself is brand/.
-/umbel-brand-repo.patch
