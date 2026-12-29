@@ -38,8 +38,9 @@ From the maintainer, 2026-12-29:
   creating an account on a server and without sharing an iCloud account.
 
 Planta is a reference for what people expect, never a source of code, text, data or
-design. umbel's care data comes from open-licensed sources
-([#7](https://github.com/kafkade/umbel/issues/7)), never from scraping another app.
+design. umbel writes its own care data, crediting sources that are free to read, use
+and reference ([#7](https://github.com/kafkade/umbel/issues/7)), never scraped or copied
+from another app.
 
 ## What umbel does better
 
@@ -78,7 +79,7 @@ them into user stories and acceptance scenarios.
 | V1-4 | Each plant's interval learned from its history, within the library's limits; a fixed schedule can be pinned | [#12](https://github.com/kafkade/umbel/issues/12) |
 | V1-5 | Seasons: intervals follow daylight and dormancy, by a hemisphere the person chooses, never from location | [#13](https://github.com/kafkade/umbel/issues/13) |
 | V1-6 | A care log and photo timeline per plant | [#14](https://github.com/kafkade/umbel/issues/14) |
-| V1-7 | A small built-in care library from open-licensed sources, plus per-plant overrides that are never lost | [#15](https://github.com/kafkade/umbel/issues/15) |
+| V1-7 | A small built-in care library, written by umbel and crediting its sources, plus per-plant overrides that are never lost | [#15](https://github.com/kafkade/umbel/issues/15) |
 | V1-8 | Calm reminders: at most one local notification a day, only when something is due | [#16](https://github.com/kafkade/umbel/issues/16) |
 | V1-9 | No account and no network; everything encrypted at rest through kafkade-core | [#17](https://github.com/kafkade/umbel/issues/17) |
 
@@ -105,8 +106,11 @@ order: [roadmap.md](roadmap.md) and the roadmap issue
 
 Decided 2026-12-29: **both** a built-in library and the person's own edits, plus:
 
-- In-depth research into open-licensed sources of care data
-  ([#7](https://github.com/kafkade/umbel/issues/7)).
+- In-depth research into sources of care data
+  ([#7](https://github.com/kafkade/umbel/issues/7),
+  [docs/research](research/care-data-sources.md)). Sources must be free to read, use and
+  reference with proper attribution; they don't need an open licence. umbel writes the
+  values in its own words and credits each source.
 - People can request up-to-date care information for any plant from inside the app
   ([#43](https://github.com/kafkade/umbel/issues/43)).
 - The maintainer runs a pipeline of agent sessions that research those requests and
@@ -144,7 +148,9 @@ its own sync. umbel's side is milestone 1.1.
 | 2026-12-29 | Platforms: iPhone first, then iPad and Mac, plus a companion Apple Watch app |
 | 2026-12-29 | v1 is house plants only; the garden comes later (1.4) |
 | 2026-12-29 | Care adapts through check-ins, a learned rhythm and seasons; local weather for outdoor plants; Bluetooth soil sensors later |
-| 2026-12-29 | Care data: a built-in library and your own edits, open-licensed sources, in-app requests, and a reviewed agent pipeline |
+| 2026-12-29 | Care data: a built-in library and your own edits, in-app requests, and a reviewed agent pipeline |
+| 2026-12-29 | Care data sources don't need an open licence, but must be free to read, use and reference with proper attribution; umbel writes its own values and credits them ([#7](https://github.com/kafkade/umbel/issues/7)) |
+| 2026-12-29 | umbel's own care library is CC0, bundled in the app and works offline |
 | 2026-12-29 | Care for two without accounts or a shared iCloud account, through kafkade-core ([kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48)) |
 | 2026-12-29 | Optional AI only with the person's own key, off by default, later |
 | 2026-12-29 | Release plan: alpha 0.1.0, then 1.0, care for two, every device, the library, the garden; each issue labelled `spec` when it needs a Spec Kit feature and `semver:*` for its bump |
