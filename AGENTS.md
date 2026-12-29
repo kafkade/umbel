@@ -1,0 +1,203 @@
+# Agent instructions
+
+## Start here
+
+Read [PRODUCT.md](PRODUCT.md), then [docs/concept.md](docs/concept.md) (why umbel
+exists, what it does better, the v1 scope and the decisions log) and
+[docs/roadmap.md](docs/roadmap.md). Then open the roadmap issue
+([#55](https://github.com/kafkade/umbel/issues/55)): the order of work. Before a session
+ends with loose ends, open a handoff issue (loose ends as a checklist, and a prompt for
+the next session), put it first in the roadmap issue, and close the previous one. This
+file defines how agents work; keep it consistent with those documents when the
+maintainer approves a change. This is the only agent-instruction file; do not add
+tool-specific copies such as `.github/copilot-instructions.md`. `CLAUDE.md` exists only
+to import this file for Claude Code (`@AGENTS.md`); never add instructions to it.
+
+Do not turn a recommendation into a decision. Ask before resolving choices that
+materially affect scope, architecture, privacy, or how people's data is kept or shared.
+
+## Current state
+
+- Concept. No app code yet; the architecture
+  ([#2](https://github.com/kafkade/umbel/issues/2)) and data model
+  ([#3](https://github.com/kafkade/umbel/issues/3)) are open ADRs, and spec 001
+  ([#1](https://github.com/kafkade/umbel/issues/1)) isn't written yet.
+- **umbel** is lowercase everywhere: wordmark, display name, docs, and prose, even at
+  the start of a sentence. The endorsement line is **by kafkade**. Bundle identifier:
+  `com.kafkade.umbel`.
+- iPhone first, then iPad and Mac, with a companion Apple Watch app. House plants only
+  in v1; the garden comes later.
+
+## Product constraints
+
+1. **Care that listens, calmly.** Reminders adapt to what the person observes and to the
+   plant's history; they never nag. No streaks, guilt, or badges that count up. At most
+   one notification a day, and only when something is due.
+2. **Free, with no account.** No premium tier, upsell, in-app purchase, sign-up, or
+   umbel server. Every feature works for everyone.
+3. **Private by construction.** No analytics, crash reporting, ads, or third-party SDKs.
+   The person's data is never sold or shared with anyone. **All data is encrypted at
+   rest through kafkade-core**, photos included; don't build umbel's own encryption,
+   backup or sync. Until kafkade-core's encrypted storage lands, use only test data.
+   The alpha uses no network at all; any later network use (library updates, weather,
+   bring-your-own-key AI) is opt-in, sends nothing identifying, and is stated in the
+   privacy notice.
+4. **Your data stays yours.** Export in open, documented formats, backups, and deletion,
+   through kafkade-core. Sharing care between two people works across different Apple
+   accounts with no umbel account ([kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48)).
+5. **Calm, fluid design.** One Today list; done, snooze or skip in one gesture. Show
+   rendered mockups to the maintainer before building a screen. VoiceOver, Dynamic Type
+   and Reduce Motion from the start.
+6. **No copied code or data.** Planta and every other plant app are references for
+   behaviour only, never sources of code, text, care data, design, or assets, even where
+   a licence would allow it. Care data comes only from open-licensed sources, with
+   attribution. Write new code.
+7. **Apple-native.** SwiftUI and platform APIs first. Distributed through the App Store,
+   free.
+8. **Incremental delivery.** Build the requested slice end to end. No speculative
+   servers, sync, garden or AI features ahead of the roadmap.
+9. **Open source.** AGPL-3.0-only with the [names policy](TRADEMARKS.md). Outside code
+   isn't accepted yet. Keep code and docs public-ready; never commit personal data
+   (including real plant photos or a real plant list), secrets, or signing material.
+
+## Working on the maintainer's devices
+
+- UI tests run on their own simulator, never the one other kafkade apps' UI tests use;
+  check `ps` for another project's `xcodebuild` UI run before starting one.
+- Using the keyboard or mouse during a Mac UI test ends Automation Mode; such failures
+  aren't evidence of a bug.
+- Never use the maintainer's real plants, photos or history as test data.
+
+## Architecture boundaries
+
+Not decided. The architecture ADR ([#2](https://github.com/kafkade/umbel/issues/2))
+chooses between a SwiftUI app with a small pure Rust core and a Swift-only app, both on
+kafkade-core. Whatever it decides, care-schedule logic (intervals, check-ins, learning,
+seasons) stays pure and testable, and storage, backups and sync go through kafkade-core.
+
+## Spec-Driven Workflow
+
+umbel uses [Spec Kit](https://github.com/github/spec-kit) v1.5.0 with the kafkade
+preset (`presets/kafkade` in `kafkade/agentkit`, v1.4.0, with Spec Kit's Git extension),
+adopted 2026-12-29.
+`.specify/memory/constitution.md` points back to this file; this file stays
+authoritative. The Claude integration's skills in `.claude/skills/` serve both Claude
+Code and Copilot CLI.
+
+Choose the lightest layer that is safe:
+
+1. **Release contract:** there is no `docs/release-alpha.md` yet. Until there is,
+   requirements are cited by these IDs: **V1-1 to V1-9**, the table in
+   [docs/concept.md](docs/concept.md#v1-daily-care). The GitHub milestone is
+   "Alpha — v1: daily care". Scope changes need maintainer approval and matching
+   updates to the concept and the milestone.
+2. **Issue:** the default for one PR-sized change, with scope, requirement IDs, and
+   acceptance criteria. The feature form's "Needs a spec?" checklist lists the
+   triggers for layer 3; confirm it during triage.
+3. **Spec Kit feature** in `specs/NNN-short-name/`, created with `/speckit-specify`,
+   `/speckit-plan`, `/speckit-tasks`, and `/speckit-implement`. Required when a change
+   touches persisted data or formats (plants, care history, the care library and their
+   migrations); encryption, backup, sync or sharing; the network; adds a user journey;
+   spans several PRs; or has open decisions with real trade-offs. Issues that need one
+   carry the `spec` label.
+4. **ADR** in `docs/adr/` for lasting trade-offs found while planning; `Proposed`
+   until the maintainer accepts it.
+
+Run one Spec Kit command per maintainer request, then stop. The maintainer accepts the
+spec before planning and the plan before tasks, and separately authorizes
+implementation. Record an approval in an artifact's Approval table only when the
+maintainer states it. Optional `/speckit-clarify`, `/speckit-analyze`, and
+`/speckit-checklist` runs do not replace approval.
+
+Each Spec Kit feature lives on its own branch. `/speckit-specify` creates
+it through Spec Kit's Git extension, from the default branch, with the same
+`NNN-short-name` as its spec directory. Use `/speckit-kafkade-switch` to move
+between features: it stashes unfinished work under the branch's name,
+switches, fast-forwards, restores that branch's stash, and points
+`.specify/feature.json`, which Git ignores, at the branch's spec. The preset
+replaces the extension's auto-commit with `/speckit-git-commit`, which stages
+the work and proposes a commit without making it. Do not edit
+generated files under `.specify/` or `.claude/skills/` by hand; change the
+preset in agentkit and update it with `specify preset update`. Spec Kit's
+scripts need a Python with PyYAML: if a command reports that PyYAML is
+required, set `SPECKIT_PYTHON_EXECUTABLE` as the preset README describes
+rather than installing packages into the system Python.
+
+## Specs and releases
+
+A spec is not a release. Specs and issues add user-facing entries under `Unreleased`
+in `CHANGELOG.md` as they merge. The maintainer cuts a release when a milestone's
+tracking issue (label `release`) is done, or a build is worth installing; umbel has no
+release procedure beyond that yet. Every issue carries the bump it implies
+(`semver:major`, `semver:minor`, `semver:patch` or `semver:none`); choose the release's
+bump from what accumulated:
+
+- Before 1.0: features or incompatible changes bump the minor version; fixes-only
+  releases bump the patch.
+- From 1.0: Semantic Versioning, with incompatible changes as major.
+
+Release notes name the specs they include and call out persisted format changes that
+older builds can't read. The data schema version, once it exists, stays independent of
+the app version.
+
+## Git Policy
+
+**Agents never create a commit; the maintainer makes every one.** Within
+that rule, agents may:
+
+- read Git state, and `git fetch`;
+- stage with `git add`;
+- create and switch branches with `git switch`, `/speckit-specify`, and
+  `/speckit-kafkade-switch`;
+- `git stash push` with a message, and `git stash pop` or `git stash apply`;
+- update with `git pull --ff-only`;
+- push a feature branch the maintainer has committed to, with
+  `git push -u origin <branch>` the first time.
+
+Agents never commit or amend, merge, rebase, cherry-pick, revert, reset,
+restore or check out files over changes, clean, tag, drop or clear stashes,
+delete branches, force-push, or push the default branch. They don't create or
+change pull requests, issues, or milestones unless the maintainer asks.
+
+After each change, stage it and propose a commit as `/speckit-git-commit`
+describes: show the staged files and a ready `git commit -m '…'` command with
+a message in this repository's commit style, then stop. The maintainer
+reviews, edits, and runs it.
+
+Don't use Git worktrees: work in this folder, one feature branch at a time.
+
+## Pull requests and changelog
+
+- PR titles use conventional commits, with a scope when useful: `feat(care): …`,
+  `fix(plants): …`, `docs: …`, `test: …`, `refactor: …`, `chore: …`.
+- Fill every section of `.github/pull_request_template.md`.
+- Add user-facing changes under `## [Unreleased]` in `CHANGELOG.md`.
+
+## CI and branch protection
+
+Repository settings, labels, milestones, and branch protection are managed with
+OpenTofu in `kafkade/github-infra` (`repos/umbel/`). There is no CI yet
+([#4](https://github.com/kafkade/umbel/issues/4)): it will have child jobs and an
+aggregate **`CI Pass`**, required in github-infra only after it is proven. Renaming
+`CI Pass` later needs the matching github-infra change, or PRs are blocked. Always flag
+it. Workflows SHA-pin actions and use only the allowlist (`actions/checkout`); run tools
+as shell steps with locked versions. Node is pinned in `.node-version` and
+`package.json` (and later the workflow); change them together. `package.json` overrides
+`katex` to `^0.18.2` (a low-severity advisory below 0.18.2) because `markdownlint-cli2`
+reaches an older KaTeX through `micromark-extension-math`; remove the override once that
+package accepts a patched KaTeX.
+
+## ADRs
+
+Architecture decisions live in `docs/adr/NNNN-short-title.md` with a status
+(Proposed, Accepted, Superseded). Only the maintainer accepts an ADR.
+
+## Validate
+
+```sh
+npm ci --ignore-scripts --no-fund --no-audit
+npm run lint:markdown
+```
+
+App build and test commands arrive with the Xcode project
+([#5](https://github.com/kafkade/umbel/issues/5)).

@@ -1,0 +1,150 @@
+# umbel concept
+
+umbel is a free, open-source app for caring for house plants and home gardens, by
+kafkade. iPhone first, then iPad and Mac, with a companion Apple Watch app. This document
+records why umbel exists, what it does better than what's there today, the scope of the
+first version, and the decisions the maintainer has made. Order of work: the
+[roadmap](roadmap.md).
+
+Status: concept, 2026-12-29. Nothing about the data model or the tech stack is decided
+yet; those are the first ADRs ([#2](https://github.com/kafkade/umbel/issues/2),
+[#3](https://github.com/kafkade/umbel/issues/3)).
+
+## Why
+
+The maintainer looks after 15 to 20 house plants at any time, and shares their care with
+their husband. They have used Planta, the best-known plant-care app, and think it can be
+done much better.
+
+### What frustrates the maintainer about Planta
+
+From the maintainer, 2026-12-29:
+
+- **A paywall:** core features are locked behind a premium subscription.
+- **Watering schedules feel wrong or too rigid.**
+- **It doesn't learn from what you actually observe,** such as dry soil or droopy leaves.
+- **Snoozing or skipping a task is clumsy.**
+- **Weak outdoor and garden support:** beds, seasons, weather.
+- **No data export:** your data feels locked in.
+- **It needs an account and its cloud.**
+- **Slow, cluttered and full of upsells.**
+- **A poor iPad, Mac and Watch experience.**
+- **Hard to track history, photos or growth.**
+- In the maintainer's words: "The design of the app feels a little bit clunky. I would
+  like an app that is better designed, more fluid, has less clutter, and could help the
+  user to care for their plants."
+- **Sharing care is hard:** the maintainer wants to enrol their husband's phone so both
+  phones keep the same plants, settings and history in sync, without either of them
+  creating an account on a server and without sharing an iCloud account.
+
+Planta is a reference for what people expect, never a source of code, text, data or
+design. umbel's care data comes from open-licensed sources
+([#7](https://github.com/kafkade/umbel/issues/7)), never from scraping another app.
+
+## What umbel does better
+
+The pillars every feature answers to:
+
+1. **Everything free, no account.** No premium tier, no upsell, no sign-up.
+   AGPL-3.0-only.
+2. **Care that listens.** When a task is due, umbel asks "soil still damp?" and moves the
+   next date. Each plant's rhythm is learned from its history, and care follows the
+   seasons; later, the weather for outdoor plants, and optionally soil sensors.
+3. **Calm, fluid design.** One Today list. Done, snooze or skip in one gesture, with an
+   optional reason. No clutter, no streaks, no nagging.
+4. **Care for two, with no server.** Pair a second phone by scanning a QR code: both
+   phones stay in sync and show who did what, so no plant is watered twice. It works
+   across different Apple accounts and needs no umbel account
+   ([kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48)).
+5. **Your data stays yours.** Encrypted on the device; backups, export and deletion, all
+   through kafkade-core. Never sold or shared with anyone.
+6. **A history for every plant.** A care log, a photo timeline and growth over time.
+7. **Built for each Apple device.** A Watch that logs care with a tap, and iPad and Mac
+   layouts of their own, not a stretched phone screen.
+8. **Later: bring your own AI key.** Optional and off by default. Nothing is sent unless
+   the person asks, and they choose the provider.
+
+## v1: daily care
+
+The alpha's scope, umbel as the maintainer's daily care app for house plants on iPhone.
+Specs cite these IDs. Spec 001 ([#1](https://github.com/kafkade/umbel/issues/1)) turns
+them into user stories and acceptance scenarios.
+
+| ID | Requirement | Issue |
+| --- | --- | --- |
+| V1-1 | Plants with a name, photo, place (room) and an optional species; add, edit, archive | [#9](https://github.com/kafkade/umbel/issues/9) |
+| V1-2 | One Today list of due and overdue care; done, snooze or skip in one gesture, with an optional reason and undo | [#10](https://github.com/kafkade/umbel/issues/10) |
+| V1-3 | Check-ins (soil dry, still damp, droopy) that move the next date, explained and reversible | [#11](https://github.com/kafkade/umbel/issues/11) |
+| V1-4 | Each plant's interval learned from its history, within the library's limits; a fixed schedule can be pinned | [#12](https://github.com/kafkade/umbel/issues/12) |
+| V1-5 | Seasons: intervals follow daylight and dormancy, by a hemisphere the person chooses, never from location | [#13](https://github.com/kafkade/umbel/issues/13) |
+| V1-6 | A care log and photo timeline per plant | [#14](https://github.com/kafkade/umbel/issues/14) |
+| V1-7 | A small built-in care library from open-licensed sources, plus per-plant overrides that are never lost | [#15](https://github.com/kafkade/umbel/issues/15) |
+| V1-8 | Calm reminders: at most one local notification a day, only when something is due | [#16](https://github.com/kafkade/umbel/issues/16) |
+| V1-9 | No account and no network; everything encrypted at rest through kafkade-core | [#17](https://github.com/kafkade/umbel/issues/17) |
+
+Not in the alpha: the garden, own-device sync and care for two, the Watch, iPad and Mac
+layouts, library updates, AI.
+
+## Roadmap
+
+Each stage is a GitHub milestone with a tracking issue that cuts a release. Details and
+order: [roadmap.md](roadmap.md) and the roadmap issue
+[#55](https://github.com/kafkade/umbel/issues/55).
+
+| Stage | Release (type) | What ships |
+| --- | --- | --- |
+| Alpha — v1: daily care | 0.1.0 (minor, before 1.0) | V1-1 to V1-9 on the maintainer's iPhone |
+| 1.0 — public release | 1.0.0 (major) | The App Store; backups, export and deletion; first run; the website |
+| 1.1 — care for two | 1.1.0 (minor) | Own-device sync; one library shared by two people on different Apple accounts |
+| 1.2 — on every device | 1.2.0 (minor) | Apple Watch, widgets and Shortcuts, iPad and Mac |
+| 1.3 — the care library grows | 1.3.0 (minor) | Requests for care information, a reviewed enrichment pipeline, library updates |
+| 1.4 — the garden | 1.4.0 (minor) | Outdoor plants and beds, weather-aware care, sowing and harvest |
+| Later — beyond | minor each | Bring-your-own-key AI; Bluetooth soil sensors |
+
+## The care library
+
+Decided 2026-12-29: **both** a built-in library and the person's own edits, plus:
+
+- In-depth research into open-licensed sources of care data
+  ([#7](https://github.com/kafkade/umbel/issues/7)).
+- People can request up-to-date care information for any plant from inside the app
+  ([#43](https://github.com/kafkade/umbel/issues/43)).
+- The maintainer runs a pipeline of agent sessions that research those requests and
+  propose changes to the library, which the maintainer reviews and merges
+  ([#44](https://github.com/kafkade/umbel/issues/44)). Agents never commit.
+
+Open: the request channel. A prefilled GitHub issue is open and easy to review but needs
+a GitHub account; a prefilled email works for anyone but shares an email address with
+the maintainer. Library updates would be umbel's first network use: opt-in, from GitHub
+releases, with nothing identifying sent
+([#45](https://github.com/kafkade/umbel/issues/45)).
+
+## Care for two
+
+The maintainer's case: umbel on their iPhone with their settings, plants and history;
+their husband's iPhone enrolled so he can continue the care, with both phones always in
+sync, without either creating an account on a server and without sharing an iCloud
+account.
+
+kafkade-core's sync is designed for one person's devices, on one key and one iCloud
+account. Sharing between two Apple accounts needs a CloudKit share carrying only
+ciphertext, with the library key handed over in person by QR code. That is a kafkade-core
+design change, raised as
+[kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48); umbel doesn't build
+its own sync. umbel's side is milestone 1.1.
+
+## Decisions log
+
+| Date | Decision |
+| --- | --- |
+| 2026-12-28 | Name: **umbel**, lowercase everywhere, "by kafkade". Pending clearance ([#6](https://github.com/kafkade/umbel/issues/6)) |
+| 2026-12-28 | Mark: "12b, Uneven, bare": three uneven stalks; the newest bud is an ember dot with no ring, on a Leaf `#8FB573` tile ([brand guidelines](../brand/brand-guidelines.md)) |
+| 2026-12-28 | Free and open source: AGPL-3.0-only with the kafkade names policy |
+| 2026-12-29 | Privacy first: no account, no umbel server, the person's data never sold or shared; encrypted at rest through kafkade-core |
+| 2026-12-29 | Platforms: iPhone first, then iPad and Mac, plus a companion Apple Watch app |
+| 2026-12-29 | v1 is house plants only; the garden comes later (1.4) |
+| 2026-12-29 | Care adapts through check-ins, a learned rhythm and seasons; local weather for outdoor plants; Bluetooth soil sensors later |
+| 2026-12-29 | Care data: a built-in library and your own edits, open-licensed sources, in-app requests, and a reviewed agent pipeline |
+| 2026-12-29 | Care for two without accounts or a shared iCloud account, through kafkade-core ([kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48)) |
+| 2026-12-29 | Optional AI only with the person's own key, off by default, later |
+| 2026-12-29 | Release plan: alpha 0.1.0, then 1.0, care for two, every device, the library, the garden; each issue labelled `spec` when it needs a Spec Kit feature and `semver:*` for its bump |

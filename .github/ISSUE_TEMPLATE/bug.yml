@@ -1,0 +1,31 @@
+name: Bug report
+description: Something doesn't work, or a reminder or date is wrong.
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: data
+    attributes:
+      label: Did you lose or expose any data?
+      description: Plants, history or photos missing, or visible to someone you didn't share them with. If they were exposed, report it privately instead (see SECURITY.md).
+      options: ["No", "Yes, something is missing"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Device, OS version and umbel build
+      placeholder: iPhone 17, iOS 27.2, umbel 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Please don't attach photos or a full list of your own plants; describe only what's needed.

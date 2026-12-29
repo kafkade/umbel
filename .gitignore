@@ -1,0 +1,31 @@
+/target/
+/node_modules/
+/.env
+/.env.*
+/*.local.md
+**/__pycache__/
+.DS_Store
+xcuserdata/
+*.xcuserstate
+*.xcresult/
+DerivedData/
+.build/
+.swiftpm/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.p12
+*.p8
+*.pem
+*.provisionprofile
+*.mobileprovision
+
+# Brand hand-off files from the naming sessions: the kit is unpacked in brand/, the
+# patch belongs to kafkade/brand, and the banner is brand/social/.
+/umbel-brand-kit.zip
+/umbel-brand-repo.patch
+/umbel-banner.png
