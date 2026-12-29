@@ -50,8 +50,12 @@ materially affect scope, architecture, privacy, or how people's data is kept or 
    and Reduce Motion from the start.
 6. **No copied code or data.** Planta and every other plant app are references for
    behaviour only, never sources of code, text, care data, design, or assets, even where
-   a licence would allow it. Care data comes only from open-licensed sources, with
-   attribution. Write new code.
+   a licence would allow it. Care data comes from sources that are free to read, use and
+   reference (extension services, papers, open databases); they don't need an open
+   licence. umbel writes its own values in its own words and credits every source. It
+   never copies a source's text, tables or images, never extracts a database wholesale,
+   and never uses another plant app's data. umbel's own library is CC0 and ships inside
+   the app, so it works offline. Write new code.
 7. **Apple-native.** SwiftUI and platform APIs first. Distributed through the App Store,
    free.
 8. **Incremental delivery.** Build the requested slice end to end. No speculative

@@ -91,7 +91,7 @@ harvest log.
 | Accounts and servers | None. No umbel account, no kafkade server |
 | Data | The person's own: encrypted at rest, backups, export and deletion through kafkade-core; never sold or shared |
 | Sharing | Two people on different Apple accounts, through kafkade-core ([kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48)) |
-| Care data | A built-in open-licensed library, your own edits, in-app requests and a reviewed agent pipeline |
+| Care data | A built-in library written by umbel from sources free to read, use and reference, with attribution; your own edits, in-app requests and a reviewed agent pipeline |
 | AI | Later, optional, with the person's own key |
 | Code | No code copied from other projects |
 | Licence | AGPL-3.0-only with the kafkade names policy |

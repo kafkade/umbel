@@ -20,7 +20,7 @@
 - **Care that listens:** tell umbel the soil is still damp and it moves the next date.
   Each plant's rhythm is learned from its history and follows the seasons.
 - **A history for every plant:** a care log and a photo timeline.
-- **A care library** from open-licensed sources, which you can override for your plant.
+- **A care library** written from credited sources, which you can override for your plant.
 - **Calm reminders:** at most one a day, only when something is due.
 
 Later: care shared by two people on their own phones, with no account; the Apple Watch,
@@ -44,6 +44,7 @@ iPhone first; iPad, Mac and Apple Watch later. Distributed free through the App 
 | [PRODUCT.md](PRODUCT.md) | Users, purpose, positioning, principles |
 | [docs/concept.md](docs/concept.md) | Why umbel, what it does better, v1 scope, decisions |
 | [docs/roadmap.md](docs/roadmap.md) | Stages, releases and how issues are marked |
+| [docs/research/](docs/research/) | Care data sources and licences; the science of plant care |
 | [brand/brand-guidelines.md](brand/brand-guidelines.md) | The mark, colour, and assets |
 | [AGENTS.md](AGENTS.md) | How AI agents work in this repository |
 
