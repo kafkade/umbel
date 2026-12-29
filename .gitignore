@@ -23,9 +23,3 @@ DerivedData/
 *.pem
 *.provisionprofile
 *.mobileprovision
-
-# Brand hand-off files from the naming sessions: the kit is unpacked in brand/, the
-# patch belongs to kafkade/brand, and the banner is brand/social/.
-/umbel-brand-kit.zip
-/umbel-brand-repo.patch
-/umbel-banner.png
