@@ -23,3 +23,9 @@ DerivedData/
 *.pem
 *.provisionprofile
 *.mobileprovision
+
+# impeccable scratch: decision pages, references and comps (config.json is tracked)
+/.impeccable/mocks/
+/.impeccable/questions/
+/.impeccable/reference/
+/.impeccable/review/
