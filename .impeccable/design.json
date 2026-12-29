@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T17:14:51+00:00",
+  "title": "Design System: umbel",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(99% 0.016 95)",
+        "tonalRamp": [
+          "oklch(15% 0.005 95)",
+          "oklch(26% 0.008 95)",
+          "oklch(37% 0.011 95)",
+          "oklch(48% 0.014 95)",
+          "oklch(59% 0.015 95)",
+          "oklch(70% 0.012 95)",
+          "oklch(82% 0.009 95)",
+          "oklch(95% 0.005 95)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(27% 0.002 68)",
+        "tonalRamp": [
+          "oklch(15% 0.002 68)",
+          "oklch(26% 0.002 68)",
+          "oklch(37% 0.002 68)",
+          "oklch(48% 0.002 68)",
+          "oklch(59% 0.002 68)",
+          "oklch(70% 0.002 68)",
+          "oklch(82% 0.002 68)",
+          "oklch(95% 0.002 68)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary ink",
+        "canonical": "oklch(47% 0.010 92)",
+        "tonalRamp": [
+          "oklch(15% 0.010 92)",
+          "oklch(26% 0.010 92)",
+          "oklch(37% 0.010 92)",
+          "oklch(48% 0.010 92)",
+          "oklch(59% 0.010 92)",
+          "oklch(70% 0.010 92)",
+          "oklch(82% 0.010 92)",
+          "oklch(95% 0.010 92)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(89% 0.030 92)",
+        "tonalRamp": [
+          "oklch(15% 0.010 92)",
+          "oklch(26% 0.016 92)",
+          "oklch(37% 0.021 92)",
+          "oklch(48% 0.027 92)",
+          "oklch(59% 0.028 92)",
+          "oklch(70% 0.023 92)",
+          "oklch(82% 0.017 92)",
+          "oklch(95% 0.010 92)"
+        ]
+      },
+      "leaf": {
+        "role": "primary",
+        "displayName": "Leaf",
+        "canonical": "oklch(73% 0.100 133)",
+        "tonalRamp": [
+          "oklch(15% 0.033 133)",
+          "oklch(26% 0.052 133)",
+          "oklch(37% 0.070 133)",
+          "oklch(48% 0.088 133)",
+          "oklch(59% 0.093 133)",
+          "oklch(70% 0.075 133)",
+          "oklch(82% 0.055 133)",
+          "oklch(95% 0.033 133)"
+        ]
+      },
+      "leaf-dark": {
+        "role": "primary",
+        "displayName": "Dark leaf",
+        "canonical": "oklch(49% 0.079 133)",
+        "tonalRamp": [
+          "oklch(15% 0.026 133)",
+          "oklch(26% 0.041 133)",
+          "oklch(37% 0.055 133)",
+          "oklch(48% 0.070 133)",
+          "oklch(59% 0.074 133)",
+          "oklch(70% 0.059 133)",
+          "oklch(82% 0.044 133)",
+          "oklch(95% 0.026 133)"
+        ]
+      },
+      "leaf-tint": {
+        "role": "neutral",
+        "displayName": "Leaf tint",
+        "canonical": "oklch(95% 0.020 116)",
+        "tonalRamp": [
+          "oklch(15% 0.007 116)",
+          "oklch(26% 0.010 116)",
+          "oklch(37% 0.014 116)",
+          "oklch(48% 0.018 116)",
+          "oklch(59% 0.019 116)",
+          "oklch(70% 0.015 116)",
+          "oklch(82% 0.011 116)",
+          "oklch(95% 0.007 116)"
+        ]
+      },
+      "ember": {
+        "role": "signal",
+        "displayName": "Ember",
+        "canonical": "oklch(50% 0.165 28)",
+        "tonalRamp": [
+          "oklch(15% 0.055 28)",
+          "oklch(26% 0.085 28)",
+          "oklch(37% 0.115 28)",
+          "oklch(48% 0.146 28)",
+          "oklch(59% 0.154 28)",
+          "oklch(70% 0.124 28)",
+          "oklch(82% 0.091 28)",
+          "oklch(95% 0.055 28)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "oklch(22% 0.002 68)",
+        "tonalRamp": [
+          "oklch(15% 0.002 68)",
+          "oklch(26% 0.002 68)",
+          "oklch(37% 0.002 68)",
+          "oklch(48% 0.002 68)",
+          "oklch(59% 0.002 68)",
+          "oklch(70% 0.002 68)",
+          "oklch(82% 0.002 68)",
+          "oklch(95% 0.002 68)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night ink",
+        "canonical": "oklch(94% 0.011 95)",
+        "tonalRamp": [
+          "oklch(15% 0.004 95)",
+          "oklch(26% 0.006 95)",
+          "oklch(37% 0.008 95)",
+          "oklch(48% 0.010 95)",
+          "oklch(59% 0.010 95)",
+          "oklch(70% 0.008 95)",
+          "oklch(82% 0.006 95)",
+          "oklch(95% 0.004 95)"
+        ]
+      },
+      "night-ink-secondary": {
+        "role": "neutral",
+        "displayName": "Night secondary ink",
+        "canonical": "oklch(72% 0.012 90)",
+        "tonalRamp": [
+          "oklch(15% 0.004 90)",
+          "oklch(26% 0.006 90)",
+          "oklch(37% 0.008 90)",
+          "oklch(48% 0.011 90)",
+          "oklch(59% 0.011 90)",
+          "oklch(70% 0.009 90)",
+          "oklch(82% 0.007 90)",
+          "oklch(95% 0.004 90)"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night rule",
+        "canonical": "oklch(32% 0.005 92)",
+        "tonalRamp": [
+          "oklch(15% 0.005 92)",
+          "oklch(26% 0.005 92)",
+          "oklch(37% 0.005 92)",
+          "oklch(48% 0.005 92)",
+          "oklch(59% 0.005 92)",
+          "oklch(70% 0.005 92)",
+          "oklch(82% 0.005 92)",
+          "oklch(95% 0.005 92)"
+        ]
+      },
+      "night-leaf-fill": {
+        "role": "primary",
+        "displayName": "Night leaf fill",
+        "canonical": "oklch(49% 0.079 133)",
+        "tonalRamp": [
+          "oklch(15% 0.026 133)",
+          "oklch(26% 0.041 133)",
+          "oklch(37% 0.055 133)",
+          "oklch(48% 0.070 133)",
+          "oklch(59% 0.074 133)",
+          "oklch(70% 0.059 133)",
+          "oklch(82% 0.044 133)",
+          "oklch(95% 0.026 133)"
+        ]
+      },
+      "night-leaf-tint": {
+        "role": "neutral",
+        "displayName": "Night leaf tint",
+        "canonical": "oklch(31% 0.025 131)",
+        "tonalRamp": [
+          "oklch(15% 0.008 131)",
+          "oklch(26% 0.013 131)",
+          "oklch(37% 0.017 131)",
+          "oklch(48% 0.022 131)",
+          "oklch(59% 0.023 131)",
+          "oklch(70% 0.018 131)",
+          "oklch(82% 0.014 131)",
+          "oklch(95% 0.008 131)"
+        ]
+      },
+      "ember-bright": {
+        "role": "signal",
+        "displayName": "Bright ember",
+        "canonical": "oklch(60% 0.169 28)",
+        "tonalRamp": [
+          "oklch(15% 0.056 28)",
+          "oklch(26% 0.087 28)",
+          "oklch(37% 0.118 28)",
+          "oklch(48% 0.149 28)",
+          "oklch(59% 0.158 28)",
+          "oklch(70% 0.127 28)",
+          "oklch(82% 0.093 28)",
+          "oklch(95% 0.056 28)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Large title",
+        "purpose": "Screen titles (Today, Plants)."
+      },
+      "plant-name": {
+        "displayName": "Plant name",
+        "purpose": "The plant page's title."
+      },
+      "heading": {
+        "displayName": "Section heading",
+        "purpose": "Section and block headings, after a leaf lobe marker."
+      },
+      "spec": {
+        "displayName": "Spec numeral",
+        "purpose": "The interval above the ruler, e.g. 6 d."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Names, controls and reading text (SF, Dynamic Type)."
+      },
+      "secondary": {
+        "displayName": "Secondary",
+        "purpose": "Reasons, places, captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 -8px 30px rgba(0,0,0,.18)",
+        "purpose": "System sheet only; content has no shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "system",
+        "value": "native transitions",
+        "purpose": "Push, sheet rise and toast cross-fade; Reduce Motion cross-fades."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "iphone",
+        "value": "390pt"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Check in, Dry enough: Leaf fill with ink.",
+      "html": "<button class=\"ds-btn-primary\">Check in</button>",
+      "css": ".ds-btn-primary{background:#8FB573;color:#282726;border:0;border-radius:4px;height:48px;padding:0 20px;font:600 15px -apple-system,sans-serif;transition:filter .15s}.ds-btn-primary:hover{filter:brightness(.95)}.ds-btn-primary:focus-visible{outline:2px solid #4F6B3B;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Photo, Note: outlined in ink.",
+      "html": "<button class=\"ds-btn-secondary\">Photo</button>",
+      "css": ".ds-btn-secondary{background:transparent;color:#282726;border:1px solid #282726;border-radius:4px;height:48px;padding:0 20px;font:600 15px -apple-system,sans-serif}.ds-btn-secondary:hover{background:#EEF1E2}.ds-btn-secondary:focus-visible{outline:2px solid #4F6B3B;outline-offset:2px}"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "description": "Bricolage heading after a leaf lobe marker.",
+      "html": "<h2 class=\"ds-heading\">Due</h2>",
+      "css": ".ds-heading{display:flex;align-items:center;gap:8px;font:650 15px 'Bricolage Grotesque',sans-serif;color:#282726;margin:0}.ds-heading::before{content:'';width:16px;height:12px;background:#8FB573;border-radius:60% 40% 55% 45%/55% 60% 40% 45%}"
+    },
+    {
+      "name": "Toxicity Pill",
+      "kind": "chip",
+      "refersTo": "toxicity-pill",
+      "description": "Toxic to cats and dogs.",
+      "html": "<span class=\"ds-pill\">Toxic to cats and dogs</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;border:1px solid #282726;border-radius:2px;padding:5px 11px;font:13px -apple-system,sans-serif;color:#282726}"
+    },
+    {
+      "name": "Ruler",
+      "kind": "custom",
+      "description": "Signature row mark: time since watering against the check window.",
+      "html": "<div class=\"ds-ruler\"><span>6 d</span><svg width=\"92\" height=\"20\" viewBox=\"0 0 92 20\"><line x1=\"1\" y1=\"12\" x2=\"91\" y2=\"12\" stroke=\"#5C5A54\" stroke-width=\".7\"/><line x1=\"55\" y1=\"17\" x2=\"70\" y2=\"17\" stroke=\"#4F6B3B\" stroke-width=\"3\"/><line x1=\"1\" y1=\"12\" x2=\"61\" y2=\"12\" stroke=\"#282726\" stroke-width=\"2.6\"/></svg></div>",
+      "css": ".ds-ruler{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px}.ds-ruler span{font:600 22px 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:#282726}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Garden Catalogue",
+    "overview": "A plant set like a precise tool in a well-made catalogue, on the paper of a garden guide map. Native iOS first: the world lends type, palette, density and one signature mark, the ruler.",
+    "keyCharacteristics": [
+      "Paper ground, ink type, Leaf only as a fill.",
+      "The ruler on every row: time since watering against the check window.",
+      "Bricolage Grotesque for display roles; SF for everything else.",
+      "Hairlines and 2-pt rules, no shadows on content, no card stacks.",
+      "State in shape and words, never colour alone."
+    ],
+    "rules": [
+      {
+        "name": "The Leaf Is a Fill Rule",
+        "body": "Leaf on paper is 2.3 : 1, so it is never text, a thin stroke or an icon on paper; put ink on Leaf instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Signal Rule",
+        "body": "Ember means something was noticed on this plant. It never decorates, and overdue is never red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Bricolage speaks in titles, headings and numbers; SF does all the reading and every control.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do say check, not water, in reminders and reasons.",
+      "Do put ink on Leaf, and keep Leaf to fills.",
+      "Do pair every state with a shape and words.",
+      "Do use native controls, SF Symbols and system text styles."
+    ],
+    "donts": [
+      "Don't use Leaf for text, thin lines or icons on paper.",
+      "Don't use ember for anything but a symptom; don't make overdue red.",
+      "Don't add streaks, badges counting up, shadows on content, or card stacks.",
+      "Don't draw the drying rhythm as if it were measured."
+    ]
+  }
+}
