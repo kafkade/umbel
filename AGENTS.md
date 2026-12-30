@@ -27,6 +27,9 @@ materially affect scope, architecture, privacy, or how people's data is kept or 
 - **umbel** is lowercase everywhere: wordmark, display name, docs, and prose, even at
   the start of a sentence. The endorsement line is **by kafkade**. Bundle identifier:
   `com.kafkade.umbel`.
+- The files in `brand/` are generated upstream, in kafkade's private brand repository,
+  and copied in. Never edit them here; CI checks each against `brand/SHA256SUMS`. Ask the
+  maintainer for any change to the mark or icons.
 - iPhone first, then iPad and Mac, with a companion Apple Watch app. House plants only
   in v1; the garden comes later.
 
@@ -202,7 +205,8 @@ Don't use Git worktrees: work in this folder, one feature branch at a time.
 
 Repository settings, labels, milestones, and branch protection are managed with
 OpenTofu in `kafkade/github-infra` (`repos/umbel/`). `.github/workflows/ci.yml` has
-the child jobs `Markdown`, `Rust` (Linux, `scripts/check-rust.sh`) and `Apple` (Xcode 27:
+the child jobs `Markdown` (checks `brand/SHA256SUMS`, then lints Markdown), `Rust`
+(Linux, `scripts/check-rust.sh`) and `Apple` (Xcode 27:
 care library, UmbelKit and its tests, then the app's unit tests; never UI tests), and the
 aggregate **`CI Pass`**, which needs every child job; add each new job to its `needs`.
 `Apple` runs on the maintainer's Mac when the repository variable `MACOS_RUNNER` (a JSON
@@ -226,6 +230,7 @@ Architecture decisions live in `docs/adr/NNNN-short-title.md` with a status
 ## Validate
 
 ```sh
+shasum -a 256 -c brand/SHA256SUMS
 npm ci --ignore-scripts --no-fund --no-audit
 npm run lint:markdown
 ```

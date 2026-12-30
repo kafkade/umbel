@@ -48,7 +48,7 @@ iPhone first; iPad, Mac and Apple Watch later. Distributed free through the App 
 | [docs/adr/](docs/adr/) | Architecture decisions |
 | [DESIGN.md](DESIGN.md) | The app's visual system: The Garden Catalogue |
 | [docs/design/](docs/design/README.md) | Mockups of Today and the plant page, and how they were chosen |
-| [brand/brand-guidelines.md](brand/brand-guidelines.md) | The mark, colour, and assets |
+| [brand/brand-guidelines.md](brand/brand-guidelines.md) | The name, mark and icons, and how to use them |
 | [AGENTS.md](AGENTS.md) | How AI agents work in this repository |
 
 ## License
@@ -59,8 +59,8 @@ source. The names and logos aren't part of the licence; see
 
 ## Acknowledgments
 
-The brand fonts in `brand/fonts/`, IBM Plex and Space Grotesk, are under the SIL Open
-Font License 1.1.
+Bricolage Grotesque, bundled with the app in `apple/umbel/Resources/Fonts/`, is under the
+SIL Open Font License 1.1.
 
 ---
 
