@@ -1,7 +1,7 @@
 # 0001: App architecture
 
-**Status**: Proposed (2026-12-29). Issue [#2](https://github.com/kafkade/umbel/issues/2).
-Only the maintainer accepts an ADR; the recommendations below are not decisions yet.
+**Status**: Accepted (2026-12-29, by the maintainer, as proposed the same day). Issue
+[#2](https://github.com/kafkade/umbel/issues/2).
 
 ## Context
 
@@ -31,21 +31,21 @@ Facts this rests on:
   double-counting seasons).
 - `KafkadeKit` declares iOS 17 and macOS 14, Swift 6 language mode, and **not watchOS**.
 
-## Decision (proposed)
+## Decision
 
-| ID | Proposed | Recommendation |
+| ID | Decision | Status |
 | --- | --- | --- |
-| D-01 | **A SwiftUI app over a small Rust core, bound with UniFFI.** Storage needs Rust anyway, and the care schedule is exactly the logic the family rule puts in a core. | Recommended |
-| D-02 | **`umbel-core`**: pure Rust, no I/O, no clock: the care schedule (next check, check-in effects, learned interval within library limits, seasons by hemisphere, pinned schedules), library lookups by accepted name and synonym, and validation. The date and hemisphere are passed in. Property-tested on Linux. | Recommended |
-| D-03 | **`umbel-store`**: the records on kafkade-core's `kafkade-store` (pinned by release tag), never opened without a key; kept out of `umbel-core`. Its schema is [#3](https://github.com/kafkade/umbel/issues/3). | Recommended |
-| D-04 | **`umbel-ffi`** exports both with UniFFI 0.33 (as beret); **`UmbelKit`**, a Swift package, wraps the bindings behind one serial actor and is the only code that talks to Rust. | Recommended |
-| D-05 | **Boundary rules:** Rust is called off the main actor, never per frame or per scroll; panics unwind into errors (`panic = "unwind"`), never across the boundary; the core returns explanations ("watered 6 days ago, learned from 4 checks") as data, and Swift words them. | Recommended |
-| D-06 | **In Swift:** all UI; notifications (one daily summary); camera and photo picking; Keychain and file protection through `KafkadeKit`; App Intents and widgets later. | Recommended |
-| D-07 | **One multiplatform SwiftUI target** for iPhone, iPad and Mac, bundle ID `com.kafkade.umbel`, generated from a committed XcodeGen spec. A watchOS target and a widget extension come in 1.2. | Recommended |
-| D-08 | **Platform floor iOS 26, iPadOS 26, macOS 26** (the family's current floor; Liquid Glass, the current SwiftUI). watchOS 26 when the Watch app comes. | Recommended; the alternative is 27 (below) |
-| D-09 | **Extensions don't link Rust.** The widget and the Watch read a small, versioned snapshot (today's checks) that the app writes to an App Group, as cork does for its extensions; this keeps extensions within their memory limits. Logging from the Watch goes back through the app. | Recommended for 1.2; confirm then |
-| D-10 | **Toolchain:** Xcode 27, Swift 6 language mode, Rust pinned in `rust-toolchain.toml` (1.100.1, as beret) and `Cargo.lock`. Swift Testing for unit tests, XCTest for UI tests; UI tests run on their own simulator. | Recommended |
-| D-11 | **CI:** the Rust checks on Linux; the Apple job on GitHub's macOS image, or the maintainer's Mac through `mac-runners` if it needs a newer Xcode (beret's setup); both join `CI Pass` ([#4](https://github.com/kafkade/umbel/issues/4), [#5](https://github.com/kafkade/umbel/issues/5)). | Recommended |
+| D-01 | **A SwiftUI app over a small Rust core, bound with UniFFI.** Storage needs Rust anyway, and the care schedule is exactly the logic the family rule puts in a core. | Accepted |
+| D-02 | **`umbel-core`**: pure Rust, no I/O, no clock: the care schedule (next check, check-in effects, learned interval within library limits, seasons by hemisphere, pinned schedules), library lookups by accepted name and synonym, and validation. The date and hemisphere are passed in. Property-tested on Linux. | Accepted |
+| D-03 | **`umbel-store`**: the records on kafkade-core's `kafkade-store` (pinned by release tag), never opened without a key; kept out of `umbel-core`. Its schema is [#3](https://github.com/kafkade/umbel/issues/3). | Accepted |
+| D-04 | **`umbel-ffi`** exports both with UniFFI 0.33 (as beret); **`UmbelKit`**, a Swift package, wraps the bindings behind one serial actor and is the only code that talks to Rust. | Accepted |
+| D-05 | **Boundary rules:** Rust is called off the main actor, never per frame or per scroll; panics unwind into errors (`panic = "unwind"`), never across the boundary; the core returns explanations ("watered 6 days ago, learned from 4 checks") as data, and Swift words them. | Accepted |
+| D-06 | **In Swift:** all UI; notifications (one daily summary); camera and photo picking; Keychain and file protection through `KafkadeKit`; App Intents and widgets later. | Accepted |
+| D-07 | **One multiplatform SwiftUI target** for iPhone, iPad and Mac, bundle ID `com.kafkade.umbel`, generated from a committed XcodeGen spec. A watchOS target and a widget extension come in 1.2. | Accepted |
+| D-08 | **Platform floor iOS 26, iPadOS 26, macOS 26** (the family's current floor; Liquid Glass, the current SwiftUI). watchOS 26 when the Watch app comes. | Accepted |
+| D-09 | **Extensions don't link Rust.** The widget and the Watch read a small, versioned snapshot (today's checks) that the app writes to an App Group, as cork does for its extensions; this keeps extensions within their memory limits. Logging from the Watch goes back through the app. | Accepted for 1.2; confirm the snapshot format then |
+| D-10 | **Toolchain:** Xcode 27, Swift 6 language mode, Rust pinned in `rust-toolchain.toml` (1.100.1, as beret) and `Cargo.lock`. Swift Testing for unit tests, XCTest for UI tests; UI tests run on their own simulator. | Accepted |
+| D-11 | **CI:** the Rust checks on Linux; the Apple job on GitHub's macOS image, or the maintainer's Mac through `mac-runners` if it needs a newer Xcode (beret's setup); both join `CI Pass` ([#4](https://github.com/kafkade/umbel/issues/4), [#5](https://github.com/kafkade/umbel/issues/5)). | Accepted |
 
 Layout:
 
@@ -84,7 +84,9 @@ apple/project.yml    XcodeGen spec
 - **Separate iOS and Mac targets** (kora, rook). More project to maintain; the newest
   apps moved to one multiplatform target.
 
-## For the maintainer
+## Follow-ups
 
-Accept, or change any row. The open choices that matter most are D-01 (Rust core versus
-a thin Rust store), D-08 (floor 26 or 27) and D-09 (extensions without Rust).
+- Raise watchOS support for `KafkadeKit` in kafkade-core before 1.2 if the Watch ever
+  needs the store directly.
+- The data model ([#3](https://github.com/kafkade/umbel/issues/3)) designs
+  `umbel-store`'s schema on this boundary.
