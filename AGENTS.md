@@ -244,3 +244,29 @@ bash scripts/test-ui.sh          # UI tests on the "umbel UI" simulator; hands o
 `xcodegen --spec apple/project.yml` generates `apple/umbel.xcodeproj` (ignored); the test
 scripts run it. Put your team id in the ignored `apple/Config/Local.xcconfig` for device
 builds.
+
+### UI tests
+
+- After any Rust change, run `bash scripts/build-umbelkit.sh --debug` before the app or UI
+  tests; they use the last built `UmbelFFI.xcframework`.
+- Run UI tests only through `scripts/test-ui.sh`. It refuses to start while another
+  project's `xcodebuild` test run is active (try again when it ends), uninstalls umbel first
+  (so notification permission starts unasked), and passes extra arguments through, for
+  example
+  `-only-testing:umbelUITests/TodayUITests -resultBundlePath /tmp/run.xcresult`.
+- It runs with `-quiet`, so read results from the bundle:
+  `xcrun xcresulttool get test-results tests|activities --path <bundle>` and
+  `xcrun xcresulttool export attachments --path <bundle> --output-path <dir>` for
+  screenshots and the app's element hierarchy.
+- Debug builds take launch arguments for tests: `-umbel-fresh` (a new, empty library),
+  `-umbel-fixture today-mixed|care-due|twenty-plants|two-hundred-plants`,
+  `-umbel-today YYYY-MM-DD` (the fixture's day), `-umbel-simulate needs-repair|damaged|locked`,
+  `-umbel-appearance dark`, and `-umbel-skip-permission`.
+- The simulator doesn't apply `XCUIDevice.shared.appearance` to the app: use
+  `XCUIApplication.umbel(dark: true)`, which passes `-umbel-appearance dark`, and check
+  the screenshot.
+- `app.audit()` in `apple/umbelUITests/Audit.swift` runs every accessibility check; the
+  only findings it skips, and why, are listed there. Audit sheets at the medium detent with
+  `auditSheet`.
+- `ScreensUITests` walks every main screen in light, dark and AX5; turn its run into
+  `docs/design/screens/` with `bash scripts/screens.sh <bundle>`.
