@@ -8,7 +8,7 @@ Ids are lowercase, hyphenated UUID strings at the boundary; dates are `YYYY-MM-D
 
 | Call | Result | Errors |
 | --- | --- | --- |
-| `open()` | opens or creates `library.db` with the Keychain key (kafkade-store `Repair::Refuse`: never repairs); creating also writes the person row | `wrongKeyOrDamaged`, `damaged`, `needsRepair`, `notEncrypted`, `busy`, `cantWrite`, `unsupportedVersion` (never creates over an existing library) |
+| `open()` | opens or creates `library.db` with the Keychain key (kafkade-store `Repair::Refuse`: never repairs); creating, or any open that finds none, writes the person row | `wrongKeyOrDamaged`, `damaged`, `needsRepair`, `notEncrypted`, `busy`, `cantWrite`, `unsupportedVersion` (never creates over an existing library) |
 | `repair()` | only after `needsRepair`, when the person chooses it: opens with `Repair::AllowIfKeyCheckMatches` | the same errors |
 | `close()` | | |
 

@@ -24,6 +24,10 @@ kafkade-crypt = { git = "https://github.com/kafkade/kafkade-core", tag = "v0.2.2
 # (research R1). The public care library is a plain database that SQLCipher reads without a key.
 rusqlite = { version = "0.44", features = ["bundled-sqlcipher-vendored-openssl"] }
 uuid = { version = "1", features = ["v7"] }
+# Local calendar days from a UTC time and an IANA zone, with the zone rules compiled in
+# (no I/O, no clock), so "days since" survives travel and clock changes.
+chrono = { version = "0.4", default-features = false, features = ["std"] }
+chrono-tz = { version = "0.10", default-features = false, features = ["std"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
@@ -36,12 +40,9 @@ unsafe_code = "forbid"
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
 
-# Every profile keeps `panic = "unwind"`: UniFFI turns a panic into a Swift error only when it
+# Every build profile keeps `panic = "unwind"` (tests always unwind): UniFFI turns a panic into a Swift error only when it
 # unwinds (ADR 0001).
 [profile.dev]
-panic = "unwind"
-
-[profile.test]
 panic = "unwind"
 
 [profile.release]

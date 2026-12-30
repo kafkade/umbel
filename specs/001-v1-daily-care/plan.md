@@ -21,7 +21,7 @@ read-only CC0 care library of 50 plants ships in the app; SwiftUI implements the
 **Primary Dependencies**: SwiftUI, Image I/O, UserNotifications; kafkade-core `v0.2.2`
 (`kafkade-store`, `kafkade-crypt`, `KafkadeKeychain`, `KafkadeProtection`,
 `KafkadeTestSupport`, `kafkade-testkit`); UniFFI 0.33; rusqlite 0.44 with SQLCipher;
-`uuid` (v7), `serde`/`serde_json`, `proptest` (dev)
+`uuid` (v7), `serde`/`serde_json`, `chrono` and `chrono-tz` (local days from UTC and the IANA zone, rules compiled in), `proptest` (dev)
 
 **Storage**: `library.db` (SQLCipher 4 through `kafkade-store`, key in the Keychain);
 `care-library.db` (plain SQLite, read-only, bundled, public data only)
@@ -237,6 +237,17 @@ Second review round (same reviewer), resolved without new product decisions:
 - The `general` entry comes from `library/general.yaml`; the two-week trial (SC-009) is
   a task.
 - ADR 0001's test-data line corrected to Phase 4.
+
+During implementation:
+
+- `umbel-core` uses `chrono` and `chrono-tz` to turn each record's UTC time and IANA zone
+  into a local calendar day (spec edge case "Time zones"). The zone rules are compiled
+  in, so the core still does no I/O and reads no clock.
+- kafkade-store's migration runner owns `application_id` (it writes a mark from the
+  migration set's name, `umbel-library`, and refuses steps that change it), so the data
+  model's fixed `0x756D6265` was dropped. The person row is ensured on every open rather
+  than inside `create`, whose transaction kafkade-store keeps to itself.
+- The library opens with `Provider::OpenSsl`: umbel builds SQLCipher on vendored OpenSSL.
 
 ## Approval
 

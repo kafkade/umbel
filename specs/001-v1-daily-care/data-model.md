@@ -8,8 +8,9 @@ hyphenated UUID strings.
 
 ## The person's library (`library.db`, encrypted)
 
-`application_id` = umbel's constant (`0x756D6265`, "umbe"); migration step 1 creates
-everything below. Foreign keys on.
+kafkade-store's migration runner marks the file as umbel's in `application_id` (from the
+migration set's name, `umbel-library`) and keeps the last step in `user_version`; migration
+step 1 creates everything below. Foreign keys on.
 
 ### person
 
@@ -20,7 +21,9 @@ everything below. Foreign keys on.
 | `is_me` | INTEGER | exactly one row with 1 in the alpha |
 | `hlc` | INTEGER | |
 
-The person row ("Me", `is_me` 1) is created in the same transaction as the library.
+The person row ("Me", `is_me` 1) is created when the library is first opened, in its own
+transaction right after migrating, and again by any open that finds none, so a library
+interrupted between the two still gains exactly one.
 
 ### place
 
