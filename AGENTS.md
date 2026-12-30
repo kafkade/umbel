@@ -180,13 +180,15 @@ Don't use Git worktrees: work in this folder, one feature branch at a time.
 ## CI and branch protection
 
 Repository settings, labels, milestones, and branch protection are managed with
-OpenTofu in `kafkade/github-infra` (`repos/umbel/`). There is no CI yet
-([#4](https://github.com/kafkade/umbel/issues/4)): it will have child jobs and an
-aggregate **`CI Pass`**, required in github-infra only after it is proven. Renaming
-`CI Pass` later needs the matching github-infra change, or PRs are blocked. Always flag
-it. Workflows SHA-pin actions and use only the allowlist (`actions/checkout`); run tools
-as shell steps with locked versions. Node is pinned in `.node-version` and
-`package.json` (and later the workflow); change them together. `package.json` overrides
+OpenTofu in `kafkade/github-infra` (`repos/umbel/`). `.github/workflows/ci.yml` has
+the child job `Markdown` and the aggregate **`CI Pass`**, which needs every child job; add
+each new job (the Apple job comes with [#5](https://github.com/kafkade/umbel/issues/5)) to
+its `needs`. `CI Pass` is required in github-infra only after it is proven
+([#4](https://github.com/kafkade/umbel/issues/4)). Renaming `CI Pass` later needs the
+matching github-infra change, or PRs are blocked. Always flag it. Workflows SHA-pin
+actions and use only the allowlist (`actions/checkout`); run tools as shell steps with
+locked versions and checksums. Node is pinned in `.node-version`, `package.json` and the
+workflow (with its checksum); change all three together. `package.json` overrides
 `katex` to `^0.18.2` (a low-severity advisory below 0.18.2) because `markdownlint-cli2`
 reaches an older KaTeX through `micromark-extension-math`; remove the override once that
 package accepts a patched KaTeX.
