@@ -51,8 +51,9 @@ All notable changes to this project are documented here. The format follows
   only shorten it. Moving, repotting or new light make umbel less sure and check sooner
   for a while. Pin a schedule to stop learning; unpin to start again.
 - The plant page: the next check and why ("About every 6 days, learned from 4 checks"),
-  Check in and Photo, the drying rhythm as a sketch of your checks, and a "…" menu to
-  edit, pin, record a change, archive or delete.
+  Check in, Photo and Note, the drying rhythm as a sketch of your checks, the newest
+  photos and log entries, and a "…" menu to edit, pin, record a change, archive or
+  delete.
 - Seasons: once you've chosen your half of the world, checks come a little later in the
   darker months, at most a quarter, without counting a rhythm learned in winter twice.
   Plants whose kind rests aren't fed while they rest. Turn seasons off, or feeding on, for
