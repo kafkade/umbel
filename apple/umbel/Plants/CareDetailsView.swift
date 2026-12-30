@@ -9,11 +9,14 @@ struct CareDetailsView: View {
     let plantId: String
     @State private var values: CareValues?
     @State private var entry: LibraryEntry?
+    @State private var plans: [PlanInfo] = []
+    @State private var feeding: Schedule?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.lg) {
                 if let values { watering(values) }
+                if !plans.isEmpty { seasons }
                 if let entry {
                     toxicity(entry)
                     sources(entry)
@@ -51,6 +54,58 @@ struct CareDetailsView: View {
                 .font(.footnote)
                 .foregroundStyle(Palette.inkSecondary)
         }
+    }
+
+    /// Seasons and feeding (as chosen in T028; FR-022, FR-023).
+    private var seasons: some View {
+        RuledBlock(title: "Seasons") {
+            Toggle(isOn: seasonalBinding) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Adjust for the seasons").foregroundStyle(Palette.ink)
+                    Text("Checks a little later in winter").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                }
+            }
+            .tint(Palette.leafFill)
+            .padding(.vertical, 4)
+            Divider().overlay(Palette.rule)
+            Toggle(isOn: feedingBinding) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Feeding").foregroundStyle(Palette.ink)
+                    Text("Every \(feedDays) days while it grows").font(.footnote).foregroundStyle(Palette.inkSecondary)
+                }
+            }
+            .tint(Palette.leafFill)
+            .padding(.vertical, 4)
+            if let feeding {
+                Divider().overlay(Palette.rule)
+                LabeledContent("Now") {
+                    Text(feedingNow(feeding)).foregroundStyle(Palette.inkSecondary).multilineTextAlignment(.trailing)
+                }
+                .foregroundStyle(Palette.ink)
+                .padding(.vertical, 6)
+            }
+        }
+    }
+
+    private var feed: PlanInfo? { plans.first { $0.task == .fertilise } }
+
+    private var feedDays: Int { Int(feed?.pinnedDays ?? 21) }
+
+    private func feedingNow(_ s: Schedule) -> String {
+        let today = Day.string(Date())
+        if case .resting = s.reason.reason { return ReasonText.text(.resting, today: today) }
+        if s.nextCheckOn <= today { return String(localized: "Feed today") }
+        return String(localized: "Next feed \(Day.spoken(s.nextCheckOn, from: today))")
+    }
+
+    private var seasonalBinding: Binding<Bool> {
+        Binding(get: { plans.first { $0.task == .water }?.seasonal ?? true },
+                set: { on in let id = plantId; Task { await model.change { kit throws(UmbelKitError) in try await kit.setSeasonal(id, on) } } })
+    }
+
+    private var feedingBinding: Binding<Bool> {
+        Binding(get: { feed?.active ?? false },
+                set: { on in let id = plantId; Task { await model.change { kit throws(UmbelKitError) in try await kit.setTaskActive(id, .fertilise, on) } } })
     }
 
     private func toxicity(_ entry: LibraryEntry) -> some View {
@@ -122,9 +177,21 @@ struct CareDetailsView: View {
 
     private func load() async {
         guard let kit = model.kit else { return }
-        values = try? await kit.careValues(plantId)
+        let values = try? await kit.careValues(plantId)
+        let plans = (try? await kit.plans(plantId)) ?? []
+        var feeding: Schedule?
+        if let feed = plans.first(where: { $0.task == .fertilise && $0.active }) {
+            feeding = try? await kit.schedule(feed.id)
+        }
+        var entry: LibraryEntry?
         if let species = values?.speciesId { entry = try? await kit.libraryEntry(species) }
+        guard !Task.isCancelled else { return }
+        self.values = values
+        self.plans = plans
+        self.feeding = feeding
+        if let entry { self.entry = entry }
     }
+
 }
 
 private struct ValueRow: View {

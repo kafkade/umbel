@@ -34,6 +34,8 @@ pub struct Library {
     conn: Connection,
     me: Id,
     hlc: Hlc,
+    /// The last id made, so ids made in the same millisecond still come out in order.
+    last_id: std::cell::Cell<u128>,
 }
 
 impl std::fmt::Debug for Library {
@@ -100,6 +102,7 @@ impl Library {
             conn,
             me: Id::from_bytes([0; 16]),
             hlc,
+            last_id: std::cell::Cell::new(0),
         };
         library.me = library.ensure_me(now)?;
         Ok((library, opening))
@@ -134,11 +137,18 @@ impl Library {
         self.me
     }
 
-    /// A new UUIDv7 for `now`.
+    /// A new UUIDv7 for `now`, always after the last one made: the log's order is the order
+    /// things were written, even within a millisecond (a check and its watering). When the
+    /// random bits would sort it earlier, it's the last id plus one (RFC 9562, monotonic
+    /// random).
     pub fn new_id(&self, now: &Now) -> Result<Id> {
         let mut random = [0u8; 10];
         getrandom::fill(&mut random).map_err(|_| Error::Internal("random"))?;
-        Ok(Id::new_v7(now.utc_ms.max(0) as u64, random))
+        let made = u128::from_be_bytes(*Id::new_v7(now.utc_ms.max(0) as u64, random).as_bytes());
+        let last = self.last_id.get();
+        let id = if made > last { made } else { last + 1 };
+        self.last_id.set(id);
+        Ok(Id::from_bytes(id.to_be_bytes()))
     }
 
     /// The next hybrid logical clock value.

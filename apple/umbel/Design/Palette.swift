@@ -44,6 +44,9 @@ enum Palette {
     static let destructive = Color(light: Hex.destructive, dark: Hex.nightDestructive)
     /// The symptom dot, and nothing else.
     static let ember = Color(light: Hex.ember, dark: Hex.emberBright)
+    /// The toast's Undo, on the toast's ink ground: Leaf on ink (6.4 : 1), dark leaf on
+    /// night ink (4.9 : 1).
+    static let toastAction = Color(light: Hex.leaf, dark: Hex.leafDark)
 }
 
 extension Color {

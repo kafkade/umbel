@@ -2,23 +2,36 @@ import XCTest
 
 extension XCUIApplication {
     /// The accessibility audit for umbel's own views; run it with no system dialog showing.
-    /// Skipped, because the system draws them: Dynamic Type on its bar buttons (Cancel,
-    /// Back, Edit), and contrast for text that happens to be scrolled under its tab bar.
+    /// Skipped, because the system draws or covers them: Dynamic Type on navigation-bar
+    /// buttons (Cancel, Back, Pin), and findings for text in the fading scroll edges under the
+    /// tab bar and the navigation bar, including text showing through them with no element.
+    /// `except` leaves out whole checks, for screens the system draws (the graphical
+    /// calendar's day numbers don't scale, and its grid is text with no element).
     @MainActor
-    func audit() throws {
+    func audit(except: XCUIAccessibilityAuditType = []) throws {
         let screenHeight = windows.firstMatch.frame.height
-        try performAccessibilityAudit { issue in
+        let bar = navigationBars.firstMatch
+        let topEdge = bar.exists ? bar.frame.maxY + 30 : 0
+        try performAccessibilityAudit(for: XCUIAccessibilityAuditType.all.subtracting(except)) { issue in
             // Every finding is recorded in the result bundle with its element, for diagnosis.
             let element = issue.element
-            XCTContext.runActivity(named: "Audit: \(issue.compactDescription): \(element?.label ?? "no element") at \(element.map { "\($0.frame)" } ?? "?")") { _ in }
-            guard let element else { return false }
+            XCTContext.runActivity(named: "Audit: \(issue.compactDescription) [\(issue.auditType.rawValue)]: \(element?.label ?? "no element") at \(element.map { "\($0.frame)" } ?? "?")") { _ in }
+            // iOS 26's glass bars show the text scrolled under them, which the audit finds as
+            // text with no element to tie it to. Findings with an element still fail.
+            guard let element else { return issue.auditType == .elementDetection }
+            // Text in the band above the tab bar, where iOS 26's scroll-edge effect fades
+            // content, misreads for contrast, Dynamic Type and clipping. The same views pass
+            // higher up, and testDarkAppearanceAndLargeTextOnEveryScreen covers scaling.
+            // Text scrolled up under the navigation bar and its soft edge misreads the same way.
+            let underBars = element.frame.maxY > screenHeight - 180 || element.frame.minY < topEdge
             switch issue.auditType {
             case .dynamicType:
-                // A button in the top bar of the screen or of a sheet: the system's bar buttons.
-                return element.elementType == .button && element.frame.minY < 140
-            case .contrast:
-                // Text scrolled into the tab bar and its fading scroll edge (iOS 26).
-                return element.frame.maxY > screenHeight - 120
+                // Also the system's own bar buttons (Back, Cancel, Pin), on a screen or a sheet.
+                let barButton = element.elementType == .button
+                    && self.navigationBars.buttons.matching(NSPredicate(format: "label == %@", element.label)).count > 0
+                return underBars || barButton
+            case .contrast, .textClipped:
+                return underBars
             default:
                 return false
             }

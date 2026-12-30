@@ -204,6 +204,16 @@ impl CarePlan {
         }
     }
 
+    /// How often each kind of pinned care comes round when it's first turned on.
+    pub fn default_days(task: Task) -> u32 {
+        match task {
+            Task::Water | Task::Fertilise => 21,
+            Task::RootCheck => Self::ROOT_CHECK_DAYS,
+            Task::Rotate => 14,
+            Task::Mist => 3,
+        }
+    }
+
     /// The plans a new plant starts with (data-model.md "care_plan"): watering learned,
     /// a root check every 180 days, and feeding pinned at 21 days but off until turned on.
     pub fn defaults() -> [(Task, Mode, Option<u32>, bool); 3] {
@@ -503,6 +513,11 @@ pub struct ReminderRequest {
     pub on: LocalDate,
     pub time: String,
     pub scheduled: bool,
+}
+
+/// Writes requests as the `reminder_requests` value.
+pub fn reminder_requests_text(requests: &[ReminderRequest]) -> String {
+    serde_json::to_string(requests).unwrap_or_else(|_| "[]".to_string())
 }
 
 /// The `reminder_requests` value: a JSON list of requests.

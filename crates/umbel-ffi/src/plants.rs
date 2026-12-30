@@ -213,7 +213,7 @@ fn toxicity(details: &EntryDetails) -> Vec<Toxicity> {
 }
 
 impl UmbelLibrary {
-    fn summary(&self, row: PlantRow) -> PlantSummary {
+    pub(crate) fn summary(&self, row: PlantRow) -> PlantSummary {
         let accepted_name = row.species_id.as_deref().and_then(|species| {
             let care = self.care.lock().ok()?;
             care.as_ref()?
@@ -234,7 +234,7 @@ impl UmbelLibrary {
         }
     }
 
-    fn with_care<T>(
+    pub(crate) fn with_care<T>(
         &self,
         body: impl FnOnce(&CareLibrary) -> Result<T, UmbelError>,
     ) -> Result<T, UmbelError> {

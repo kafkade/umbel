@@ -287,6 +287,7 @@ impl Library {
                     "UPDATE plant SET species_id = ?2, hlc = ?3 WHERE id = ?1",
                     params![id.as_bytes(), species, hlc],
                 )?;
+                crate::events::invalidate_plant(tx, id)?;
             }
             if let Some(notes) = notes {
                 tx.execute(
@@ -307,6 +308,7 @@ impl Library {
                     "UPDATE plant SET place_id = ?2, hlc = ?3 WHERE id = ?1",
                     params![id.as_bytes(), place.as_bytes(), hlc],
                 )?;
+                crate::events::invalidate_plant(tx, id)?;
                 if light_changed {
                     let payload = Payload::Change {
                         what: ChangeWhat::Moved,

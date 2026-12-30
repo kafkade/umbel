@@ -45,19 +45,24 @@ Each returns an `Outcome { eventIds, before: Schedule, after: Schedule, message:
 so Swift can show what moved and undo it.
 
 - `checkIn(planId, soil, symptoms, waterNow)`; `waterNow` only with `dryEnough`
+- `previewCheckIn(planId, soil, symptoms) -> Schedule`: what a check-in would give, recording
+  nothing, so the sheet can name the day ("Still damp → Check again Thursday")
 - `done(planId, details?)` for non-watering tasks
 - `snooze(planId, until)`
 - `skip(planId, reason?)`
 - `recordChange(plantId, what, toPlaceId?)`
 - `addNote(plantId, text, photo?)`
 - `undo(outcome)`: withdraws the outcome's events; returns the restored schedule
-- `correct(eventId, replacement?)`: withdraws and optionally replaces (US6)
+- `correct(eventId, day?)`: withdraws and, with a day, records it again on that day with the
+  same details, in one session (US6)
 
 ## Schedule and history (US4 to US6)
 
 - `schedule(planId) -> Schedule { nextCheckOn, windowFrom, windowTo, rhythmDays, confidence, reason }`
-- `rhythmChart(plantId, days) -> Chart` (waterings, checks, windows, today)
-- `log(plantId, before?, limit) -> [LogEntry]`
+- `rhythmChart(plantId, days) -> DryingChart` (waterings, checks, windows, today)
+- `plans(plantId) -> [PlanInfo]` (task, pinned days, active, seasonal)
+- `log(plantId, before?, limit) -> [LogEntry]` (newest first; each with its status: current,
+  corrected to a day, or removed)
 - `photos(plantId) -> [PhotoRef]`, `photo(id, size)`, `addPhoto(plantId, imageData, caption?)`,
   `captionPhoto(id, text)`, `deletePhoto(id)`
 - `pinSchedule(planId, days?)` (nil unpins)
@@ -67,8 +72,10 @@ so Swift can show what moved and undo it.
 ## Settings (US5, US7)
 
 - `settings() -> Settings`, `setHemisphere`, `setReminders(on, time)`
-- `reminders(from, days) -> [Reminder]` (date, count): each day with anything due,
+- `reminders(from, days) -> [Reminder]` (date, plants): each day with anything due,
   assuming no further actions; the app schedules one notification for each (research R7)
+- `reminderRecord()`, `setReminderRecord(record)`: the requests last made (planned or
+  scheduled) and `remindedOn`, the latest day one fired
 
 ## Reason
 

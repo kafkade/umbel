@@ -151,7 +151,8 @@ decorates, and overdue is never red.
 
 **Bricolage Grotesque** (SIL Open Font License, bundled) for the large title (650, about
 40 pt, −0.04em), the plant name, section headings (650, 15 pt) and the spec numerals
-(600, 22 pt). **SF Pro** for body, reasons, controls and everything else, using the system
+(600, 22 pt). In the app every display role is set at SemiBold (600), the nearest
+weight SwiftUI offers to 650, so the system can scale it with Dynamic Type. **SF Pro** for body, reasons, controls and everything else, using the system
 text styles so Dynamic Type works; display roles scale with it too.
 
 ### Hierarchy

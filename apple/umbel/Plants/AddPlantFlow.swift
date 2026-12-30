@@ -127,6 +127,7 @@ private struct PlantForm: View {
                 }
                 .foregroundStyle(Palette.ink)
                 TextField("Notes (optional)", text: $notes, axis: .vertical)
+                    .accessibilityLabel("Notes")
             }
             .onPaper()
             Section {
@@ -155,7 +156,10 @@ private struct PlantForm: View {
         .task {
             places = (try? await model.kit?.places()) ?? []
             if placeId == nil { placeId = places.first?.id }
-            if name.isEmpty, let kind { name = kind.commonNames.first ?? kind.acceptedName }
+            if name.isEmpty, let kind {
+                // The common name the person searched for, else the first one, else the accepted name.
+                name = kind.matchedKind == "common" ? kind.matchedName : (kind.commonNames.first ?? kind.acceptedName)
+            }
         }
     }
 

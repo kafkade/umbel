@@ -34,81 +34,22 @@ enum Typography {
     }
 }
 
-private extension Font.TextStyle {
-    #if os(iOS)
-    var uiTextStyle: UIFont.TextStyle {
-        switch self {
-        case .largeTitle: .largeTitle
-        case .title: .title1
-        case .title2: .title2
-        case .title3: .title3
-        case .headline: .headline
-        case .subheadline: .subheadline
-        case .callout: .callout
-        case .footnote: .footnote
-        case .caption: .caption1
-        case .caption2: .caption2
-        default: .body
-        }
-    }
-    #endif
-}
 
-/// Sets a display role's font, scaled for the current Dynamic Type size.
+/// Sets a display role's font. `relativeTo:` lets the system scale it with Dynamic Type,
+/// which accessibility checks recognise; the variable font's weight axis follows
+/// `fontWeight`. SwiftUI's nearest weight to the design's 650 is SemiBold, 600.
 private struct DisplayFont: ViewModifier {
     let role: Typography.Role
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric private var scale: CGFloat = 1
 
     func body(content: Content) -> some View {
-        let size = scaledSize
         content
-            .font(Font(font(size: size)))
-            .tracking(role.tracking * size)
-    }
-
-    private var scaledSize: CGFloat {
-        #if os(iOS)
-        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(dynamicTypeSize))
-        return UIFontMetrics(forTextStyle: role.style.uiTextStyle)
-            .scaledValue(for: role.size, compatibleWith: traits)
-        #else
-        return role.size
-        #endif
-    }
-
-    /// The variable font at this weight, with its optical size following the point size.
-    private func font(size: CGFloat) -> CTFont {
-        let wght = 0x7767_6874, opsz = 0x6F70_737A
-        let attributes: [CFString: Any] = [
-            kCTFontFamilyNameAttribute: Typography.family,
-            kCTFontVariationAttribute: [wght: role.weight, opsz: min(max(size, 12), 96)],
-        ]
-        let descriptor = CTFontDescriptorCreateWithAttributes(attributes as CFDictionary)
-        return CTFontCreateWithFontDescriptor(descriptor, size, nil)
+            .font(.custom(Typography.family, size: role.size, relativeTo: role.style))
+            .fontWeight(.semibold)
+            .tracking(role.tracking * role.size * scale)
     }
 }
 
-#if os(iOS)
-private extension UIContentSizeCategory {
-    init(_ size: DynamicTypeSize) {
-        switch size {
-        case .xSmall: self = .extraSmall
-        case .small: self = .small
-        case .medium: self = .medium
-        case .large: self = .large
-        case .xLarge: self = .extraLarge
-        case .xxLarge: self = .extraExtraLarge
-        case .xxxLarge: self = .extraExtraExtraLarge
-        case .accessibility1: self = .accessibilityMedium
-        case .accessibility2: self = .accessibilityLarge
-        case .accessibility3: self = .accessibilityExtraLarge
-        case .accessibility4: self = .accessibilityExtraExtraLarge
-        case .accessibility5: self = .accessibilityExtraExtraExtraLarge
-        @unknown default: self = .large
-        }
-    }
-}
-#endif
 
 extension View {
     /// One of Bricolage Grotesque's display roles.

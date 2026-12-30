@@ -21,12 +21,14 @@ final class AppModel {
     /// Goes up after every change, so screens reload what they show.
     private(set) var revision = 0
     let kit: UmbelKit?
+    private let reminders: ReminderScheduler?
 
     init() {
         guard let group = KeychainGroup.appDefault(),
               let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
         else {
             kit = nil
+            reminders = nil
             state = .failed(.keychain(errSecMissingEntitlement))
             return
         }
@@ -37,8 +39,16 @@ final class AppModel {
         }
         #endif
         let careLibrary = Bundle.main.url(forResource: "care-library", withExtension: "db")
-        kit = UmbelKit(UmbelKitConfiguration(folder: folder, keychain: SystemKeychain(), accessGroup: group,
-                                             careLibrary: careLibrary))
+        let kit = UmbelKit(UmbelKitConfiguration(folder: folder, keychain: SystemKeychain(), accessGroup: group,
+                                                 careLibrary: careLibrary))
+        self.kit = kit
+        reminders = ReminderScheduler(source: kit, center: SystemReminderCenter())
+        Task { [weak self] in
+            // A new time zone moves every reminder (research R7).
+            for await _ in NotificationCenter.default.notifications(named: .NSSystemTimeZoneDidChange) {
+                self?.rebuildReminders()
+            }
+        }
     }
 
     func start() async {
@@ -46,12 +56,23 @@ final class AppModel {
     }
 
     func repair() async {
+        #if DEBUG
+        Self.simulationRepaired = true
+        #endif
         await open(repairing: true)
     }
 
     private func open(repairing: Bool) async {
         guard let kit else { return }
         state = .opening
+        #if DEBUG
+        // UI tests reach each error screen without damaging a real library:
+        // `-umbel-simulate needs-repair` (until Repair), `damaged` or `locked`.
+        if let simulated = Self.simulatedError(repairing: repairing) {
+            state = .failed(simulated)
+            return
+        }
+        #endif
         do {
             if repairing { try await kit.repair() } else { try await kit.open() }
             #if DEBUG
@@ -60,10 +81,26 @@ final class AppModel {
             let settings = try await kit.settings()
             self.settings = settings
             state = settings.hemisphere == nil ? .firstLaunch : .ready
+            rebuildReminders()
         } catch {
             state = .failed(error)
         }
     }
+
+    #if DEBUG
+    private static var simulation: String? { UserDefaults.standard.string(forKey: "umbel-simulate") }
+
+    private static func simulatedError(repairing: Bool) -> UmbelKitError? {
+        switch simulation {
+        case "needs-repair" where !repairing && !simulationRepaired: .library(.NeedsRepair)
+        case "damaged": .library(.WrongKeyOrDamaged)
+        case "locked": .deviceLocked
+        default: nil
+        }
+    }
+
+    private static var simulationRepaired = false
+    #endif
 
     func chooseHemisphere(_ hemisphere: Hemisphere) async {
         guard let kit else { return }
@@ -84,15 +121,57 @@ final class AppModel {
         do {
             let value = try await body(kit)
             revision += 1
+            rebuildReminders()
             return .success(value)
         } catch {
             return .failure(error)
         }
     }
 
+    /// Every schedule follows the hemisphere, so screens reload after it changes.
     func setHemisphere(_ hemisphere: Hemisphere) async {
         guard let kit else { return }
         try? await kit.setHemisphere(hemisphere)
         settings = try? await kit.settings()
+        revision += 1
+        rebuildReminders()
+    }
+
+    /// Turns the daily reminder on or off at `time` (`HH:MM`). Permission is asked only when
+    /// it's turned on (FR-031); refused, the reminder stays off. Returns whether it's on.
+    @discardableResult
+    func setReminders(on: Bool, time: String) async -> Bool {
+        guard let kit else { return false }
+        // Writes go in the order they were asked for, so the last time chosen is the one
+        // kept, however quickly a wheel turns.
+        let previous = reminderWrite
+        let write = Task { @MainActor in
+            await previous?.value
+            var on = on
+            if on, !Self.skipsPermission { on = await SystemReminderCenter.authorize() }
+            try? await kit.setReminders(on: on, time: time)
+            self.settings = try? await kit.settings()
+            self.rebuildReminders()
+            return on
+        }
+        reminderWrite = Task { _ = await write.value }
+        return await write.value
+    }
+
+    private var reminderWrite: Task<Void, Never>?
+
+    /// Replaces the pending reminders in the background; rebuilds run one after another.
+    func rebuildReminders() {
+        guard let reminders else { return }
+        Task { try? await reminders.rebuild() }
+    }
+
+    /// UI tests that aren't about the permission skip the system's prompt.
+    private static var skipsPermission: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-umbel-skip-permission")
+        #else
+        false
+        #endif
     }
 }

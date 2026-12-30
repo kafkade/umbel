@@ -16,6 +16,8 @@ use crate::library::{Library, Now};
 pub enum Fixture {
     /// Two plants due, one earlier, one later.
     TodayMixed,
+    /// One plant with watering, a root check and a feed all due today.
+    CareDue,
     /// Twenty plants, five due.
     TwentyPlants,
     /// Two hundred plants with two years of history; one plant has 50 photos.
@@ -26,6 +28,7 @@ impl Fixture {
     pub fn parse(name: &str) -> Option<Self> {
         match name {
             "today-mixed" => Some(Fixture::TodayMixed),
+            "care-due" => Some(Fixture::CareDue),
             "twenty-plants" => Some(Fixture::TwentyPlants),
             "two-hundred-plants" => Some(Fixture::TwoHundredPlants),
             _ => None,
@@ -253,6 +256,7 @@ fn specs(fixture: Fixture) -> Vec<Spec> {
     };
     match fixture {
         Fixture::TodayMixed => vec![spec(0, 0, 4), spec(1, 1, 4), spec(2, 1, 7), spec(3, 2, 1)],
+        Fixture::CareDue => vec![spec(2, 1, 4)],
         Fixture::TwentyPlants => (0..20)
             .map(|i| spec(i, i % 4, if i < 5 { 4 } else { 1 + (i as i64 % 2) }))
             .collect(),
@@ -313,6 +317,24 @@ impl Library {
                     }
                 }
                 w.watering(plant, last)?;
+                if matches!(fixture, Fixture::TodayMixed | Fixture::CareDue) {
+                    // These fix what's due today whatever the month, so their seasons are off.
+                    w.tx.execute(
+                        "UPDATE care_plan SET seasonal = 0 WHERE plant_id = ?1",
+                        params![plant.as_bytes()],
+                    )?;
+                }
+                if fixture == Fixture::CareDue {
+                    // The root check and the feed come round today.
+                    w.tx.execute(
+                        "UPDATE care_plan SET started_on = ?2 WHERE plant_id = ?1 AND task = 'root_check'",
+                        params![plant.as_bytes(), today.plus_days(-i64::from(CarePlan::ROOT_CHECK_DAYS)).to_string()],
+                    )?;
+                    w.tx.execute(
+                        "UPDATE care_plan SET active = 1, started_on = ?2 WHERE plant_id = ?1 AND task = 'fertilise'",
+                        params![plant.as_bytes(), today.plus_days(-21).to_string()],
+                    )?;
+                }
                 if fixture == Fixture::TwoHundredPlants && index == 0 {
                     for n in 0..50 {
                         let day = started.plus_days(n * 14);

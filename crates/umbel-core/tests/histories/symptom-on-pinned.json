@@ -1,0 +1,12 @@
+{
+  "about": "A symptom on a pinned plan brings the next check to tomorrow and leaves the pin alone.",
+  "plan": { "mode": "pinned", "pinned_days": 7, "started_on": "2027-01-01" },
+  "events": [
+    { "on": "2027-01-01", "kind": "done" },
+    { "on": "2027-01-04", "kind": "check", "soil": "not_sure", "symptoms": ["droopy"] }
+  ],
+  "expect": [
+    { "after": 1, "today": "2027-01-01", "next": "2027-01-08", "rhythm": 7.0, "confidence": "pinned" },
+    { "after": 2, "today": "2027-01-04", "next": "2027-01-05", "rhythm": 7.0, "confidence": "pinned" }
+  ]
+}

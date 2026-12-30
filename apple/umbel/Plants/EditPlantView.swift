@@ -31,6 +31,7 @@ struct EditPlantView: View {
                 }
                 .foregroundStyle(Palette.ink)
                 TextField("Notes (optional)", text: $notes, axis: .vertical)
+                    .accessibilityLabel("Notes")
             }
             .onPaper()
             if let problem { Text(problem) }

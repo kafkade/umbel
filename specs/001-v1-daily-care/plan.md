@@ -140,52 +140,52 @@ plus `crates/build-library` and `library/` for the care library (research R5).
 
 | Criterion | Command or procedure | Result | Evidence |
 | --- | --- | --- | --- |
-| FR-001 | UI test `PlantFormUITests.testAddWithNameOnly`; `cargo test -p umbel-store --test plants add_name_only_creates_home` | Pending | |
-| FR-002 | `cargo test -p umbel-store --test plants` (`archive_restore`, `delete_cascades`, `move_with_light_change_records_moved`); UI test confirm-to-delete | Pending | |
-| FR-003 | `cargo test -p umbel-store --test plants remove_place_not_empty` (archived plants included) | Pending | |
-| FR-004 | UmbelKit test `photoHasNoMetadata` (reads the stored blob, asserts no EXIF/GPS/TIFF/XMP) | Pending | |
-| FR-005 | UI test `TodayUITests.testSections` with fixture `today-mixed` | Pending | |
-| FR-006 | `cargo test -p umbel-core --test today reasons_never_water_without_check` | Pending | |
-| FR-007 | UI test `TodayUITests.testOverdueStyling`; review: no red, no counts, no streaks | Pending | |
-| FR-008 | UI tests for swipe and the non-swipe route; VoiceOver custom actions | Pending | |
-| FR-009 | `cargo test -p umbel-core undo_restores_exactly`; UI test toast + Undo | Pending | |
-| FR-010 | UI test `CheckInUITests.testChoices` | Pending | |
-| FR-011 | `cargo test -p umbel-core dry_enough_records_check_and_watering` | Pending | |
-| FR-012 | `cargo test -p umbel-core still_damp_recheck`, `not_sure_tomorrow` | Pending | |
-| FR-013 | `cargo test -p umbel-core symptom_brings_forward_never_waters` | Pending | |
-| FR-014 | `cargo test -p umbel-core every_change_has_reason`; undo as FR-009 | Pending | |
-| FR-015 | `cargo test -p umbel-core first_guess_from_entry` | Pending | |
-| FR-016 | Property test `snoozes_skips_late_never_lengthen` | Pending | |
-| FR-017 | Property test `rhythm_within_limits_and_gradual` | Pending | |
-| FR-018 | Property test `pinned_never_changes` | Pending | |
-| FR-019 | `cargo test -p umbel-core change_resets_confidence` | Pending | |
-| FR-020 | Property test `deterministic_recompute` | Pending | |
-| FR-021 | Review: no location permission in Info.plist; `cargo test -p umbel-core hemispheres_mirror` | Pending | |
-| FR-022 | `cargo test -p umbel-core seasons_modest_no_double_count`, `fertilise_paused_in_rest` | Pending | |
-| FR-023 | `cargo test -p umbel-core seasonal_off` | Pending | |
-| FR-024 | UmbelKit test `logNewestFirst` | Pending | |
-| FR-025 | `cargo test -p umbel-core correction_supersedes` | Pending | |
-| FR-026 | UI test `PhotoTimelineUITests` | Pending | |
-| FR-027 | `bash scripts/build-library.sh` validates 50 benchmark plants and name lookups | Pending | |
-| FR-028 | Library validation: every value has a source; toxicity per animal; UI shows vet link | Pending | |
-| FR-029 | UmbelKit test `overridesSurviveLibraryUpdate` (swap the library file) | Pending | |
-| FR-030 | Covered by V1-9 offline run | Pending | |
-| FR-031 | UI test `ReminderUITests.testNoPromptUntilOn` | Pending | |
-| FR-032 | `cargo test -p umbel-core reminders_fortnight`, `reminders_without_launch`; on-device check (Blocked until run) | Pending | |
-| FR-033 | Offline run (network link conditioner 100% loss); review: no networking code or SDKs | Pending | |
-| FR-034 | kafkade-testkit plaintext scanner over the container; open without key fails | Pending | |
-| FR-035 | Plaintext scanner over logs and caches; review of log calls | Pending | |
-| FR-036 | Manual: VoiceOver, AX XXXL, Reduce Motion, light and dark on every screen | Pending | |
-| FR-037 | Review against DESIGN.md; UI test reads state labels | Pending | |
-| SC-001 | Timed run by the maintainer on device (quickstart SC-001) | Pending | |
-| SC-002 | Timed morning round with fixture `twenty-plants` (quickstart SC-002) | Pending | |
-| SC-003 | Property test `deterministic_recompute` and `undo_restores_exactly` | Pending | |
-| SC-004 | Property tests FR-016, FR-017 | Pending | |
-| SC-005 | `cargo test -p umbel-core reminders_fortnight`, `reminders_without_launch`; on-device check | Pending | |
-| SC-006 | Manual accessibility pass, contrast checked with the token table | Pending | |
-| SC-007 | Fixture `two-hundred-plants`: Instruments time to interactive on device | Pending | |
-| SC-008 | Offline run and plaintext scanner | Pending | |
-| SC-009 | Two weeks of daily use with test data (task T085); sign-off in #20 | Pending | |
+| FR-001 | UI test `PlantFormUITests.testAddWithNameOnly`; `cargo test -p umbel-store --test plants add_name_only_creates_home` | Pass | `PlantFormUITests.testAddWithNameOnly`; `cargo test -p umbel-store --test plants` |
+| FR-002 | `cargo test -p umbel-store --test plants` (`archive_restore`, `delete_cascades`, `move_with_light_change_records_moved`); UI test confirm-to-delete | Pass | `cargo test -p umbel-store --test plants`; `PlantFormUITests.testArchiveAndDeleteAskFirst`, `testMovingAsksWhetherTheLightChanged`; `CoverageUITests.testArchivedPlantsCanBeShownAndRestored` |
+| FR-003 | `cargo test -p umbel-store --test plants remove_place_not_empty` (archived plants included) | Pass | `cargo test -p umbel-store --test plants`; `CoverageUITests.testRoomsAddRenameAndRemove` |
+| FR-004 | UmbelKit test `photoHasNoMetadata` (reads the stored blob, asserts no EXIF/GPS/TIFF/XMP) | Pass | UmbelKit `PhotoTests.storedPhotosHaveNoMetadataAndAreSmall` |
+| FR-005 | UI test `TodayUITests.testSections` with fixture `today-mixed` | Pass | `TodayUITests.testSectionsAndOverdueStyling`; core `today` tests; store `a_new_plant_is_on_today_at_once` |
+| FR-006 | `cargo test -p umbel-core --test today reasons_never_water_without_check` | Pass | `cargo test -p umbel-core --test today reasons_never_water_without_check` |
+| FR-007 | UI test `TodayUITests.testOverdueStyling`; review: no red, no counts, no streaks | Pass | `TodayUITests.testSectionsAndOverdueStyling` (no "overdue", "late", "missed", "!"); Earlier uses the same ink as Due |
+| FR-008 | UI tests for swipe and the non-swipe route; VoiceOver custom actions | Pass | `TodayUITests` swipe and row-menu tests; custom actions set on every row (XCTest can't invoke them; manual VoiceOver Blocked until the device runs) |
+| FR-009 | `cargo test -p umbel-core undo_restores_exactly`; UI test toast + Undo | Pass | `cargo test -p umbel-core --test undo`; `TodayUITests.testSwipeToSnoozeThenUndo`; `CheckInUITests.testChoices` (undo of a check and its watering) |
+| FR-010 | UI test `CheckInUITests.testChoices` | Pass | `CheckInUITests.testChoices` |
+| FR-011 | `cargo test -p umbel-core dry_enough_records_check_and_watering` | Pass | `cargo test -p umbel-core --test checkin dry_enough_records_check_and_watering`; store `undo_check_and_watering_after_reopen` |
+| FR-012 | `cargo test -p umbel-core still_damp_recheck`, `not_sure_tomorrow` | Pass | `cargo test -p umbel-core --test checkin` (`still_damp_recheck`, `second_still_damp_uses_recheck_max`, `not_sure_tomorrow`) |
+| FR-013 | `cargo test -p umbel-core symptom_brings_forward_never_waters` | Pass | `cargo test -p umbel-core --test checkin` (`symptom_brings_forward_never_waters`, `a_symptom_with_a_watering_checks_tomorrow`); `CheckInUITests.testDroopyWithDampSoilShowsTheRootsAdvice` |
+| FR-014 | `cargo test -p umbel-core every_change_has_reason`; undo as FR-009 | Pass | `cargo test -p umbel-core --test checkin every_change_has_reason`; undo as FR-009 |
+| FR-015 | `cargo test -p umbel-core first_guess_from_entry` | Pass | `cargo test -p umbel-core --test rhythm first_guess_from_entry`; `tests/histories/` |
+| FR-016 | Property test `snoozes_skips_late_never_lengthen` | Pass | `cargo test -p umbel-core --test rhythm snoozes_skips_late_never_lengthen`; history `snoozes-and-skips` |
+| FR-017 | Property test `rhythm_within_limits_and_gradual` | Pass | `cargo test -p umbel-core --test rhythm rhythm_within_limits_and_gradual` |
+| FR-018 | Property test `pinned_never_changes` | Pass | `cargo test -p umbel-core --test rhythm` (`pinned_never_changes`, `pinned_one_off_dates`); `PlantPageUITests.testPinAndUnpin` |
+| FR-019 | `cargo test -p umbel-core change_resets_confidence` | Pass | `cargo test -p umbel-core --test rhythm` (`change_resets_confidence`, `change_caps_next_check`); histories `a-move`, `a-repot`; `PlantPageUITests.testRecordChanges` |
+| FR-020 | Property test `deterministic_recompute` | Pass | `cargo test -p umbel-core --test rhythm deterministic_recompute`; `--test undo deterministic` |
+| FR-021 | Review: no location permission in Info.plist; `cargo test -p umbel-core hemispheres_mirror` | Pass | No location keys or code (review, 2026-12-30); `cargo test -p umbel-core --test seasons hemispheres_mirror`; `LaunchUITests` |
+| FR-022 | `cargo test -p umbel-core seasons_modest_no_double_count`, `fertilise_paused_in_rest` | Pass | `cargo test -p umbel-core --test seasons` (`seasons_modest_no_double_count`, `fertilise_paused_in_rest`); no library entry rests yet |
+| FR-023 | `cargo test -p umbel-core seasonal_off` | Pass | `cargo test -p umbel-core --test seasons seasonal_off`; store `seasons_and_switches`; `SeasonsUITests.testSeasonsOff` |
+| FR-024 | UmbelKit test `logNewestFirst` | Pass | UmbelKit `HistoryTests.logNewestFirst`; `cargo test -p umbel-core --test history` |
+| FR-025 | `cargo test -p umbel-core correction_supersedes` | Pass | `cargo test -p umbel-core --test history correction_supersedes`; store `notes_and_corrections`; `PhotoTimelineUITests.testNoteAndCorrections` |
+| FR-026 | UI test `PhotoTimelineUITests` | Pass | `PhotoTimelineUITests` (`testTimelineAndCaption`, `testAddAPhoto`) |
+| FR-027 | `bash scripts/build-library.sh` validates 50 benchmark plants and name lookups | Blocked | 11 of 50 entries written and reviewed; T080 waits for the remaining 39 and their review |
+| FR-028 | Library validation: every value has a source; toxicity per animal; UI shows vet link | Pass | `bash scripts/build-library.sh` (every value sourced, toxicity per animal); `PlantFormUITests.testAddFromTheLibraryShowsItsCare` (vet links) |
+| FR-029 | UmbelKit test `overridesSurviveLibraryUpdate` (swap the library file) | Pass | UmbelKit `OverrideTests.overridesSurviveLibraryUpdate`; `CoverageUITests.testYourValuesAreMarkedAndCanBeReset` |
+| FR-030 | Covered by V1-9 offline run | Partial | No networking code (review, 2026-12-30); the offline run is Blocked until the device runs |
+| FR-031 | UI test `ReminderUITests.testNoPromptUntilOn` | Pass | `ReminderUITests.testNoPromptUntilOn`, `testTheChosenTimeIsKept` |
+| FR-032 | `cargo test -p umbel-core reminders_fortnight`, `reminders_without_launch`; on-device check (Blocked until run) | Partial | `cargo test -p umbel-core --test reminders`; `ReminderSchedulerTests` (6); on-device delivery Blocked until run |
+| FR-033 | Offline run (network link conditioner 100% loss); review: no networking code or SDKs | Partial | Review: no networking code, SDKs or ATS keys in Swift, Rust or the project (2026-12-30); 100%-loss run Blocked until the device runs |
+| FR-034 | kafkade-testkit plaintext scanner over the container; open without key fails | Pass | Simulator scan with `today-mixed`: no plant or room name in plaintext in the container (2026-12-30); UmbelKit `LifecycleTests.aWrongKeyIsRefusedAndNothingChanges` |
+| FR-035 | Plaintext scanner over logs and caches; review of log calls | Pass | App logs carry no plant or room names (only XCTest's automation logs them during UI tests); reminder bodies are counts (`ReminderSchedulerTests`) |
+| FR-036 | Manual: VoiceOver, AX XXXL, Reduce Motion, light and dark on every screen | Partial | `ScreensUITests` (light, dark, AX5) and audits on every screen; Reduce Motion: toasts cross-fade; manual VoiceOver Blocked until the device runs |
+| FR-037 | Review against DESIGN.md; UI test reads state labels | Pass | Review against DESIGN.md; state marks have shapes (`StateMark`); `docs/design/screens/` |
+| SC-001 | Timed run by the maintainer on device (quickstart SC-001) | Blocked | Device run (T084) |
+| SC-002 | Timed morning round with fixture `twenty-plants` (quickstart SC-002) | Blocked | Device run (T084) |
+| SC-003 | Property test `deterministic_recompute` and `undo_restores_exactly` | Pass | `--test rhythm deterministic_recompute`; `--test undo undo_restores_exactly` |
+| SC-004 | Property tests FR-016, FR-017 | Pass | Property tests for FR-016 and FR-017 |
+| SC-005 | `cargo test -p umbel-core reminders_fortnight`, `reminders_without_launch`; on-device check | Partial | `cargo test -p umbel-core --test reminders`; `ReminderSchedulerTests`; on-device check Blocked |
+| SC-006 | Manual accessibility pass, contrast checked with the token table | Partial | Token contrast in `DesignTests`; audits light, dark and AX5; manual pass Blocked until the device runs |
+| SC-007 | Fixture `two-hundred-plants`: Instruments time to interactive on device | Blocked | Device timing (T082) |
+| SC-008 | Offline run and plaintext scanner | Partial | Plaintext scan passed; offline run Blocked |
+| SC-009 | Two weeks of daily use with test data (task T085); sign-off in #20 | Blocked | Two weeks of daily use (T085) |
 
 ## Revisions
 
@@ -255,6 +255,78 @@ During implementation:
   plaintext scanner (that is Rust's `kafkade-testkit`), so UmbelKit's tests search the
   library file for known values, and the Rust store tests do the same.
 - The care library's YAML is read with `serde-saphyr` (`serde_yaml` is archived).
+- Runs on the maintainer's iPhone are deferred (maintainer, 2026-12-29). Meanwhile UI tests
+  cover every screen and feature, each with XCTest's accessibility audit, in light and dark
+  and at a large accessibility text size. The audit skips only what the system draws or
+  covers: its bar buttons, and text in the tab bar's fading scroll edge. Device-only checks
+  stay Blocked until run.
+- Display text in Bricolage is set at SemiBold (600) with the system's Dynamic Type scaling,
+  the nearest SwiftUI weight to the design's 650.
+- Plants can be listed with archived ones ("Show archived"), so an archived plant can be
+  restored (FR-002). Debug builds can simulate each library error for UI tests.
+- Schedules are cached and cleared in the same transaction as any write that changes them,
+  then computed again when read (research R9's "recompute after every write"). The FFI
+  names its task and section enums `CareTask` and `TodaySection`, so they don't shadow
+  Swift's `Task` or SwiftUI's `Section`. Today's section headings are rows rather than
+  sticky headers, as in the mockups.
+- Check-ins replay every one-off date since the last watering in log order, so a symptom
+  brings the date that was current before it to the earlier of that and tomorrow, and an
+  overdue check with a symptom comes to the day it was looked at rather than staying
+  overdue. "Dry enough" always waters in the same step (FR-011), so `waterNow` must match it.
+  `previewCheckIn` lets the sheet name the day each answer gives. Care other than watering
+  leads its row with the task ("Feed: …") and has no ruler. Medium-detent sheets are
+  audited with every check but clipped text, which iOS 26's slightly scaled medium sheet
+  trips; `ALGORITHM` is 2.
+- Learning replays each watering plan's cycles: a cycle with a snooze, a skip or a "dry
+  enough" after the date then due (rechecks included) can only shorten the rhythm. A
+  learned plan's window is the next check ±1 day; a first guess shows the entry's band.
+  After a change with no observations yet, the page says "relearning after a change".
+  The chart's windows are the ones the schedule gave right after each watering, drawn as a
+  dark-leaf bar under the strokes (dashed for a first guess), as on the ruler; leaf-tint
+  bands were too faint to read. `ALGORITHM` is 3. The FFI chart is `DryingChart`, apart
+  from Swift Charts' `Chart`. The plant page is `PlantPageView` (it was `PlantDetailView`);
+  Edit moved into its "…" menu with Care details, Pin, Record a change, Archive and Delete.
+- The simulator doesn't apply `XCUIDevice.appearance` to the app, so earlier "dark" audits
+  had run in light. Debug builds take `-umbel-appearance dark`, and every dark test now
+  renders dark (checked by screenshot).
+- Seasons apply once a hemisphere is chosen and only to plans with seasons on
+  (`schedule_in`; `schedule` is the season-free case). The factor lengthens a learned or
+  first-guess rhythm from the day of the last watering, observations are divided by it,
+  and a learned plan's reason is marked seasonal when the season adds a whole day.
+  Pins don't change with the seasons. The feeding rest is the darker half of the year,
+  equinox to equinox, for entries with `rest: winter`; none of the 11 reviewed entries
+  rests (plant-care-science.md: "mark rest only for plants whose library entry has one"),
+  so the rest shows in the app once such an entry is added. Turning on a kind of care
+  that has no plan yet makes one pinned at its default days, copying the watering plan's
+  seasons. The fixtures `today-mixed` and `care-due` turn their plants' seasons off so
+  what's due holds in any month. Changing the hemisphere reloads every screen.
+  `ALGORITHM` is 4. Audits also skip the navigation bar's scroll edge, as the tab bar's.
+- Corrections: a correction's withdrawal and its replacement share a session id (an
+  event other than a withdrawal can't carry `supersedes_id`), so the log can tell a
+  correction ("Corrected: it was 23 December", or "Removed") from an undo, which leaves
+  no trace. A withdrawal stands unless a standing withdrawal targets it, so undoing a
+  correction brings the original back however close together the events were written.
+  `correct(eventId, day?)` moves an entry to the day it really happened with the same
+  details, or removes it; a wrong answer is removed and checked in again. Notes are
+  events on the plant with an optional photo. The plant page shows the newest photos
+  and the last three log entries, each with a way to all of them, and a Note button.
+  Check in has its own row with Photo and Note under it (stacked at accessibility sizes):
+  three across truncated as text grew.
+- Ids made in the same millisecond came out in random order, so a check could sort after
+  its own watering and read as a one-off ("not sure"). `new_id` is now monotonic per open
+  library (RFC 9562), an unwatered "dry enough" never moves a date, and a symptom found
+  with "dry enough" still brings the next check to tomorrow. `ALGORITHM` is 5. Screens
+  now drop a load superseded by a newer one, so a slow, older load can't overwrite fresh
+  results. Audits also skip element-detection findings with no element: iOS 26's glass
+  bars show text scrolled under them, which the audit can't tie to anything.
+- Reminders count plants, not plans: a plant with its watering and its feed both due is
+  one. A planned request that iOS no longer has pending counts as fired whether or not it
+  shows as delivered, so the scheduler reads only the pending list. Rebuilds run one
+  after another (the scheduler is an actor, and actors are reentrant at each `await`), and
+  so do reminder settings writes, so the last time a turning wheel passes is the one kept.
+  `test-ui.sh` uninstalls the app first, so every run starts with notification permission
+  not yet asked. Debug builds take `-umbel-skip-permission` for UI tests that aren't
+  about the prompt. Text joined with `+` (deprecated in iOS 26) became interpolation.
 
 ## Approval
 

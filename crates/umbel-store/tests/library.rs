@@ -225,3 +225,19 @@ fn running_out_of_space_saves_nothing() {
         Some("[]")
     );
 }
+
+/// Ids made in the same millisecond still come out in order, so the log keeps the order
+/// things were written in (a check before its watering).
+#[test]
+fn ids_are_ordered_within_a_millisecond() {
+    let dir = tempfile::tempdir().unwrap();
+    let now = umbel_store::Now {
+        utc_ms: 1_799_582_400_000,
+        tz: "Europe/London".into(),
+    };
+    let (library, _) =
+        umbel_store::Library::open(&dir.path().join("library.db"), &[4; 32], &now).unwrap();
+    let ids: Vec<_> = (0..500).map(|_| library.new_id(&now).unwrap()).collect();
+    assert!(ids.windows(2).all(|w| w[0].as_bytes() < w[1].as_bytes()));
+    assert!(ids.iter().all(|id| id.unix_ms() == 1_799_582_400_000));
+}

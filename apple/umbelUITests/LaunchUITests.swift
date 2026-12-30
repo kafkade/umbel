@@ -33,8 +33,7 @@ final class LaunchUITests: XCTestCase {
         XCTAssertFalse(again.staticTexts["Where are your plants?"].exists)
 
         again.tabBars.buttons["Plants"].tap()
-        again.buttons["More"].tap()
-        again.buttons["Settings"].tap()
+        again.more("Settings")
         XCTAssertTrue(again.staticTexts["Where your plants are"].waitForExistence(timeout: 5))
         XCTAssertTrue(again.segmentedControls.buttons["South"].isSelected)
         try again.audit()

@@ -146,6 +146,12 @@ Symbols for icons. The mockups draw simple stand-in icons; the app uses SF Symbo
 headings, the plant name and the spec numerals; all other text is SF with Dynamic Type.
 The app bundles Bricolage Grotesque for those display roles only.
 
+## Screens as built
+
+[screens/](screens/) holds the app as built, from `ScreensUITests`: every main screen in
+light, dark and at the largest accessibility text size (AX5). Regenerate them with
+`scripts/screens.sh` after a UI test run with a result bundle.
+
 ## Regenerating
 
 [mockups/build.py](mockups/build.py) writes every HTML file and image (standard library,

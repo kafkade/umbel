@@ -27,6 +27,7 @@ impl Library {
             if changed == 0 {
                 return Err(Error::NotFound);
             }
+            crate::events::invalidate_plant(tx, plant)?;
             Ok(())
         })
     }
@@ -48,6 +49,7 @@ impl Library {
             if changed == 0 {
                 return Err(Error::NotFound);
             }
+            crate::events::invalidate_plant(tx, plant)?;
             Ok(())
         })
     }

@@ -47,7 +47,10 @@ struct PlacesView: View {
                 Button {
                     naming = Naming(place: nil, text: "")
                 } label: {
-                    Label("Add a room", systemImage: "plus")
+                    HStack(spacing: 8) {
+                        Image(systemName: "plus").accessibilityHidden(true)
+                        Text("Add a room").fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 Text("Drag to reorder. A room with plants can't be removed until they're moved, archived plants included.")
                     .font(.footnote)

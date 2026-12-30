@@ -14,6 +14,8 @@ fi
 udid=$(bash scripts/sim.sh)
 [[ -f apple/umbel/Resources/care-library.db ]] || bash scripts/build-library.sh
 xcodegen --quiet --spec apple/project.yml
+# Notification permission belongs to the install: start each run from "not asked".
+xcrun simctl uninstall "$udid" com.kafkade.umbel 2>/dev/null || true
 xcodebuild test -project apple/umbel.xcodeproj -scheme umbel \
   -destination "platform=iOS Simulator,id=$udid" \
   -only-testing:umbelUITests -quiet "$@"

@@ -9,6 +9,7 @@ struct PlantListView: View {
     @State private var plants: [PlantSummary] = []
     @State private var places: [Place] = []
     @State private var room: String?
+    @State private var showArchived = false
     @State private var adding = false
     @State private var route: Route?
 
@@ -36,7 +37,7 @@ struct PlantListView: View {
         }
         .background(Palette.ground)
         .navigationTitle("Plants")
-        .navigationDestination(for: String.self) { id in PlantDetailView(plantId: id) }
+        .navigationDestination(for: String.self) { id in PlantPageView(plantId: id) }
         .navigationDestination(item: $route) { route in
             switch route {
             case .rooms: PlacesView()
@@ -51,11 +52,16 @@ struct PlantListView: View {
                 Button { route = .rooms } label: { Label("Rooms", systemImage: "square.split.2x2") }
             }
             ToolbarItem(placement: .secondaryAction) {
+                Button { showArchived.toggle() } label: {
+                    Label(showArchived ? "Hide archived" : "Show archived", systemImage: "archivebox")
+                }
+            }
+            ToolbarItem(placement: .secondaryAction) {
                 Button { route = .settings } label: { Label("Settings", systemImage: "gearshape") }
             }
         }
         .sheet(isPresented: $adding) { AddPlantFlow() }
-        .task(id: model.revision) { await load() }
+        .task(id: "\(model.revision)-\(showArchived)") { await load() }
     }
 
     private var columns: [GridItem] {
@@ -69,7 +75,8 @@ struct PlantListView: View {
     }
 
     private var summary: String {
-        let p = plants.count, r = Set(plants.map(\.placeId)).count
+        let active = plants.filter { !$0.archived }
+        let p = active.count, r = Set(active.map(\.placeId)).count
         return "\(p) \(p == 1 ? "plant" : "plants") in \(r) \(r == 1 ? "room" : "rooms")"
     }
 
@@ -114,8 +121,11 @@ struct PlantListView: View {
 
     private func load() async {
         guard let kit = model.kit else { return }
-        plants = (try? await kit.plants()) ?? []
-        places = (try? await kit.places()) ?? []
+        let plants = (try? await kit.plants(includeArchived: showArchived)) ?? []
+        let places = (try? await kit.places()) ?? []
+        guard !Task.isCancelled else { return }
+        self.plants = plants
+        self.places = places
         if let room, !places.contains(where: { $0.id == room }) { self.room = nil }
     }
 }
@@ -126,9 +136,10 @@ struct PlantCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            PlantPhoto(photoId: plant.coverPhotoId)
-                .aspectRatio(1, contentMode: .fill)
-                .frame(maxWidth: .infinity)
+            Color.clear
+                .aspectRatio(1, contentMode: .fit)
+                .overlay { PlantPhoto(photoId: plant.coverPhotoId) }
+                .clipped()
             Text(plant.name)
                 .displayFont(.cardName)
                 .foregroundStyle(Palette.ink)
@@ -138,6 +149,11 @@ struct PlantCard: View {
                 .foregroundStyle(Palette.inkSecondary)
             if let kind = plant.acceptedName {
                 Text(kind).font(.footnote).italic().foregroundStyle(Palette.inkSecondary)
+            }
+            if plant.archived {
+                Label("Archived", systemImage: "archivebox")
+                    .font(.footnote)
+                    .foregroundStyle(Palette.inkSecondary)
             }
         }
         .accessibilityElement(children: .combine)
