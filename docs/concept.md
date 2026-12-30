@@ -141,7 +141,7 @@ its own sync. umbel's side is milestone 1.1.
 
 | Date | Decision |
 | --- | --- |
-| 2026-12-28 | Name: **umbel**, lowercase everywhere, "by kafkade". Pending clearance ([#6](https://github.com/kafkade/umbel/issues/6)) |
+| 2026-12-28 | Name: **umbel**, lowercase everywhere, "by kafkade". Cleared and kept on 2026-12-29 ([#6](https://github.com/kafkade/umbel/issues/6)) |
 | 2026-12-28 | Mark: "12b, Uneven, bare": three uneven stalks; the newest bud is an ember dot with no ring, on a Leaf `#8FB573` tile ([brand guidelines](../brand/brand-guidelines.md)) |
 | 2026-12-28 | Free and open source: AGPL-3.0-only with the kafkade names policy |
 | 2026-12-29 | Privacy first: no account, no umbel server, the person's data never sold or shared; encrypted at rest through kafkade-core |
@@ -152,6 +152,7 @@ its own sync. umbel's side is milestone 1.1.
 | 2026-12-29 | Care data sources don't need an open licence, but must be free to read, use and reference with proper attribution; umbel writes its own values and credits them ([#7](https://github.com/kafkade/umbel/issues/7)) |
 | 2026-12-29 | umbel's own care library is CC0, bundled in the app and works offline |
 | 2026-12-29 | Architecture ([ADR 0001](adr/0001-app-architecture.md), [#2](https://github.com/kafkade/umbel/issues/2)): SwiftUI over a small pure Rust core (care schedule, library lookups) and a Rust store on kafkade-core, bound with UniFFI; one multiplatform target, floor iOS and macOS 26 |
+| 2026-12-29 | Name clearance ([#6](https://github.com/kafkade/umbel/issues/6), [findings](research/name-clearance.md)): no live US trademark for UMBEL; Umbel Digital Greenhouse (umbel.app) is a garden app with the same name. The maintainer reopened naming, then kept **umbel** the same day: the umbel.app site looks like a placeholder claiming the name rather than a working product, and umbel grows on umbel.kafkade.com first. trowel is the reserve name |
 | 2026-12-29 | Care for two without accounts or a shared iCloud account, through kafkade-core ([kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48)) |
 | 2026-12-29 | Optional AI only with the person's own key, off by default, later |
 | 2026-12-29 | Release plan: alpha 0.1.0, then 1.0, care for two, every device, the library, the garden; each issue labelled `spec` when it needs a Spec Kit feature and `semver:*` for its bump |
