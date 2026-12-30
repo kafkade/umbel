@@ -74,9 +74,10 @@ materially affect scope, architecture, privacy, or how people's data is kept or 
 
 ## Architecture boundaries
 
-Not decided. The architecture ADR ([#2](https://github.com/kafkade/umbel/issues/2))
-chooses between a SwiftUI app with a small pure Rust core and a Swift-only app, both on
-kafkade-core. Whatever it decides, care-schedule logic (intervals, check-ins, learning,
+Not decided yet. [ADR 0001](docs/adr/0001-app-architecture.md) (Proposed,
+[#2](https://github.com/kafkade/umbel/issues/2)) recommends a SwiftUI app over a small
+pure Rust core bound with UniFFI, on kafkade-core; nothing is built until the maintainer
+accepts it. Whatever it decides, care-schedule logic (intervals, check-ins, learning,
 seasons) stays pure and testable, and storage, backups and sync go through kafkade-core.
 
 ## Spec-Driven Workflow

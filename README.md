@@ -45,6 +45,7 @@ iPhone first; iPad, Mac and Apple Watch later. Distributed free through the App 
 | [docs/concept.md](docs/concept.md) | Why umbel, what it does better, v1 scope, decisions |
 | [docs/roadmap.md](docs/roadmap.md) | Stages, releases and how issues are marked |
 | [docs/research/](docs/research/) | Care data sources and licences; the science of plant care |
+| [docs/adr/](docs/adr/) | Architecture decisions |
 | [DESIGN.md](DESIGN.md) | The app's visual system: The Garden Catalogue |
 | [docs/design/](docs/design/README.md) | Mockups of Today and the plant page, and how they were chosen |
 | [brand/brand-guidelines.md](brand/brand-guidelines.md) | The mark, colour, and assets |
