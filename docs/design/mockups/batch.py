@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The second batch of umbel mockups (spec 001, task T028): every screen the first batch
 (build.py) didn't cover, in the chosen world, The Garden Catalogue, so they can be chosen
-together. Two screens have two layouts to choose from: the Plants tab (A, B) and Add plant
-(A, B).
+together. The maintainer chose them on 2026-12-29: the Plants tab as a catalogue of photos,
+Add plant as a library search first, the rest as shown.
 
     python3 docs/design/mockups/batch.py            # HTML and WebP images
     python3 docs/design/mockups/batch.py --no-png   # HTML only
@@ -53,6 +53,12 @@ CSS = """
 .card .nm{font-family:'Bricolage Grotesque',sans-serif;font-weight:650;font-size:19px;letter-spacing:-.02em;margin-top:8px}
 .card .pl{color:var(--ink2);font-size:15px}
 .card .due{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;margin-top:4px;border-top:1px solid var(--rule);padding-top:6px}
+.ax .card .nm{font-size:calc(19px*var(--s))}
+.ax .card .pl{font-size:calc(15px*var(--s))}
+.ax .card .due{font-size:calc(13px*var(--s))}
+.ax .card img,.ax .card .ph{height:240px}
+.ax .scope span{font-size:calc(15px*var(--s))}
+.ax .sub{font-size:calc(15px*var(--s))}
 .blk{padding:22px 16px 0}
 .blk h4{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:650;font-size:15px;color:var(--ink);border-top:2px solid var(--ink);padding-top:10px;margin-bottom:4px}
 .blk h4::before{content:'';width:16px;height:12px;background:var(--band);border-radius:60% 40% 55% 45%/55% 60% 40% 45%}
@@ -180,11 +186,6 @@ def img(p, embed, cls="photo", style=""):
             f'style="width:100%;height:100%;object-fit:cover;transform:scale({z});transform-origin:{pos}"></div>')
 
 
-def kind(p):
-    """A scientific name in italics; "No kind chosen" isn't one."""
-    return p["kind"] if p["kind"] == "No kind chosen" else f'<i>{p["kind"]}</i>'
-
-
 def lobe(t):
     return (f'<svg class="lobe" viewBox="0 0 300 170" aria-hidden="true"><path d="M40 90C20 40 90 5 160 18s140 10 135 70-70 90-140 70S60 140 40 90Z" fill="{t["band"]}" opacity=".55"/></svg>')
 
@@ -213,24 +214,9 @@ def glyph(kind, t):
 
 
 # ---------------------------------------------------------------------------- Plants tab
-def plants_list(d, t, e, ax=False):
-    """A: a ruled list grouped by room, each row with its next check in words."""
-    secs = []
-    for room in ROOMS:
-        rows = [p for p in PLANTS if p["place"] == room]
-        if not rows:
-            continue
-        items = "".join(
-            f'<div class="prow">{img(p, e)}<div class="txt" style="flex:1;min-width:0"><div class="name">{p["name"]}</div>'
-            f'<small>{kind(p)}</small></div><span class="nx">{p["next"]}</span><span class="chev">›</span></div>'
-            for p in rows)
-        secs.append(f'<section class="sec"><h2>{room}<span class="cnt">{len(rows)}</span></h2>{items}</section>')
-    return (large(t, "Plants", "7 plants in 5 rooms", PLUS) +
-            f'<div class="search">{SEARCH}Search your plants</div><main>{"".join(secs)}</main>{b.tabbar("plants")}')
-
-
-def plants_grid(d, t, e):
-    """B: a catalogue of photographs, two to a row, the next check under each."""
+def plants_grid(d, t, e, ax=False):
+    """The Plants tab (chosen): a catalogue of photographs, two to a row (one at
+    accessibility text sizes), the next check under each."""
     cards = "".join(
         f'<div class="card">{img(p, e, "ph" if p.get("crop") else "", "height:170px;border-radius:2px")}'
         f'<div class="nm">{p["name"]}</div><div class="pl">{p["place"]}</div>'
@@ -238,7 +224,7 @@ def plants_grid(d, t, e):
         for p in PLANTS[:6])
     return (large(t, "Plants", "7 plants in 5 rooms", PLUS) +
             f'<div class="scope"><span class="on">All</span>' + "".join(f"<span>{r}</span>" for r in ROOMS[:3]) + "</div>"
-            f'<main><div class="grid">{cards}</div></main>{b.tabbar("plants")}')
+            f'<main><div class="grid"{" style=grid-template-columns:1fr" if ax else ""}>{cards}</div></main>{b.tabbar("plants")}')
 
 
 def plural(n):
@@ -257,23 +243,9 @@ def places(d, t, e):
 
 
 # ---------------------------------------------------------------------------- Add plant
-def add_form(d, t, e):
-    """A: one form; the kind is an optional row that opens the library search."""
-    return (b.today_body(d, t, e, False) + '<div class="scrim"></div>'
-            f'<div class="sheet tall">{sheet_bar("Cancel", "New plant", "Add")}'
-            f'<div class="photo-pick"><div class="slot">{b.icon("camera", t["ink2"], 26)}</div><div class="opts"><span>Take a photo</span><span>Choose from your library</span></div></div>'
-            f'<div class="f"><input value="Herb pothos" aria-label="Name"></div>'
-            f'<div class="f"><span class="k">Room</span><span class="v link">Kitchen ›</span></div>'
-            f'<div class="f"><span class="k">Kind</span><span class="v link"><i>Epipremnum aureum</i> ›</span></div>'
-            f'<div class="blk" style="padding:20px 0 0"><h4>Starting care</h4>'
-            f'<div class="f"><span class="k">First check</span><span class="v">Today, a first look</span></div>'
-            f'<div class="f"><span class="k">Then</span><span class="v">3 to 5 days after watering</span></div>'
-            f'<div class="f"><span class="k">Light</span><span class="v">Medium</span></div>'
-            f'<p class="foot">From umbel\'s care library, labelled a first guess. umbel learns this plant\'s rhythm from your checks.</p></div></div>')
-
-
 def add_search(d, t, e):
-    """B: search first. Every kind that matches is offered; nothing is picked for you."""
+    """Add plant (chosen): search the library first. Every kind that matches is offered;
+    nothing is picked for you."""
     matches = [
         ("Epipremnum aureum", "Devil's ivy · golden pothos", "Toxic to cats and dogs", True),
         ("Hedera helix", "English ivy", "Toxic to cats and dogs", False),
@@ -492,12 +464,10 @@ def choose_day(d, t, e):
 
 
 SCREENS = {
-    "plants-a": (844, plants_list),
-    "plants-b": (844, plants_grid),
-    "plants-a-ax": (1500, lambda d, t, e: plants_list(d, t, e, True)),
+    "plants": (844, plants_grid),
+    "plants-ax": (1500, lambda d, t, e: plants_grid(d, t, e, True)),
     "rooms": (844, places),
-    "add-a": (844, add_form),
-    "add-b": (844, add_search),
+    "add": (844, add_search),
     "edit-move": (844, edit_move),
     "care-details": (1500, care_details),
     "care-log": (844, care_log),
@@ -514,7 +484,7 @@ SCREENS = {
     "error-damaged": (844, error_damaged),
     "storage-full": (844, storage_full),
 }
-THEMES_FOR = {"plants-a": ("light", "dark"), "care-details": ("light", "dark"), "settings": ("light", "dark")}
+THEMES_FOR = {"plants": ("light", "dark"), "care-details": ("light", "dark"), "settings": ("light", "dark")}
 
 
 def page(screen, theme):

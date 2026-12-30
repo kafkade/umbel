@@ -6,9 +6,14 @@
 
 mod error;
 mod library;
+mod plants;
 
 pub use error::UmbelError;
 pub use library::{Hemisphere, Now, Opening, Settings, UmbelLibrary};
+pub use plants::{
+    CareValues, DrynessTarget, LibraryEntry, LibraryMatch, LightGroup, NewPhoto, Origin, PhotoRef,
+    Place, PlantChanges, PlantSummary, Source, Toxicity,
+};
 
 uniffi::setup_scaffolding!();
 

@@ -1,7 +1,8 @@
 # Design: Today and the plant page
 
 Mockups for [#8](https://github.com/kafkade/umbel/issues/8). **Chosen by the maintainer on
-2026-12-29: The Garden Catalogue.** The visual system is recorded in
+2026-12-29: The Garden Catalogue.** The other screens of the alpha follow
+[below](#the-remaining-screens-second-batch). The visual system is recorded in
 [DESIGN.md](../../DESIGN.md); these mockups are the reference for spec 001
 ([#1](https://github.com/kafkade/umbel/issues/1)), and the build under #10 and #14.
 
@@ -23,26 +24,23 @@ lobe under the title, palette and Bricolage Grotesque, and leaf lobe markers on 
 
 ## The remaining screens (second batch)
 
-Rendered for spec 001's task T028, in the same world, so every screen of the alpha can be
+Rendered for spec 001's task T028, in the same world, so every screen of the alpha could be
 chosen together and stay cohesive. Generator: [mockups/batch.py](mockups/batch.py), which
-reuses [mockups/build.py](mockups/build.py). **Awaiting the maintainer's choice**; no screen
-below is built until it's recorded here.
+reuses [mockups/build.py](mockups/build.py). **Chosen by the maintainer on 2026-12-29:** the
+Plants tab as a catalogue of photos (over a ruled list), Add plant as a search of the
+library first (over one form with the kind as an optional row), and every other screen as
+shown. Identifying a plant from a photo is for a later version
+([roadmap](../roadmap.md#13-the-care-library-grows)).
 
-### Two choices
-
-| Plants tab, A: a ruled list by room | Plants tab, B: a catalogue of photos |
-| --- | --- |
-| ![Plants, list](mockups/img/batch-plants-a-light.webp) | ![Plants, grid](mockups/img/batch-plants-b-light.webp) |
-
-| Add plant, A: one form, the kind optional | Add plant, B: search the library first |
-| --- | --- |
-| ![Add plant, form](mockups/img/batch-add-a-light.webp) | ![Add plant, search](mockups/img/batch-add-b-light.webp) |
-
-### Plants and rooms
-
-| Plants (A), dark | Plants (A) at AX2 | Rooms | Edit: did its light change? |
+| Plants | Plants, dark | Plants at AX2 (one column) | Add plant: search first |
 | --- | --- | --- | --- |
-| ![Plants, dark](mockups/img/batch-plants-a-dark.webp) | ![Plants at AX2](mockups/img/batch-plants-a-ax-light.webp) | ![Rooms](mockups/img/batch-rooms-light.webp) | ![Edit, moved](mockups/img/batch-edit-move-light.webp) |
+| ![Plants](mockups/img/batch-plants-light.webp) | ![Plants, dark](mockups/img/batch-plants-dark.webp) | ![Plants at AX2](mockups/img/batch-plants-ax-light.webp) | ![Add plant](mockups/img/batch-add-light.webp) |
+
+### Rooms and editing
+
+| Rooms | Edit: did its light change? |
+| --- | --- |
+| ![Rooms](mockups/img/batch-rooms-light.webp) | ![Edit, moved](mockups/img/batch-edit-move-light.webp) |
 
 ### The plant
 

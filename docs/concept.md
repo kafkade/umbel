@@ -159,3 +159,4 @@ its own sync. umbel's side is milestone 1.1.
 | 2026-12-29 | Care for two without accounts or a shared iCloud account, through kafkade-core ([kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48)) |
 | 2026-12-29 | Optional AI only with the person's own key, off by default, later |
 | 2026-12-29 | Release plan: alpha 0.1.0, then 1.0, care for two, every device, the library, the garden; each issue labelled `spec` when it needs a Spec Kit feature and `semver:*` for its bump |
+| 2026-12-29 | The remaining screens of the alpha chosen as one batch ([docs/design](design/README.md#the-remaining-screens-second-batch)): the Plants tab as a catalogue of photos, Add plant as a library search first, everything else as shown. Suggesting a kind from a photo is a later idea (1.3) |

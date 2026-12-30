@@ -16,6 +16,8 @@ struct DesignTests {
         ("night ink on dark leaf fill", Palette.Hex.nightInk, Palette.Hex.nightLeafFill, 4.5),
         ("leaf stroke on night", Palette.Hex.leaf, Palette.Hex.night, 3.0),
         ("ember dot on paper", Palette.Hex.ember, Palette.Hex.paper, 3.0),
+        ("destructive on paper", Palette.Hex.destructive, Palette.Hex.paper, 4.5),
+        ("destructive on night", Palette.Hex.nightDestructive, Palette.Hex.night, 4.5),
         ("bright ember dot on night", Palette.Hex.emberBright, Palette.Hex.night, 3.0),
     ])
     func contrast(_ name: String, _ foreground: Int, _ background: Int, _ minimum: Double) {

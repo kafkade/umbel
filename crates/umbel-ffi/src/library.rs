@@ -17,7 +17,7 @@ pub struct Now {
 }
 
 impl Now {
-    fn store(&self) -> Result<umbel_store::Now, UmbelError> {
+    pub(crate) fn store(&self) -> Result<umbel_store::Now, UmbelError> {
         if !umbel_core::time::is_zone(&self.tz) {
             return Err(invalid("Now.tz"));
         }
@@ -71,6 +71,7 @@ pub struct Settings {
 #[derive(uniffi::Object)]
 pub struct UmbelLibrary {
     inner: Mutex<umbel_store::Library>,
+    pub(crate) care: Mutex<Option<umbel_store::care_library::CareLibrary>>,
     opening: Opening,
 }
 
@@ -99,6 +100,7 @@ fn open_with(
     let (library, opening) = result?;
     Ok(Arc::new(UmbelLibrary {
         inner: Mutex::new(library),
+        care: Mutex::new(None),
         opening: match opening {
             umbel_store::Opening::Created => Opening::Created,
             umbel_store::Opening::Opened => Opening::Opened,
@@ -201,7 +203,7 @@ impl UmbelLibrary {
 }
 
 impl UmbelLibrary {
-    fn lock(&self) -> Result<MutexGuard<'_, umbel_store::Library>, UmbelError> {
+    pub(crate) fn lock(&self) -> Result<MutexGuard<'_, umbel_store::Library>, UmbelError> {
         self.inner.lock().map_err(|_| UmbelError::Internal {
             what: "library lock".to_string(),
         })

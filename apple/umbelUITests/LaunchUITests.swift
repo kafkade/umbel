@@ -1,10 +1,42 @@
 import XCTest
 
+/// The app shell (tasks T029): first launch, the tabs, Settings, each with its accessibility
+/// audit.
 final class LaunchUITests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
     @MainActor
-    func testLaunches() {
+    private func launch(fresh: Bool) -> XCUIApplication {
         let app = XCUIApplication()
+        if fresh { app.launchArguments += ["-umbel-fresh"] }
         app.launch()
-        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))
+        return app
+    }
+
+    @MainActor
+    func testFirstLaunchAsksForTheHemisphereOnce() throws {
+        let app = launch(fresh: true)
+        XCTAssertTrue(app.staticTexts["Where are your plants?"].waitForExistence(timeout: 15))
+        try app.audit()
+
+        app.buttons["Southern hemisphere, Winter in June"].tap()
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Today"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Add your first plant"].exists)
+        try app.audit()
+
+        app.terminate()
+        let again = launch(fresh: false)
+        XCTAssertTrue(again.tabBars.buttons["Today"].waitForExistence(timeout: 15))
+        XCTAssertFalse(again.staticTexts["Where are your plants?"].exists)
+
+        again.tabBars.buttons["Plants"].tap()
+        again.buttons["More"].tap()
+        again.buttons["Settings"].tap()
+        XCTAssertTrue(again.staticTexts["Where your plants are"].waitForExistence(timeout: 5))
+        XCTAssertTrue(again.segmentedControls.buttons["South"].isSelected)
+        try again.audit()
     }
 }

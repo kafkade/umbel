@@ -4,6 +4,7 @@ import SwiftUI
 struct UmbelListStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
+            .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background(Palette.ground)
             .listRowSeparatorTint(Palette.rule)
@@ -36,5 +37,9 @@ struct SecondaryButtonStyle: ButtonStyle {
 }
 
 extension View {
+    /// Lists and forms as ruled rows on paper, never grouped cards (DESIGN.md "Layout").
     func umbelList() -> some View { modifier(UmbelListStyle()) }
+
+    /// Puts a section's rows on the paper ground.
+    func onPaper() -> some View { listRowBackground(Palette.ground) }
 }

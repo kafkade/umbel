@@ -7,6 +7,9 @@ pub mod error;
 pub mod fixtures;
 pub mod library;
 pub mod migrations;
+pub mod overrides;
+pub mod photos;
+pub mod plants;
 pub mod settings;
 
 pub use error::{Error, Result};

@@ -20,6 +20,9 @@ enum Palette {
         static let nightLeafFill = 0x4F6B3B
         static let nightLeafTint = 0x2C3326
         static let emberBright = 0xD14D41
+        /// Destructive actions (Delete): darker than the system red, so it reads on paper.
+        static let destructive = 0xA82820
+        static let nightDestructive = 0xFF7A70
     }
 
     /// The ground: paper, or night in dark appearance.
@@ -37,6 +40,8 @@ enum Palette {
     static let leafStroke = Color(light: Hex.leafDark, dark: Hex.leaf)
     /// Check-in choices and chips.
     static let leafTint = Color(light: Hex.leafTint, dark: Hex.nightLeafTint)
+    /// Destructive actions only (Delete), never a state.
+    static let destructive = Color(light: Hex.destructive, dark: Hex.nightDestructive)
     /// The symptom dot, and nothing else.
     static let ember = Color(light: Hex.ember, dark: Hex.emberBright)
 }

@@ -33,13 +33,16 @@ public struct UmbelKitConfiguration: Sendable {
     public var service: String
     /// The app's Keychain access group (KafkadeKeychain requires one).
     public var accessGroup: String
+    /// The bundled, read-only care library (`care-library.db`).
+    public var careLibrary: URL?
 
     public init(folder: URL, keychain: any KeychainStore, service: String = "com.kafkade.umbel",
-                accessGroup: String) {
+                accessGroup: String, careLibrary: URL? = nil) {
         self.folder = folder
         self.keychain = keychain
         self.service = service
         self.accessGroup = accessGroup
+        self.careLibrary = careLibrary
     }
 }
 
@@ -93,6 +96,9 @@ public actor UmbelKit {
             let opened = repairing
                 ? try UmbelLibrary.repair(path: path, key: key, now: clock())
                 : try UmbelLibrary.open(path: path, key: key, now: clock())
+            if let careLibrary = configuration.careLibrary {
+                try opened.attachCareLibrary(path: careLibrary.path(percentEncoded: false))
+            }
             library = opened
             protect()
             return opened.opening()
@@ -102,6 +108,8 @@ public actor UmbelKit {
             throw .library(.Internal(what: "unexpected"))
         }
     }
+
+    func clockNow() -> Now { clock() }
 
     /// The local person's id.
     public func me() throws(UmbelKitError) -> String {
@@ -126,7 +134,7 @@ public actor UmbelKit {
 
     // MARK: Helpers
 
-    fileprivate func call<T>(_ body: (UmbelLibrary) throws -> T) throws(UmbelKitError) -> T {
+    func call<T>(_ body: (UmbelLibrary) throws -> T) throws(UmbelKitError) -> T {
         guard let library else { throw .notOpen }
         do {
             return try body(library)

@@ -25,6 +25,8 @@ enum Typography {
         static let display = Role(size: 40, weight: 650, tracking: -0.04, style: .largeTitle)
         /// The plant's name on its page: 36 pt, 650.
         static let plantName = Role(size: 36, weight: 650, tracking: -0.04, style: .largeTitle)
+        /// A plant's name in the catalogue: 19 pt, 650.
+        static let cardName = Role(size: 19, weight: 650, tracking: -0.02, style: .headline)
         /// Section headings: 15 pt, 650.
         static let heading = Role(size: 15, weight: 650, tracking: 0, style: .subheadline)
         /// Spec numerals on the ruler and the plant page: 22 pt, 600.

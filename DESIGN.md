@@ -173,6 +173,13 @@ photo inset by 32 pt with white space around it, then ruled blocks: next check, 
 rhythm, photos, care log, care details. At accessibility text sizes the row stacks and
 the ruler moves below the text.
 
+The Plants tab is a catalogue: photos two to a row (one at accessibility sizes), each
+with the name in Bricolage, the room, and the next check under a hairline; room filters
+as chips above. Adding a plant starts with a search of the care library; every matching
+kind is offered with its accepted name, and "Add without a kind" is always there. Settings
+and care details are ruled blocks with leaf markers, not grouped cards; values from the
+library and the person's own carry "Library" and "Yours" tags.
+
 ## Elevation & Depth
 
 Flat. Content has no shadows; hierarchy comes from rules and space. Only system layers
