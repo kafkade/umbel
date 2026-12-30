@@ -42,12 +42,85 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run lint:markdown
 
+  rust:
+    name: Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # rustup installs the toolchain pinned in rust-toolchain.toml.
+      - run: rustup show active-toolchain
+      - run: bash scripts/check-rust.sh
+
+  mac:
+    name: Pick the Mac
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      labels: ${{ steps.pick.outputs.labels }}
+    steps:
+      # umbel needs Xcode 27. The repository variable MACOS_RUNNER (a JSON list of runner
+      # labels, set with `mac-runners`) sends the Apple job to the maintainer's Mac, but only
+      # for this repository's own code: a fork's pull request runs on GitHub's machines.
+      - name: Pick the Mac
+        id: pick
+        env:
+          MACOS_RUNNER: ${{ vars.MACOS_RUNNER }}
+          OWN_CODE: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          [[ -n "$MACOS_RUNNER" && "$OWN_CODE" == true ]] || exit 0
+          labels=$(jq -ce 'select(type == "array" and length > 0 and all(.[]; type == "string"))' <<<"$MACOS_RUNNER") || {
+            echo "::error::MACOS_RUNNER must be a JSON list of runner labels"
+            exit 1
+          }
+          echo "labels=$labels" >> "$GITHUB_OUTPUT"
+
+  apple:
+    name: Apple
+    needs: mac
+    runs-on: ${{ fromJSON(needs.mac.outputs.labels || '"macos-latest"') }}
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Xcode 27
+        run: |
+          for app in /Applications/Xcode_27*.app /Applications/Xcode.app; do
+            developer="$app/Contents/Developer"
+            [[ -d "$developer" ]] || continue
+            if DEVELOPER_DIR="$developer" xcodebuild -version | head -1 | grep -q '^Xcode 27'; then
+              echo "DEVELOPER_DIR=$developer" >> "$GITHUB_ENV"
+              exit 0
+            fi
+          done
+          echo "::error::This runner has no Xcode 27; set MACOS_RUNNER to a Mac that has it."
+          exit 1
+      - name: Install pinned XcodeGen
+        env:
+          XCODEGEN_VERSION: 2.49.1
+          XCODEGEN_SHA256: 85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip"
+          echo "${XCODEGEN_SHA256}  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - run: xcodebuild -version && rustup show active-toolchain && xcodegen --version
+      - run: bash scripts/build-library.sh
+      - run: bash scripts/build-umbelkit.sh
+      - run: bash scripts/test-umbelkit.sh
+      # Unit tests only; UI tests run on the maintainer's devices through scripts/test-ui.sh.
+      - run: bash scripts/test-app.sh
+
   # The only job branch protection requires (kafkade/github-infra repos/umbel). Add every
   # new child job to `needs`; renaming this job needs the matching github-infra change.
   ci-pass:
     name: CI Pass
     if: always()
-    needs: [markdown]
+    needs: [markdown, rust, apple]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

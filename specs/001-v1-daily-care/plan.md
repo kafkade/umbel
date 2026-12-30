@@ -244,3 +244,4 @@ Second review round (same reviewer), resolved without new product decisions:
 | --- | --- | --- |
 | 2026-12-29 | Plan | Approved by the maintainer. Tasks may be generated; implementation is not yet authorized. |
 | 2026-12-29 | Plan revision | Revisions after `/speckit-analyze` accepted by the maintainer (one mockup batch; recommendations for reminders, names, moving and the default room). Tasks regenerated; implementation is not yet authorized. |
+| 2026-12-29 | Implementation | Authorized by the maintainer (`/speckit-implement`); the task list is accepted. |

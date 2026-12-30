@@ -18,10 +18,12 @@ materially affect scope, architecture, privacy, or how people's data is kept or 
 
 ## Current state
 
-- Concept. No app code yet; the architecture
-  ([#2](https://github.com/kafkade/umbel/issues/2)) and data model
-  ([#3](https://github.com/kafkade/umbel/issues/3)) are open ADRs, and spec 001
-  ([#1](https://github.com/kafkade/umbel/issues/1)) isn't written yet.
+- Building the alpha: spec 001 "v1: daily care"
+  ([#1](https://github.com/kafkade/umbel/issues/1)) is accepted and being implemented
+  on its tasks ([tasks](specs/001-v1-daily-care/tasks.md)). The architecture
+  ([ADR 0001](docs/adr/0001-app-architecture.md)) and data model
+  ([ADR 0002](docs/adr/0002-data-model.md)) are accepted. The workspace, the UmbelKit
+  package and the Xcode project exist; the app is still an empty window.
 - **umbel** is lowercase everywhere: wordmark, display name, docs, and prose, even at
   the start of a sentence. The endorsement line is **by kafkade**. Bundle identifier:
   `com.kafkade.umbel`.
@@ -200,9 +202,13 @@ Don't use Git worktrees: work in this folder, one feature branch at a time.
 
 Repository settings, labels, milestones, and branch protection are managed with
 OpenTofu in `kafkade/github-infra` (`repos/umbel/`). `.github/workflows/ci.yml` has
-the child job `Markdown` and the aggregate **`CI Pass`**, which needs every child job; add
-each new job (the Apple job comes with [#5](https://github.com/kafkade/umbel/issues/5)) to
-its `needs`. `CI Pass` is required in github-infra only after it is proven
+the child jobs `Markdown`, `Rust` (Linux, `scripts/check-rust.sh`) and `Apple` (Xcode 27:
+care library, UmbelKit and its tests, then the app's unit tests; never UI tests), and the
+aggregate **`CI Pass`**, which needs every child job; add each new job to its `needs`.
+`Apple` runs on the maintainer's Mac when the repository variable `MACOS_RUNNER` (a JSON
+list of runner labels) is set and the code is this repository's own; otherwise, and for
+forks, on GitHub's `macos-latest`, where it fails clearly if Xcode 27 is missing. XcodeGen
+is pinned with its checksum in the workflow. `CI Pass` is required in github-infra only after it is proven
 ([#4](https://github.com/kafkade/umbel/issues/4)). Renaming `CI Pass` later needs the
 matching github-infra change, or PRs are blocked. Always flag it. Workflows SHA-pin
 actions and use only the allowlist (`actions/checkout`); run tools as shell steps with
@@ -224,5 +230,17 @@ npm ci --ignore-scripts --no-fund --no-audit
 npm run lint:markdown
 ```
 
-App build and test commands arrive with the Xcode project
-([#5](https://github.com/kafkade/umbel/issues/5)).
+The app (Rust 1.100.1 from `rust-toolchain.toml`, Xcode 27, XcodeGen):
+
+```sh
+bash scripts/check-rust.sh       # fmt, clippy -D warnings, tests (any host)
+bash scripts/build-library.sh    # care-library.db into apple/umbel/Resources/
+bash scripts/build-umbelkit.sh   # UniFFI bindings and UmbelFFI.xcframework (--debug for speed)
+bash scripts/test-umbelkit.sh    # UmbelKit tests on macOS
+bash scripts/test-app.sh         # app unit tests on the "umbel UI" simulator (no UI tests)
+bash scripts/test-ui.sh          # UI tests on the "umbel UI" simulator; hands off keyboard and mouse
+```
+
+`xcodegen --spec apple/project.yml` generates `apple/umbel.xcodeproj` (ignored); the test
+scripts run it. Put your team id in the ignored `apple/Config/Local.xcconfig` for device
+builds.

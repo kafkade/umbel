@@ -1,0 +1,28 @@
+[package]
+name = "umbel-ffi"
+description = "UniFFI exports of umbel-core and umbel-store for UmbelKit."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[dependencies]
+umbel-core.workspace = true
+umbel-store.workspace = true
+uniffi.workspace = true
+
+[lints]
+workspace = true

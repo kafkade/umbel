@@ -1,0 +1,78 @@
+# umbel's Xcode project. Generate it with `xcodegen --spec apple/project.yml`; the .xcodeproj
+# is ignored by Git (plan "Project Structure", research R8).
+name: umbel
+options:
+  bundleIdPrefix: com.kafkade
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/umbel.xcconfig
+  Release: Config/umbel.xcconfig
+packages:
+  UmbelKit:
+    path: UmbelKit
+targets:
+  umbel:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      # Resources/care-library.db comes from scripts/build-library.sh.
+      - path: umbel
+    dependencies:
+      - package: UmbelKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.umbel
+        PRODUCT_NAME: umbel
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: umbel
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.lifestyle
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 kafkade. AGPL-3.0-only."
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: >-
+          UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown
+          UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        # No location usage keys, ever in the alpha (spec FR-021).
+      configs:
+        # Fixture loading and other development tools never ship (tasks T026).
+        Release:
+          EXCLUDED_SOURCE_FILE_NAMES: "$(SRCROOT)/umbel/Debug/*"
+  umbelTests:
+    type: bundle.unit-test
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: umbelTests
+    dependencies:
+      - target: umbel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.umbel.tests
+        GENERATE_INFOPLIST_FILE: YES
+  # UI tests run only through scripts/test-ui.sh, on umbel's own simulator.
+  umbelUITests:
+    type: bundle.ui-testing
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: umbelUITests
+    dependencies:
+      - target: umbel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.umbel.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: umbel
+schemes:
+  umbel:
+    build:
+      targets:
+        umbel: all
+    test:
+      targets:
+        - umbelTests
+        - umbelUITests

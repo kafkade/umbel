@@ -1,0 +1,50 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/umbel-core",
+    "crates/umbel-store",
+    "crates/umbel-ffi",
+    "crates/build-library",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "AGPL-3.0-only"
+repository = "https://github.com/kafkade/umbel"
+publish = false
+
+[workspace.dependencies]
+umbel-core = { path = "crates/umbel-core" }
+umbel-store = { path = "crates/umbel-store" }
+kafkade-store = { git = "https://github.com/kafkade/kafkade-core", tag = "v0.2.2", features = ["sqlcipher"] }
+kafkade-crypt = { git = "https://github.com/kafkade/kafkade-core", tag = "v0.2.2" }
+# One SQLite build for the whole workspace: SQLCipher, so the person's library is encrypted
+# (research R1). The public care library is a plain database that SQLCipher reads without a key.
+rusqlite = { version = "0.44", features = ["bundled-sqlcipher-vendored-openssl"] }
+uuid = { version = "1", features = ["v7"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uniffi = "0.33"
+proptest = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Every profile keeps `panic = "unwind"`: UniFFI turns a panic into a Swift error only when it
+# unwinds (ADR 0001).
+[profile.dev]
+panic = "unwind"
+
+[profile.test]
+panic = "unwind"
+
+[profile.release]
+panic = "unwind"
+opt-level = "s"
+lto = "thin"
