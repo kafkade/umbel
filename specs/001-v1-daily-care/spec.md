@@ -41,7 +41,8 @@ library-filled care are right after relaunching the app.
 **Acceptance Scenarios**:
 
 1. **Given** no plants yet, **When** the person adds a plant with only a name, **Then**
-   it is saved with general starting care and appears in its room.
+   it is saved with general starting care and appears in its room (a new room, "Home",
+   if there are none yet; it can be renamed).
 2. **Given** the add form, **When** the person types "devil's ivy", **Then** the library
    offers *Epipremnum aureum* (golden pothos) and, if chosen, fills in its care.
 3. **Given** a plant from the library, **When** the person views its details, **Then**
@@ -229,8 +230,7 @@ one notification on each day with something due and none otherwise.
 2. **Given** the person turns reminders on, **When** they do, **Then** permission is asked
    then, and they pick a time (9:00 by default).
 3. **Given** reminders on and three plants due, **When** the time comes, **Then** one
-   notification says how many plants need a check, without plant names on the lock
-   screen unless the person allows it.
+   notification says how many plants need a check, with no plant names.
 4. **Given** nothing due, **When** the time comes, **Then** nothing is sent.
 
 ### Edge Cases
@@ -263,9 +263,11 @@ one notification on each day with something due and none otherwise.
 - **FR-001**: Users MUST be able to add a plant with a name (required), a photo, a place
   and an optional kind from the built-in library.
 - **FR-002**: Users MUST be able to edit, move, archive, restore and delete a plant;
-  deleting asks for confirmation and removes its plans, history and photos.
+  deleting asks for confirmation and removes its plans, history and photos. Moving a
+  plant to another place asks whether its light changed (yes by default); if so, it
+  counts as moved (FR-019).
 - **FR-003**: Users MUST be able to create, rename, reorder and remove places; a place
-  with plants can't be removed until they're moved.
+  with plants (archived ones included) can't be removed until they're moved.
 - **FR-004**: Photos MUST be resized and stripped of all metadata, location included,
   before they're stored.
 
@@ -291,7 +293,8 @@ one notification on each day with something due and none otherwise.
   depends on the plant's kind; *not sure* MUST move it to tomorrow.
 - **FR-013**: A symptom MUST bring the next check forward and MUST NOT, on its own,
   suggest watering; droopy with damp soil MUST suggest checking drainage and roots.
-- **FR-014**: Every change to a date MUST be explained in plain words and be reversible.
+- **FR-014**: Every change to a date MUST be explained in plain words and be reversible
+  (undo as in FR-009).
 
 #### The rhythm (V1-4)
 
@@ -375,6 +378,8 @@ one notification on each day with something due and none otherwise.
 - **Library entry**: a kind of plant: accepted name, synonyms and common names, care
   values, toxicity per animal, and the sources for each value.
 - **Settings**: hemisphere, reminder on or off and time.
+- **Person**: who did something; one local person in the alpha, created with the
+  library, so care for two (1.1) needs no change to the records.
 
 ## Success Criteria *(mandatory)*
 
@@ -447,8 +452,8 @@ one notification on each day with something due and none otherwise.
   can be rebuilt from history; a store that can't be opened is never replaced by a new
   empty one. Backup and restore are 1.0 ([#23](https://github.com/kafkade/umbel/issues/23)).
 - **Privacy**: no network, no analytics; logs hold no plant names, notes or photos;
-  notifications show plant names on the lock screen only if the person allows it; photos
-  lose their location and other metadata.
+  notifications carry only a count, never plant names; photos lose their location and
+  other metadata.
 
 ## Out of scope
 
@@ -505,3 +510,4 @@ one notification on each day with something due and none otherwise.
 | Date | Gate | Decision |
 | --- | --- | --- |
 | 2026-12-29 | Spec | Accepted by the maintainer with the recommendations for D1–D4, noting that some may change later (location and weather, snooze to a date and time). Planning may start; implementation isn't authorized yet. |
+| 2026-12-29 | Spec amendment | After `/speckit-analyze`, accepted by the maintainer: a name-only plant goes to a new "Home" room when none exists (US1.1); moving a plant asks whether its light changed (FR-002); a place with archived plants can't be removed either (FR-003); FR-014 refers to FR-009's undo; reminders carry counts only, no plant names (US7.3, Privacy); Person added to Key Entities. |
