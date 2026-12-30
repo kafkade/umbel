@@ -74,7 +74,10 @@ The Apple Watch companion, widgets and Shortcuts, and iPad and Mac layouts.
 ### 1.3: the care library grows
 
 The library's format and attribution, in-app requests, the reviewed enrichment pipeline,
-updates without tracking, and suggested corrections.
+updates without tracking, and suggested corrections. A candidate, needing its own spec:
+suggesting a plant's kind from a photo taken with the camera or chosen from Photos, as a
+way into the library search (the maintainer, 2026-12-29); how it identifies a plant
+without sending the photo anywhere is the spec's first question.
 
 ### 1.4: the garden
 

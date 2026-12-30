@@ -1,0 +1,18 @@
+{
+  "about": "A slow cycle teaches 5.5 days; a move the next day resets the confidence and caps the next check at the move plus the first check's minimum, using the lower of the learned and starting rhythms.",
+  "plan": { "mode": "learned", "started_on": "2027-01-01" },
+  "events": [
+    { "on": "2027-01-01", "kind": "done" },
+    { "on": "2027-01-05", "kind": "check", "soil": "still_damp" },
+    { "on": "2027-01-07", "kind": "check", "soil": "still_damp" },
+    { "on": "2027-01-09", "kind": "check", "soil": "dry_enough" },
+    { "on": "2027-01-09", "kind": "done" },
+    { "on": "2027-01-10", "kind": "change", "what": "moved" },
+    { "on": "2027-01-11", "kind": "snooze", "until": "2027-01-14" }
+  ],
+  "expect": [
+    { "after": 5, "today": "2027-01-09", "next": "2027-01-15", "rhythm": 5.5, "confidence": "learning" },
+    { "after": 6, "today": "2027-01-10", "next": "2027-01-13", "rhythm": 4.0, "confidence": "learning" },
+    { "after": 7, "today": "2027-01-11", "next": "2027-01-14", "rhythm": 4.0, "confidence": "learning" }
+  ]
+}

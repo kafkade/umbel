@@ -1,0 +1,18 @@
+{
+  "about": "After a repot the next watering ends the cap; a dry check 3 days in shortens the rhythm, and one more observation is needed before the learned rhythm is trusted alone.",
+  "plan": { "mode": "learned", "started_on": "2027-01-01" },
+  "events": [
+    { "on": "2027-01-01", "kind": "done" },
+    { "on": "2027-01-05", "kind": "check", "soil": "still_damp" },
+    { "on": "2027-01-07", "kind": "check", "soil": "still_damp" },
+    { "on": "2027-01-09", "kind": "check", "soil": "dry_enough" },
+    { "on": "2027-01-09", "kind": "done" },
+    { "on": "2027-01-10", "kind": "change", "what": "repotted" },
+    { "on": "2027-01-12", "kind": "check", "soil": "dry_enough" },
+    { "on": "2027-01-12", "kind": "done" }
+  ],
+  "expect": [
+    { "after": 6, "today": "2027-01-10", "next": "2027-01-13", "rhythm": 4.0, "confidence": "learning" },
+    { "after": 8, "today": "2027-01-12", "next": "2027-01-16", "rhythm": 4.0, "confidence": "learning" }
+  ]
+}

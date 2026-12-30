@@ -1,0 +1,75 @@
+# Dracaena trifasciata: values written by umbel from the cited sources, CC0. Toxicity is
+# recorded only where a source names this species or its genus; otherwise unknown.
+species_id: wfo-0001424422
+accepted_name: Dracaena trifasciata
+rank: species
+light_group: low
+dryness_target: full
+first_check: [5, 7]
+recheck: [3, 7]
+limits: [4, 30]
+rest: none
+names:
+  - name: Dracaena trifasciata
+    kind: accepted
+  - name: Sansevieria trifasciata
+    kind: synonym
+  - name: "Snake plant"
+    kind: common
+    lang: en
+  - name: "Mother-in-law's tongue"
+    kind: common
+    lang: en
+toxicity:
+  cat:
+    status: toxic
+    part: leaves and stems
+    effects: "Saponins: nausea, vomiting, diarrhoea."
+  dog:
+    status: toxic
+    part: leaves and stems
+    effects: "Saponins: nausea, vomiting, diarrhoea."
+  human:
+    status: unknown
+sources:
+  light_group:
+    - citation: "Iowa State University Extension, light groups for indoor plants"
+      url: https://yardandgarden.extension.iastate.edu/how-to/growing-indoor-plants-under-supplemental-lights/important-considerations-providing-supplemental-light-indoor-plants
+      evidence: consensus
+  dryness_target:
+    - citation: "University of Maryland Extension, watering indoor plants"
+      url: https://extension.umd.edu/resource/watering-indoor-plants
+      evidence: consensus
+    - citation: "NC State Extension Plant Toolbox, Dracaena trifasciata profile"
+      url: https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/
+      evidence: consensus
+  first_check:
+    - citation: "umbel's starting band for plants that are drought-tolerant (docs/research/plant-care-science.md)"
+      evidence: heuristic
+    - citation: "NC State Extension Plant Toolbox, Dracaena trifasciata profile"
+      url: https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/
+      evidence: consensus
+  recheck:
+    - citation: "umbel's recheck band after \"still damp\" for plants that are drought-tolerant"
+      evidence: heuristic
+  limits:
+    - citation: "Oklahoma State University Extension, houseplant care"
+      url: https://extension.okstate.edu/fact-sheets/houseplant-care
+      evidence: heuristic
+  rest:
+    - citation: "University of Vermont Extension, house plant care in winter (most foliage plants slow down; a true rest is species-specific)"
+      url: https://www.uvm.edu/extension/news/houseplant-care-during-winter-months
+      evidence: consensus
+  names:
+    - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
+      url: https://zenodo.org/records/25488478
+      evidence: strong
+  toxicity.cat:
+    - citation: "ASPCA Animal Poison Control, toxic plants list (Snake plant, Sansevieria trifasciata)"
+      url: https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list
+      evidence: strong
+  toxicity.dog:
+    - citation: "ASPCA Animal Poison Control, toxic plants list (Snake plant, Sansevieria trifasciata)"
+      url: https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list
+      evidence: strong
+reviewed_on: "2026-12-29"

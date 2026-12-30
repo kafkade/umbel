@@ -1,0 +1,22 @@
+[package]
+name = "build-library"
+description = "Builds umbel's bundled care library (care-library.db) from library/*.yaml."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+umbel-core.workspace = true
+umbel-store.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde-saphyr = { version = "3.2", default-features = false, features = ["deserialize"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

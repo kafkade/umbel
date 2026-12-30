@@ -1,0 +1,16 @@
+{
+  "about": "A snooze, then dry and watered late: the cycle can only shorten, so nothing is learned. A skip sets the next check from the rhythm.",
+  "plan": { "mode": "learned", "started_on": "2027-01-01" },
+  "events": [
+    { "on": "2027-01-01", "kind": "done" },
+    { "on": "2027-01-05", "kind": "snooze", "until": "2027-01-07" },
+    { "on": "2027-01-07", "kind": "check", "soil": "dry_enough" },
+    { "on": "2027-01-07", "kind": "done" },
+    { "on": "2027-01-11", "kind": "skip" }
+  ],
+  "expect": [
+    { "after": 2, "today": "2027-01-05", "next": "2027-01-07", "rhythm": 4.0, "confidence": "first_guess" },
+    { "after": 4, "today": "2027-01-07", "next": "2027-01-11", "rhythm": 4.0, "confidence": "first_guess" },
+    { "after": 5, "today": "2027-01-11", "next": "2027-01-15", "rhythm": 4.0, "confidence": "first_guess" }
+  ]
+}

@@ -69,7 +69,8 @@ apple/project.yml    XcodeGen spec
 - **A Watch app needs kafkade-core to declare watchOS in `KafkadeKit`** if the Watch ever
   opens the store itself; with D-09 it doesn't, but this should be raised in kafkade-core
   before 1.2.
-- Until kafkade-core's Phase 1 is adopted, umbel uses test data only.
+- Until kafkade-core's Phase 4 (format version 1), umbel uses test data only. (Corrected
+  2026-12-29 from "Phase 1", to match the Context above.)
 
 ## Alternatives considered
 

@@ -1,0 +1,30 @@
+[package]
+name = "umbel-store"
+description = "umbel's records in an encrypted library through kafkade-core, and the bundled care library."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+umbel-core.workspace = true
+kafkade-store.workspace = true
+kafkade-crypt.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+getrandom = "0.3"
+
+[features]
+# Tests only: reach the raw connection to build damaged libraries. Apps never enable it.
+test-support = []
+# Test and development data (tasks T026). Never in a release app.
+fixtures = []
+
+[dev-dependencies]
+umbel-store = { path = ".", features = ["test-support", "fixtures"] }
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,7 +1,8 @@
 # Design: Today and the plant page
 
 Mockups for [#8](https://github.com/kafkade/umbel/issues/8). **Chosen by the maintainer on
-2026-12-29: The Garden Catalogue.** The visual system is recorded in
+2026-12-29: The Garden Catalogue.** The other screens of the alpha follow
+[below](#the-remaining-screens-second-batch). The visual system is recorded in
 [DESIGN.md](../../DESIGN.md); these mockups are the reference for spec 001
 ([#1](https://github.com/kafkade/umbel/issues/1)), and the build under #10 and #14.
 
@@ -20,6 +21,53 @@ lobe under the title, palette and Bricolage Grotesque, and leaf lobe markers on 
 | Undo toast | All done | Today at AX2 text size |
 | --- | --- | --- |
 | ![Undo toast](mockups/img/garden-catalogue-today-undo-light.webp) | ![All done](mockups/img/garden-catalogue-all-done-light.webp) | ![Today at AX2](mockups/img/garden-catalogue-today-ax2-light.webp) |
+
+## The remaining screens (second batch)
+
+Rendered for spec 001's task T028, in the same world, so every screen of the alpha could be
+chosen together and stay cohesive. Generator: [mockups/batch.py](mockups/batch.py), which
+reuses [mockups/build.py](mockups/build.py). **Chosen by the maintainer on 2026-12-29:** the
+Plants tab as a catalogue of photos (over a ruled list), Add plant as a search of the
+library first (over one form with the kind as an optional row), and every other screen as
+shown. Identifying a plant from a photo is for a later version
+([roadmap](../roadmap.md#13-the-care-library-grows)).
+
+| Plants | Plants, dark | Plants at AX2 (one column) | Add plant: search first |
+| --- | --- | --- | --- |
+| ![Plants](mockups/img/batch-plants-light.webp) | ![Plants, dark](mockups/img/batch-plants-dark.webp) | ![Plants at AX2](mockups/img/batch-plants-ax-light.webp) | ![Add plant](mockups/img/batch-add-light.webp) |
+
+### Rooms and editing
+
+| Rooms | Edit: did its light change? |
+| --- | --- |
+| ![Rooms](mockups/img/batch-rooms-light.webp) | ![Edit, moved](mockups/img/batch-edit-move-light.webp) |
+
+### The plant
+
+| Care details | Care details, dark | Care log | Photos |
+| --- | --- | --- | --- |
+| ![Care details](mockups/img/batch-care-details-light.webp) | ![Care details, dark](mockups/img/batch-care-details-dark.webp) | ![Care log](mockups/img/batch-care-log-light.webp) | ![Photos](mockups/img/batch-photos-light.webp) |
+
+| More menu | Pin a schedule | Feed (done sheet) |
+| --- | --- | --- |
+| ![Plant menu](mockups/img/batch-plant-menu-light.webp) | ![Pin a schedule](mockups/img/batch-pin-light.webp) | ![Feed](mockups/img/batch-feed-light.webp) |
+
+### Today's other moments
+
+| No plants yet | Snooze | Snooze to a day | Storage full |
+| --- | --- | --- | --- |
+| ![Empty Today](mockups/img/batch-empty-today-light.webp) | ![Snooze](mockups/img/batch-snooze-light.webp) | ![Snooze to a day](mockups/img/batch-snooze-day-light.webp) | ![Storage full](mockups/img/batch-storage-full-light.webp) |
+
+### Settings, first launch and errors
+
+| Settings | Settings, dark | First launch | Needs repair | Can't open |
+| --- | --- | --- | --- | --- |
+| ![Settings](mockups/img/batch-settings-light.webp) | ![Settings, dark](mockups/img/batch-settings-dark.webp) | ![First launch](mockups/img/batch-first-launch-light.webp) | ![Needs repair](mockups/img/batch-error-repair-light.webp) | ![Can't open](mockups/img/batch-error-damaged-light.webp) |
+
+What carries over from the first batch: paper and ink, Leaf only as a fill, ruled blocks
+with leaf markers in Bricolage, SF for reading and controls, native sheets, menus, alerts,
+switches and segmented controls. New here: "Yours" and "Library" tags on care values, a
+correction shown struck through in the log, and errors that never offer to start over.
 
 ### How it was chosen
 
@@ -97,6 +145,12 @@ Symbols for icons. The mockups draw simple stand-in icons; the app uses SF Symbo
 **Type.** Bricolage Grotesque (SIL Open Font License) sets the large title, section
 headings, the plant name and the spec numerals; all other text is SF with Dynamic Type.
 The app bundles Bricolage Grotesque for those display roles only.
+
+## Screens as built
+
+[screens/](screens/) holds the app as built, from `ScreensUITests`: every main screen in
+light, dark and at the largest accessibility text size (AX5). Regenerate them with
+`scripts/screens.sh` after a UI test run with a result bundle.
 
 ## Regenerating
 
