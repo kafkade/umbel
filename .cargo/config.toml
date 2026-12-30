@@ -1,0 +1,5 @@
+# The Apple floor (ADR 0001): Rust and the C it builds (SQLCipher, OpenSSL) must target the
+# same OS versions, or linking for iOS fails.
+[env]
+IPHONEOS_DEPLOYMENT_TARGET = "26.0"
+MACOSX_DEPLOYMENT_TARGET = "26.0"

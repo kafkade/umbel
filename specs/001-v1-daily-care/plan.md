@@ -248,6 +248,13 @@ During implementation:
   model's fixed `0x756D6265` was dropped. The person row is ensured on every open rather
   than inside `create`, whose transaction kafkade-store keeps to itself.
 - The library opens with `Provider::OpenSsl`: umbel builds SQLCipher on vendored OpenSSL.
+- `.cargo/config.toml` sets the iOS and macOS deployment targets to 26.0, so the C code
+  (SQLCipher, OpenSSL) and Rust link for the same OS.
+- KafkadeKeychain names a database key's item after a 16-byte library id; UmbelKit keeps
+  it in `library.id` beside the library (not secret). KafkadeTestSupport v0.2.2 has no
+  plaintext scanner (that is Rust's `kafkade-testkit`), so UmbelKit's tests search the
+  library file for known values, and the Rust store tests do the same.
+- The care library's YAML is read with `serde-saphyr` (`serde_yaml` is archived).
 
 ## Approval
 

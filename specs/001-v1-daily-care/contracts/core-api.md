@@ -101,6 +101,12 @@ No error carries plant names, notes or keys. Only `needsRepair` offers Repair (w
 calls `repair()`); `damaged` and the others explain and keep the library, never
 replacing it. `storageFull`: the action didn't happen, and the person is told.
 
+UmbelKit adds its own cases around the Keychain, as `UmbelKitError`: `library(UmbelError)`,
+`keyMissing` (the library exists but its key doesn't; nothing is created over it),
+`deviceLocked` (not unlocked since starting), `keychain(status)`, `file(code)` and
+`notOpen`. The key's Keychain item is named after a 16-byte library id kept, not secret,
+in `library.id` beside the library.
+
 ## Threading
 
 Every call runs off the main actor on the `UmbelKit` actor; no call is made per frame

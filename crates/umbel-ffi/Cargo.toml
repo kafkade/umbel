@@ -13,6 +13,8 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 [features]
 bindgen = ["uniffi/cli"]
+# Test and development data (tasks T026): debug builds only, never a release app.
+fixtures = ["umbel-store/fixtures"]
 
 [[bin]]
 name = "uniffi-bindgen"
@@ -23,6 +25,11 @@ required-features = ["bindgen"]
 umbel-core.workspace = true
 umbel-store.workspace = true
 uniffi.workspace = true
+thiserror.workspace = true
+zeroize = "1.8"
+
+[dev-dependencies]
+tempfile = "3"
 
 [lints]
 workspace = true

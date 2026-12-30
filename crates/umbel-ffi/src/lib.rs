@@ -1,4 +1,14 @@
 //! The surface UmbelKit sees (contracts/core-api.md). Generated into Swift by UniFFI.
+//!
+//! Every call catches a panic and reports it as `UmbelError::Internal`, so a bug in Rust
+//! never takes the app down with it. Ids are lowercase hyphenated UUID strings and dates
+//! `YYYY-MM-DD`.
+
+mod error;
+mod library;
+
+pub use error::UmbelError;
+pub use library::{Hemisphere, Now, Opening, Settings, UmbelLibrary};
 
 uniffi::setup_scaffolding!();
 

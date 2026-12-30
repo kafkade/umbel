@@ -19,9 +19,11 @@ getrandom = "0.3"
 [features]
 # Tests only: reach the raw connection to build damaged libraries. Apps never enable it.
 test-support = []
+# Test and development data (tasks T026). Never in a release app.
+fixtures = []
 
 [dev-dependencies]
-umbel-store = { path = ".", features = ["test-support"] }
+umbel-store = { path = ".", features = ["test-support", "fixtures"] }
 tempfile = "3"
 
 [lints]

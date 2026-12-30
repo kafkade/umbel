@@ -2,6 +2,7 @@
 //! same history always gives the same schedule (spec FR-020).
 
 pub mod ids;
+pub mod lookup;
 pub mod model;
 pub mod reason;
 pub mod time;

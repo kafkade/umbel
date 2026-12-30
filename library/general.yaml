@@ -1,0 +1,45 @@
+# The general entry: starting values for a plant added without a kind, always shown as a
+# first guess (spec FR-015). Values written by umbel from the cited sources, CC0; the
+# reasoning is in docs/research/plant-care-science.md.
+species_id: general
+accepted_name: Any house plant
+rank: general
+light_group: medium
+dryness_target: top
+first_check: [3, 5]
+recheck: [2, 3]
+limits: [2, 14]
+rest: none
+toxicity:
+  cat:
+    status: unknown
+  dog:
+    status: unknown
+  human:
+    status: unknown
+sources:
+  light_group:
+    - citation: Iowa State University Extension, indoor plants under supplemental lights (light groups by daily light integral)
+      url: https://yardandgarden.extension.iastate.edu/how-to/growing-indoor-plants-under-supplemental-lights/important-considerations-providing-supplemental-light-indoor-plants
+      evidence: consensus
+  dryness_target:
+    - citation: University of Maryland Extension, watering indoor plants (feel the mix about 5 cm deep)
+      url: https://extension.umd.edu/resource/watering-indoor-plants
+      evidence: consensus
+  first_check:
+    - citation: umbel's starting bands for most foliage plants, shaped by NC State Extension plant profiles (pothos dry between waterings)
+      url: https://plants.ces.ncsu.edu/plants/epipremnum-aureum/
+      evidence: heuristic
+  recheck:
+    - citation: umbel's recheck bands after "still damp" for most foliage plants, from the same profiles
+      url: https://plants.ces.ncsu.edu/plants/epipremnum-aureum/
+      evidence: heuristic
+  rest:
+    - citation: University of Vermont Extension, house plant care in winter (most tropical foliage plants slow down; a true rest is species-specific)
+      url: https://www.uvm.edu/extension/news/houseplant-care-during-winter-months
+      evidence: consensus
+  limits:
+    - citation: Oklahoma State University Extension, houseplant care (examples of 2 to 3 days for small pots and 7 to 14 for large ones)
+      url: https://extension.okstate.edu/fact-sheets/houseplant-care
+      evidence: heuristic
+reviewed_on: null

@@ -9,7 +9,14 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+umbel-core.workspace = true
+umbel-store.workspace = true
 rusqlite.workspace = true
+serde.workspace = true
+serde-saphyr = { version = "3.2", default-features = false, features = ["deserialize"] }
+
+[dev-dependencies]
+tempfile = "3"
 
 [lints]
 workspace = true

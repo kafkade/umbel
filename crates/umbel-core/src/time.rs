@@ -50,6 +50,23 @@ impl LocalDate {
         Self(moved.unwrap_or(self.0))
     }
 
+    /// The UTC milliseconds of `hour:minute` on this day in `tz`. In a gap made by a clock
+    /// change, the first valid time after it.
+    pub fn utc_ms_at(self, hour: u32, minute: u32, tz: &str) -> Result<i64, TimeError> {
+        let zone = Tz::from_str(tz).map_err(|_| TimeError::BadZone)?;
+        let mut local = self
+            .0
+            .and_hms_opt(hour, minute, 0)
+            .ok_or(TimeError::OutOfRange)?;
+        for _ in 0..4 {
+            if let Some(instant) = zone.from_local_datetime(&local).earliest() {
+                return Ok(instant.timestamp_millis());
+            }
+            local += chrono::Duration::minutes(30);
+        }
+        Err(TimeError::OutOfRange)
+    }
+
     /// The day of the year, 1 to 366.
     pub fn ordinal(self) -> u32 {
         self.0.ordinal()
@@ -154,6 +171,16 @@ mod tests {
         let watered = LocalDate::at(ms("2027-01-10T01:00:00Z"), "America/New_York").unwrap();
         let checked = LocalDate::at(ms("2027-01-11T09:00:00Z"), "Europe/London").unwrap();
         assert_eq!(watered.days_until(checked), 2);
+    }
+
+    #[test]
+    fn local_times_round_trip_through_utc() {
+        let day = date("2027-03-28");
+        let noon = day.utc_ms_at(12, 0, "Europe/London").unwrap();
+        assert_eq!(LocalDate::at(noon, "Europe/London"), Ok(day));
+        // 01:30 doesn't exist in London that morning; the next valid time is used.
+        let gap = day.utc_ms_at(1, 30, "Europe/London").unwrap();
+        assert_eq!(LocalDate::at(gap, "Europe/London"), Ok(day));
     }
 
     #[test]

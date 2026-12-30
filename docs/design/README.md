@@ -21,6 +21,56 @@ lobe under the title, palette and Bricolage Grotesque, and leaf lobe markers on 
 | --- | --- | --- |
 | ![Undo toast](mockups/img/garden-catalogue-today-undo-light.webp) | ![All done](mockups/img/garden-catalogue-all-done-light.webp) | ![Today at AX2](mockups/img/garden-catalogue-today-ax2-light.webp) |
 
+## The remaining screens (second batch)
+
+Rendered for spec 001's task T028, in the same world, so every screen of the alpha can be
+chosen together and stay cohesive. Generator: [mockups/batch.py](mockups/batch.py), which
+reuses [mockups/build.py](mockups/build.py). **Awaiting the maintainer's choice**; no screen
+below is built until it's recorded here.
+
+### Two choices
+
+| Plants tab, A: a ruled list by room | Plants tab, B: a catalogue of photos |
+| --- | --- |
+| ![Plants, list](mockups/img/batch-plants-a-light.webp) | ![Plants, grid](mockups/img/batch-plants-b-light.webp) |
+
+| Add plant, A: one form, the kind optional | Add plant, B: search the library first |
+| --- | --- |
+| ![Add plant, form](mockups/img/batch-add-a-light.webp) | ![Add plant, search](mockups/img/batch-add-b-light.webp) |
+
+### Plants and rooms
+
+| Plants (A), dark | Plants (A) at AX2 | Rooms | Edit: did its light change? |
+| --- | --- | --- | --- |
+| ![Plants, dark](mockups/img/batch-plants-a-dark.webp) | ![Plants at AX2](mockups/img/batch-plants-a-ax-light.webp) | ![Rooms](mockups/img/batch-rooms-light.webp) | ![Edit, moved](mockups/img/batch-edit-move-light.webp) |
+
+### The plant
+
+| Care details | Care details, dark | Care log | Photos |
+| --- | --- | --- | --- |
+| ![Care details](mockups/img/batch-care-details-light.webp) | ![Care details, dark](mockups/img/batch-care-details-dark.webp) | ![Care log](mockups/img/batch-care-log-light.webp) | ![Photos](mockups/img/batch-photos-light.webp) |
+
+| More menu | Pin a schedule | Feed (done sheet) |
+| --- | --- | --- |
+| ![Plant menu](mockups/img/batch-plant-menu-light.webp) | ![Pin a schedule](mockups/img/batch-pin-light.webp) | ![Feed](mockups/img/batch-feed-light.webp) |
+
+### Today's other moments
+
+| No plants yet | Snooze | Snooze to a day | Storage full |
+| --- | --- | --- | --- |
+| ![Empty Today](mockups/img/batch-empty-today-light.webp) | ![Snooze](mockups/img/batch-snooze-light.webp) | ![Snooze to a day](mockups/img/batch-snooze-day-light.webp) | ![Storage full](mockups/img/batch-storage-full-light.webp) |
+
+### Settings, first launch and errors
+
+| Settings | Settings, dark | First launch | Needs repair | Can't open |
+| --- | --- | --- | --- | --- |
+| ![Settings](mockups/img/batch-settings-light.webp) | ![Settings, dark](mockups/img/batch-settings-dark.webp) | ![First launch](mockups/img/batch-first-launch-light.webp) | ![Needs repair](mockups/img/batch-error-repair-light.webp) | ![Can't open](mockups/img/batch-error-damaged-light.webp) |
+
+What carries over from the first batch: paper and ink, Leaf only as a fill, ruled blocks
+with leaf markers in Bricolage, SF for reading and controls, native sheets, menus, alerts,
+switches and segmented controls. New here: "Yours" and "Library" tags on care values, a
+correction shown struck through in the log, and errors that never offer to start over.
+
 ### How it was chosen
 
 The direction round followed the impeccable skill's new-work flow (seed
