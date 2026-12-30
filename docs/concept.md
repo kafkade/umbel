@@ -151,6 +151,7 @@ its own sync. umbel's side is milestone 1.1.
 | 2026-12-29 | Care data: a built-in library and your own edits, in-app requests, and a reviewed agent pipeline |
 | 2026-12-29 | Care data sources don't need an open licence, but must be free to read, use and reference with proper attribution; umbel writes its own values and credits them ([#7](https://github.com/kafkade/umbel/issues/7)) |
 | 2026-12-29 | umbel's own care library is CC0, bundled in the app and works offline |
+| 2026-12-29 | Architecture ([ADR 0001](adr/0001-app-architecture.md), [#2](https://github.com/kafkade/umbel/issues/2)): SwiftUI over a small pure Rust core (care schedule, library lookups) and a Rust store on kafkade-core, bound with UniFFI; one multiplatform target, floor iOS and macOS 26 |
 | 2026-12-29 | Care for two without accounts or a shared iCloud account, through kafkade-core ([kafkade-core#48](https://github.com/kafkade/kafkade-core/issues/48)) |
 | 2026-12-29 | Optional AI only with the person's own key, off by default, later |
 | 2026-12-29 | Release plan: alpha 0.1.0, then 1.0, care for two, every device, the library, the garden; each issue labelled `spec` when it needs a Spec Kit feature and `semver:*` for its bump |

@@ -74,10 +74,23 @@ materially affect scope, architecture, privacy, or how people's data is kept or 
 
 ## Architecture boundaries
 
-Not decided. The architecture ADR ([#2](https://github.com/kafkade/umbel/issues/2))
-chooses between a SwiftUI app with a small pure Rust core and a Swift-only app, both on
-kafkade-core. Whatever it decides, care-schedule logic (intervals, check-ins, learning,
-seasons) stays pure and testable, and storage, backups and sync go through kafkade-core.
+Decided in [ADR 0001](docs/adr/0001-app-architecture.md) (accepted 2026-12-29): a
+SwiftUI app over a small pure Rust core bound with UniFFI, on kafkade-core.
+
+- **`umbel-core`** (Rust): pure, no I/O, no clock: the care schedule (next check,
+  check-in effects, learned interval, seasons, pinned schedules) and library lookups.
+  Dates and the hemisphere are passed in. Property-tested on Linux.
+- **`umbel-store`** (Rust): records on kafkade-core's `kafkade-store`, never opened
+  without a key; kept out of `umbel-core`.
+- **`umbel-ffi`** (UniFFI 0.33) and **`UmbelKit`** (Swift package): the bindings behind
+  one serial actor, the only Swift code that talks to Rust.
+- **Swift**: all UI, notifications, camera and photos, Keychain and file protection
+  through `KafkadeKit`. One multiplatform target (iPhone, iPad, Mac) from XcodeGen,
+  floor iOS and macOS 26. Widgets and the Watch (1.2) read a snapshot the app writes to
+  an App Group and don't link Rust.
+- **Boundary rules**: Rust is called off the main actor and never per frame; panics
+  unwind into errors, never across the boundary; the core returns explanations as data
+  and Swift words them.
 
 ## Spec-Driven Workflow
 
