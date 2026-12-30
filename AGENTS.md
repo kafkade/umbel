@@ -88,6 +88,12 @@ SwiftUI app over a small pure Rust core bound with UniFFI, on kafkade-core.
   through `KafkadeKit`. One multiplatform target (iPhone, iPad, Mac) from XcodeGen,
   floor iOS and macOS 26. Widgets and the Watch (1.2) read a snapshot the app writes to
   an App Group and don't link Rust.
+- **Data** ([ADR 0002](docs/adr/0002-data-model.md), accepted 2026-12-29): the person's
+  encrypted library (state for plants, places, plans and settings; an append-only event
+  log for history; photos inside, metadata stripped) and a separate read-only CC0 care
+  library in the bundle. Checks and waterings are separate events; the schedule is
+  computed by `umbel-core` and only cached. Never write anything personal to the care
+  library.
 - **Boundary rules**: Rust is called off the main actor and never per frame; panics
   unwind into errors, never across the boundary; the core returns explanations as data
   and Swift words them.

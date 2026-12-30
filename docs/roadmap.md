@@ -94,12 +94,12 @@ harvest log.
 | Care data | A built-in library written by umbel from sources free to read, use and reference, with attribution; your own edits, in-app requests and a reviewed agent pipeline |
 | AI | Later, optional, with the person's own key |
 | Architecture | SwiftUI over a small pure Rust core and a Rust store on kafkade-core, UniFFI ([ADR 0001](adr/0001-app-architecture.md)) |
+| Data | Encrypted state plus an append-only event log; schedule computed; read-only CC0 care library ([ADR 0002](adr/0002-data-model.md)) |
 | Code | No code copied from other projects |
 | Licence | AGPL-3.0-only with the kafkade names policy |
 | Work | Spec Kit with the kafkade preset; agents never commit |
 
-Open: the data model
-([#3](https://github.com/kafkade/umbel/issues/3)), the request channel
+Open: the request channel
 ([#43](https://github.com/kafkade/umbel/issues/43)) and the weather source
 ([#49](https://github.com/kafkade/umbel/issues/49)).
 
