@@ -53,13 +53,14 @@ log, and `docs/roadmap.md` for the stages.
 
 ## Brand Commitments
 
-- A kafkade app following [kafkade/brand](https://github.com/kafkade/brand): name
-  all lowercase everywhere; the endorsement "by kafkade"; the ember dot (`#AF3029`,
-  `#D14D41` on dark) doing a job in the mark; one tile colour per app from the
-  colour registry, never another app's; the superellipse tile on the 1024 grid.
+- A kafkade app following the kafkade app brand: name all lowercase everywhere; the
+  endorsement "by kafkade"; the ember dot (`#AF3029`, `#D14D41` on dark) doing a job in
+  the mark; one tile colour per app, never another app's; the superellipse tile on the
+  1024 grid.
 - umbel's tile colour is Leaf `#8FB573` (custom, not Flexoki), ink `#282726`.
 - The mark: "12b, Uneven, bare", three uneven stalks; the newest bud is the ember dot
-  with no ring. See `brand/brand-guidelines.md`.
+  with no ring. The mark is drawn in kafkade's private brand repository and only the
+  generated files are copied into `brand/`; see `brand/brand-guidelines.md`.
 - Owner's taste references: the Bob Fosse aesthetic, and the app icons of Zed, Claude,
   Affinity, Monarch, Arc (The Browser Company) and Readwise, and the Misen cookware
   brand.
