@@ -52,4 +52,7 @@ sources:
     - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
       url: https://zenodo.org/records/25488478
       evidence: strong
+    - citation: "Common names: NC State Extension Plant Toolbox, Pilea peperomioides profile"
+      url: https://plants.ces.ncsu.edu/plants/pilea-peperomioides/
+      evidence: consensus
 reviewed_on: "2026-12-29"

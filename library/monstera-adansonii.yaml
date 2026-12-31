@@ -1,0 +1,80 @@
+# Monstera adansonii: values written by umbel from the cited sources, CC0. Toxicity is
+# recorded only where a source names this species or its genus; otherwise unknown.
+species_id: wfo-0000245713
+accepted_name: Monstera adansonii
+rank: species
+light_group: medium
+dryness_target: half
+first_check: [3, 5]
+recheck: [2, 3]
+limits: [2, 14]
+rest: none
+names:
+  - name: Monstera adansonii
+    kind: accepted
+  - name: Monstera pertusa
+    kind: synonym
+  - name: "Swiss cheese vine"
+    kind: common
+    lang: en
+  - name: "Adanson's monstera"
+    kind: common
+    lang: en
+toxicity:
+  cat:
+    status: toxic
+    part: leaves, stems and sap
+    effects: "Calcium oxalate crystals in the leaves and stems: mouth irritation, drooling, vomiting, trouble swallowing. A hazard note from one extension source, not a validated severity."
+  dog:
+    status: toxic
+    part: leaves, stems and sap
+    effects: "Calcium oxalate crystals in the leaves and stems: mouth irritation, drooling, vomiting, trouble swallowing. A hazard note from one extension source, not a validated severity."
+  human:
+    status: unknown
+sources:
+  light_group:
+    - citation: "Iowa State University Extension, light groups for indoor plants"
+      url: https://yardandgarden.extension.iastate.edu/how-to/growing-indoor-plants-under-supplemental-lights/important-considerations-providing-supplemental-light-indoor-plants
+      evidence: consensus
+    - citation: "NC State Extension Plant Toolbox, Monstera adansonii profile"
+      url: https://plants.ces.ncsu.edu/plants/monstera-adansonii/
+      evidence: consensus
+  dryness_target:
+    - citation: "University of Maryland Extension, watering indoor plants"
+      url: https://extension.umd.edu/resource/watering-indoor-plants
+      evidence: consensus
+    - citation: "NC State Extension Plant Toolbox, Monstera adansonii profile"
+      url: https://plants.ces.ncsu.edu/plants/monstera-adansonii/
+      evidence: consensus
+  first_check:
+    - citation: "umbel's starting band for plants that are most foliage plants (docs/research/plant-care-science.md)"
+      evidence: heuristic
+    - citation: "NC State Extension Plant Toolbox, Monstera adansonii profile"
+      url: https://plants.ces.ncsu.edu/plants/monstera-adansonii/
+      evidence: consensus
+  recheck:
+    - citation: "umbel's recheck band after \"still damp\" for plants that are most foliage plants"
+      evidence: heuristic
+  limits:
+    - citation: "Oklahoma State University Extension, houseplant care"
+      url: https://extension.okstate.edu/fact-sheets/houseplant-care
+      evidence: heuristic
+  rest:
+    - citation: "University of Vermont Extension, house plant care in winter (most foliage plants slow down; a true rest is species-specific)"
+      url: https://www.uvm.edu/extension/news/houseplant-care-during-winter-months
+      evidence: consensus
+  names:
+    - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
+      url: https://zenodo.org/records/25488478
+      evidence: strong
+    - citation: "Common names: NC State Extension Plant Toolbox, Monstera adansonii profile"
+      url: https://plants.ces.ncsu.edu/plants/monstera-adansonii/
+      evidence: consensus
+  toxicity.cat:
+    - citation: "NC State Extension Plant Toolbox, Monstera adansonii (calcium oxalate; a problem for cats and dogs)"
+      url: https://plants.ces.ncsu.edu/plants/monstera-adansonii/
+      evidence: moderate
+  toxicity.dog:
+    - citation: "NC State Extension Plant Toolbox, Monstera adansonii (calcium oxalate; a problem for cats and dogs)"
+      url: https://plants.ces.ncsu.edu/plants/monstera-adansonii/
+      evidence: moderate

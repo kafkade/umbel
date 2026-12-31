@@ -1,0 +1,80 @@
+# Tradescantia zebrina: values written by umbel from the cited sources, CC0. Toxicity is
+# recorded only where a source names this species or its genus; otherwise unknown.
+species_id: wfo-0000590331
+accepted_name: Tradescantia zebrina
+rank: species
+light_group: medium
+dryness_target: half
+first_check: [3, 5]
+recheck: [2, 3]
+limits: [2, 14]
+rest: none
+names:
+  - name: Tradescantia zebrina
+    kind: accepted
+  - name: Zebrina pendula
+    kind: synonym
+  - name: "Inch plant"
+    kind: common
+    lang: en
+  - name: "Silver inch plant"
+    kind: common
+    lang: en
+toxicity:
+  cat:
+    status: toxic
+    part: leaves and sap
+    effects: "Mouth and stomach irritation if eaten; the sap can redden skin. A hazard note from one extension source, not a validated severity."
+  dog:
+    status: toxic
+    part: leaves and sap
+    effects: "Mouth and stomach irritation if eaten; the sap can redden skin. A hazard note from one extension source, not a validated severity."
+  human:
+    status: unknown
+sources:
+  light_group:
+    - citation: "Iowa State University Extension, light groups for indoor plants"
+      url: https://yardandgarden.extension.iastate.edu/how-to/growing-indoor-plants-under-supplemental-lights/important-considerations-providing-supplemental-light-indoor-plants
+      evidence: consensus
+    - citation: "NC State Extension Plant Toolbox, Tradescantia zebrina profile"
+      url: https://plants.ces.ncsu.edu/plants/tradescantia-zebrina/
+      evidence: consensus
+  dryness_target:
+    - citation: "University of Maryland Extension, watering indoor plants"
+      url: https://extension.umd.edu/resource/watering-indoor-plants
+      evidence: consensus
+    - citation: "NC State Extension Plant Toolbox, Tradescantia zebrina profile"
+      url: https://plants.ces.ncsu.edu/plants/tradescantia-zebrina/
+      evidence: consensus
+  first_check:
+    - citation: "umbel's starting band for plants that are most foliage plants (docs/research/plant-care-science.md)"
+      evidence: heuristic
+    - citation: "NC State Extension Plant Toolbox, Tradescantia zebrina profile"
+      url: https://plants.ces.ncsu.edu/plants/tradescantia-zebrina/
+      evidence: consensus
+  recheck:
+    - citation: "umbel's recheck band after \"still damp\" for plants that are most foliage plants"
+      evidence: heuristic
+  limits:
+    - citation: "Oklahoma State University Extension, houseplant care"
+      url: https://extension.okstate.edu/fact-sheets/houseplant-care
+      evidence: heuristic
+  rest:
+    - citation: "University of Vermont Extension, house plant care in winter (most foliage plants slow down; a true rest is species-specific)"
+      url: https://www.uvm.edu/extension/news/houseplant-care-during-winter-months
+      evidence: consensus
+  names:
+    - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
+      url: https://zenodo.org/records/25488478
+      evidence: strong
+    - citation: "Common names: NC State Extension Plant Toolbox, Tradescantia zebrina profile"
+      url: https://plants.ces.ncsu.edu/plants/tradescantia-zebrina/
+      evidence: consensus
+  toxicity.cat:
+    - citation: "NC State Extension Plant Toolbox, Tradescantia zebrina (a problem for cats and dogs)"
+      url: https://plants.ces.ncsu.edu/plants/tradescantia-zebrina/
+      evidence: moderate
+  toxicity.dog:
+    - citation: "NC State Extension Plant Toolbox, Tradescantia zebrina (a problem for cats and dogs)"
+      url: https://plants.ces.ncsu.edu/plants/tradescantia-zebrina/
+      evidence: moderate

@@ -1,0 +1,71 @@
+# Nephrolepis exaltata: values written by umbel from the cited sources, CC0. Toxicity is
+# recorded only where a source names this species or its genus; otherwise unknown.
+species_id: wfo-0001109173
+accepted_name: Nephrolepis exaltata
+rank: species
+light_group: medium
+dryness_target: top
+first_check: [1, 3]
+recheck: [1, 2]
+limits: [1, 10]
+rest: winter
+names:
+  - name: Nephrolepis exaltata
+    kind: accepted
+  - name: "Boston fern"
+    kind: common
+    lang: en
+toxicity:
+  cat:
+    status: non_toxic
+  dog:
+    status: non_toxic
+  human:
+    status: unknown
+sources:
+  light_group:
+    - citation: "Iowa State University Extension, light groups for indoor plants"
+      url: https://yardandgarden.extension.iastate.edu/how-to/growing-indoor-plants-under-supplemental-lights/important-considerations-providing-supplemental-light-indoor-plants
+      evidence: consensus
+    - citation: "NC State Extension Plant Toolbox, Nephrolepis exaltata profile"
+      url: https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/
+      evidence: consensus
+  dryness_target:
+    - citation: "University of Maryland Extension, watering indoor plants"
+      url: https://extension.umd.edu/resource/watering-indoor-plants
+      evidence: consensus
+    - citation: "NC State Extension Plant Toolbox, Nephrolepis exaltata profile"
+      url: https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/
+      evidence: consensus
+  first_check:
+    - citation: "umbel's starting band for plants that are likes to stay evenly moist (docs/research/plant-care-science.md)"
+      evidence: heuristic
+    - citation: "NC State Extension Plant Toolbox, Nephrolepis exaltata profile"
+      url: https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/
+      evidence: consensus
+  recheck:
+    - citation: "umbel's recheck band after \"still damp\" for plants that are likes to stay evenly moist"
+      evidence: heuristic
+  limits:
+    - citation: "Oklahoma State University Extension, houseplant care"
+      url: https://extension.okstate.edu/fact-sheets/houseplant-care
+      evidence: heuristic
+  rest:
+    - citation: "NC State Extension Plant Toolbox, Nephrolepis exaltata profile (dormant in winter; water less)"
+      url: https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/
+      evidence: consensus
+  names:
+    - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
+      url: https://zenodo.org/records/25488478
+      evidence: strong
+    - citation: "Common names: NC State Extension Plant Toolbox, Nephrolepis exaltata profile"
+      url: https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/
+      evidence: consensus
+  toxicity.cat:
+    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Boston fern, Nephrolepis exaltata)"
+      url: https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list
+      evidence: strong
+  toxicity.dog:
+    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Boston fern, Nephrolepis exaltata)"
+      url: https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list
+      evidence: strong
