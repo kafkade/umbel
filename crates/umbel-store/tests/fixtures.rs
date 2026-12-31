@@ -2,7 +2,11 @@
 
 use std::time::Instant;
 
+use rusqlite::Connection;
 use umbel_core::LocalDate;
+use umbel_core::model::SettingKey;
+use umbel_core::today::Section;
+use umbel_store::care_library::{CareLibrary, SCHEMA};
 use umbel_store::fixtures::Fixture;
 use umbel_store::{Error, Library, Now};
 
@@ -70,6 +74,44 @@ fn twenty_plants_has_five_due() {
     let days = days_since_watering(&library);
     assert_eq!(days.len(), 20);
     assert_eq!(days.iter().filter(|&&d| d == 4).count(), 5);
+}
+
+/// Five on Today in midwinter too: the fixture's due plants don't move with the seasons.
+#[test]
+fn twenty_plants_has_five_on_today_in_midwinter() {
+    let dir = tempfile::tempdir().unwrap();
+    let care = dir.path().join("care-library.db");
+    let db = Connection::open(&care).unwrap();
+    db.execute_batch(SCHEMA).unwrap();
+    db.execute_batch(
+        "INSERT INTO meta VALUES (1, '2027-01-01', 'CC0-1.0', NULL);
+         INSERT INTO entry VALUES ('general', 'Any house plant', 'general', 'medium',
+             'top', 3, 5, 2, 3, 2, 14, 'none', NULL, NULL);",
+    )
+    .unwrap();
+    drop(db);
+    let care = CareLibrary::open(&care).unwrap();
+    let now = now();
+    let day = LocalDate::at(now.utc_ms, &now.tz).unwrap();
+    let (mut library, _) = Library::open(&dir.path().join("library.db"), &[2; 32], &now).unwrap();
+    library
+        .load_fixture(Fixture::TwentyPlants, day, &now)
+        .unwrap();
+    library
+        .set_settings(&[(SettingKey::Hemisphere, "north")], &now)
+        .unwrap();
+    let today = library.today(&care, &now).unwrap();
+    let due = today
+        .rows
+        .iter()
+        .filter(|r| r.section == Section::Due)
+        .count();
+    assert_eq!(
+        due,
+        5,
+        "{:?}",
+        today.rows.iter().map(|r| &r.plant.name).collect::<Vec<_>>()
+    );
 }
 
 #[test]

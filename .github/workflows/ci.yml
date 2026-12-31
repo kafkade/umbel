@@ -117,6 +117,8 @@ jobs:
       - run: bash scripts/test-umbelkit.sh
       # Unit tests only; UI tests run on the maintainer's devices through scripts/test-ui.sh.
       - run: bash scripts/test-app.sh
+      # The Release build links and imports no networking (spec FR-033).
+      - run: bash scripts/check-no-network.sh
 
   # The only job branch protection requires (kafkade/github-infra repos/umbel). Add every
   # new child job to `needs`; renaming this job needs the matching github-infra change.

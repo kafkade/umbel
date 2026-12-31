@@ -206,8 +206,8 @@ Don't use Git worktrees: work in this folder, one feature branch at a time.
 Repository settings, labels, milestones, and branch protection are managed with
 OpenTofu in `kafkade/github-infra` (`repos/umbel/`). `.github/workflows/ci.yml` has
 the child jobs `Markdown` (checks `brand/SHA256SUMS`, then lints Markdown), `Rust`
-(Linux, `scripts/check-rust.sh`) and `Apple` (Xcode 27:
-care library, UmbelKit and its tests, then the app's unit tests; never UI tests), and the
+(Linux, `scripts/check-rust.sh`) and `Apple` (Xcode 27: care library, UmbelKit and its
+tests, the app's unit tests, then `check-no-network.sh`; never UI tests), and the
 aggregate **`CI Pass`**, which needs every child job; add each new job to its `needs`.
 `Apple` runs on the maintainer's Mac when the repository variable `MACOS_RUNNER` (a JSON
 list of runner labels) is set and the code is this repository's own; otherwise, and for
@@ -244,6 +244,8 @@ bash scripts/build-umbelkit.sh   # UniFFI bindings and UmbelFFI.xcframework (--d
 bash scripts/test-umbelkit.sh    # UmbelKit tests on macOS
 bash scripts/test-app.sh         # app unit tests on the "umbel UI" simulator (no UI tests)
 bash scripts/test-ui.sh          # UI tests on the "umbel UI" simulator; hands off keyboard and mouse
+bash scripts/check-no-network.sh # the Release build links and imports no networking (FR-033)
+bash scripts/privacy-scan.sh     # PrivacyUITests, then kafkade-scan over the container and logs
 ```
 
 `xcodegen --spec apple/project.yml` generates `apple/umbel.xcodeproj` (ignored); the test
@@ -258,11 +260,17 @@ builds.
   project's `xcodebuild` test run is active (try again when it ends), uninstalls umbel first
   (so notification permission starts unasked), and passes extra arguments through, for
   example
-  `-only-testing:umbelUITests/TodayUITests -resultBundlePath /tmp/run.xcresult`.
+  `-only-testing:umbelUITests/TodayUITests -resultBundlePath /tmp/run.xcresult`; naming
+  tests with `-only-testing` runs only those.
 - It runs with `-quiet`, so read results from the bundle:
   `xcrun xcresulttool get test-results tests|activities --path <bundle>` and
   `xcrun xcresulttool export attachments --path <bundle> --output-path <dir>` for
   screenshots and the app's element hierarchy.
+- Simulator stand-ins for the device runs: `PerformanceUITests` (SC-007's baseline, read
+  with `xcrun xcresulttool get test-results metrics --path <bundle>`), `FlowUITests`
+  (SC-001 and SC-002), and `ReminderDeliveryUITests` (about six minutes; only with
+  `TEST_RUNNER_UMBEL_DELIVERY=1`). `PrivacyUITests` runs only through
+  `scripts/privacy-scan.sh`.
 - Debug builds take launch arguments for tests: `-umbel-fresh` (a new, empty library),
   `-umbel-fixture today-mixed|care-due|twenty-plants|two-hundred-plants`,
   `-umbel-today YYYY-MM-DD` (the fixture's day), `-umbel-simulate needs-repair|damaged|locked`,
