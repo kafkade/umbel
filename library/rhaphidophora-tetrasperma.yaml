@@ -19,11 +19,11 @@ toxicity:
   cat:
     status: toxic
     part: leaves, stems and sap
-    effects: "Calcium oxalate crystals in the leaves and stems: mouth irritation, drooling, vomiting, trouble swallowing. A hazard note from one extension source, not a validated severity."
+    effects: "Calcium oxalate crystals: mouth irritation, drooling, trouble swallowing or breathing, stomach upset; the sap irritates skin. A hazard note from one extension source, not a validated severity."
   dog:
     status: toxic
     part: leaves, stems and sap
-    effects: "Calcium oxalate crystals in the leaves and stems: mouth irritation, drooling, vomiting, trouble swallowing. A hazard note from one extension source, not a validated severity."
+    effects: "Calcium oxalate crystals: mouth irritation, drooling, trouble swallowing or breathing, stomach upset; the sap irritates skin. A hazard note from one extension source, not a validated severity."
   human:
     status: unknown
 sources:
@@ -73,3 +73,4 @@ sources:
     - citation: "NC State Extension Plant Toolbox, Rhaphidophora tetrasperma (calcium oxalate; a problem for cats and dogs)"
       url: https://plants.ces.ncsu.edu/plants/rhaphidophora-tetrasperma/
       evidence: moderate
+reviewed_on: "2026-12-31"

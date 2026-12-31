@@ -41,6 +41,24 @@ fn a_synonym_finds_its_accepted_name() {
     assert_eq!(found[0].accepted_name, "Goeppertia makoyana");
 }
 
+/// Every benchmark plant, by the name it's sold under, finds the entry for its accepted
+/// WFO taxon (docs/research/benchmark/results.csv).
+#[test]
+fn every_benchmark_plant_finds_its_entry() {
+    let (_dir, care) = built();
+    let results = include_str!("../../../docs/research/benchmark/results.csv");
+    let mut checked = 0;
+    for line in results.lines().skip(1) {
+        let mut fields = line.split(',');
+        let (sold_as, wfo_id) = (fields.next().unwrap(), fields.next().unwrap());
+        let found = search(&care, sold_as);
+        assert!(!found.is_empty(), "{sold_as} finds nothing");
+        assert_eq!(found[0].species_id, wfo_id, "{sold_as}");
+        checked += 1;
+    }
+    assert_eq!(checked, 50);
+}
+
 #[test]
 fn unknown_is_never_non_toxic_and_every_entry_has_three_animals() {
     let (_dir, care) = built();

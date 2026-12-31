@@ -66,10 +66,11 @@ sources:
       url: https://plants.ces.ncsu.edu/plants/aglaonema/
       evidence: consensus
   toxicity.cat:
-    - citation: "NC State Extension Plant Toolbox, Aglaonema, the genus (calcium oxalate; a concern for cats and dogs)"
+    - citation: "NC State Extension Plant Toolbox, Aglaonema, the genus (poison symptoms: calcium oxalate, a concern for cats and dogs)"
       url: https://plants.ces.ncsu.edu/plants/aglaonema/
       evidence: moderate
   toxicity.dog:
-    - citation: "NC State Extension Plant Toolbox, Aglaonema, the genus (calcium oxalate; a concern for cats and dogs)"
+    - citation: "NC State Extension Plant Toolbox, Aglaonema, the genus (poison symptoms: calcium oxalate, a concern for cats and dogs)"
       url: https://plants.ces.ncsu.edu/plants/aglaonema/
       evidence: moderate
+reviewed_on: "2026-12-31"
