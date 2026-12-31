@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
   scope of v1 (2026-12-29).
 - The umbel mark and brand assets: three uneven stalks with the ember dot as the newest
   bud, on Leaf.
+- The app icon: the umbel mark, redrawn as cut paper, on iPhone and Mac in light, dark,
+  tinted and clear; system controls take umbel's leaf green.
 - AGPL-3.0-only licence and the names policy.
 - Spec Kit with the kafkade preset.
 - The roadmap (`docs/roadmap.md`), its milestones and issues.

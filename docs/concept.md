@@ -142,7 +142,7 @@ its own sync. umbel's side is milestone 1.1.
 | Date | Decision |
 | --- | --- |
 | 2026-12-28 | Name: **umbel**, lowercase everywhere, "by kafkade". Cleared and kept on 2026-12-29 ([#6](https://github.com/kafkade/umbel/issues/6)) |
-| 2026-12-28 | Mark: "12b, Uneven, bare": three uneven stalks; the newest bud is an ember dot with no ring, on a Leaf `#8FB573` tile ([brand guidelines](../brand/brand-guidelines.md)) |
+| 2026-12-28 | Mark: three uneven stalks, the newest bud an ember dot, on a Leaf `#8FB573` tile; redrawn as cut paper on 2026-12-30, with the middle stalk reaching the dot ([#67](https://github.com/kafkade/umbel/issues/67), [brand guidelines](../brand/brand-guidelines.md)) |
 | 2026-12-28 | Free and open source: AGPL-3.0-only with the kafkade names policy |
 | 2026-12-29 | Privacy first: no account, no umbel server, the person's data never sold or shared; encrypted at rest through kafkade-core |
 | 2026-12-29 | Platforms: iPhone first, then iPad and Mac, plus a companion Apple Watch app |
