@@ -66,7 +66,7 @@ fn unknown_is_never_non_toxic_and_every_entry_has_three_animals() {
             }
         }
     }
-    // Ficus lyrata isn't on the source lists: unknown, never shown as safe.
-    let fig = care.entry("wfo-0001084874").unwrap().unwrap();
-    assert!(fig.toxicity.iter().all(|t| t.status == "unknown"));
+    // Pilea peperomioides isn't on the source lists: unknown, never shown as safe.
+    let pilea = care.entry("wfo-0001143599").unwrap().unwrap();
+    assert!(pilea.toxicity.iter().all(|t| t.status == "unknown"));
 }

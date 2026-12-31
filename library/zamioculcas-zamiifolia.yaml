@@ -60,6 +60,9 @@ sources:
     - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
       url: https://zenodo.org/records/25488478
       evidence: strong
+    - citation: "Common names: NC State Extension Plant Toolbox, Zamioculcas zamiifolia profile"
+      url: https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/
+      evidence: consensus
   toxicity.cat:
     - citation: "NC State Extension Plant Toolbox, Zamioculcas zamiifolia (poison severity medium; a problem for cats)"
       url: https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/

@@ -57,6 +57,9 @@ sources:
     - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
       url: https://zenodo.org/records/25488478
       evidence: strong
+    - citation: "Common names: NC State Extension Plant Toolbox, Phalaenopsis profile"
+      url: https://plants.ces.ncsu.edu/plants/phalaenopsis/
+      evidence: consensus
   toxicity.cat:
     - citation: "ASPCA Animal Poison Control, non-toxic plants list (Moth orchid, Phalaenopsis)"
       url: https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list

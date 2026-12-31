@@ -69,6 +69,9 @@ sources:
     - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
       url: https://zenodo.org/records/25488478
       evidence: strong
+    - citation: "Common names: NC State Extension Plant Toolbox, Epipremnum aureum profile"
+      url: https://plants.ces.ncsu.edu/plants/epipremnum-aureum/
+      evidence: consensus
   toxicity.cat:
     - citation: "ASPCA Animal Poison Control, toxic plants list (Devil's ivy, Epipremnum aureum)"
       url: https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list

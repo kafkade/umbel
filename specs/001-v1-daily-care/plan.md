@@ -166,7 +166,7 @@ plus `crates/build-library` and `library/` for the care library (research R5).
 | FR-024 | UmbelKit test `logNewestFirst` | Pass | UmbelKit `HistoryTests.logNewestFirst`; `cargo test -p umbel-core --test history` |
 | FR-025 | `cargo test -p umbel-core correction_supersedes` | Pass | `cargo test -p umbel-core --test history correction_supersedes`; store `notes_and_corrections`; `PhotoTimelineUITests.testNoteAndCorrections` |
 | FR-026 | UI test `PhotoTimelineUITests` | Pass | `PhotoTimelineUITests` (`testTimelineAndCaption`, `testAddAPhoto`) |
-| FR-027 | `bash scripts/build-library.sh` validates 50 benchmark plants and name lookups | Blocked | 11 of 50 entries written and reviewed; T080 waits for the remaining 39 and their review |
+| FR-027 | `bash scripts/build-library.sh` validates 50 benchmark plants and name lookups | Blocked | All 50 benchmark plants have entries, and the build validates all 51 with the general entry (2026-12-31); 10 are reviewed, and T080 waits for the maintainer's review of the other 40 |
 | FR-028 | Library validation: every value has a source; toxicity per animal; UI shows vet link | Pass | `bash scripts/build-library.sh` (every value sourced, toxicity per animal); `PlantFormUITests.testAddFromTheLibraryShowsItsCare` (vet links) |
 | FR-029 | UmbelKit test `overridesSurviveLibraryUpdate` (swap the library file) | Pass | UmbelKit `OverrideTests.overridesSurviveLibraryUpdate`; `CoverageUITests.testYourValuesAreMarkedAndCanBeReset` |
 | FR-030 | Covered by V1-9 offline run | Partial | No networking code (review, 2026-12-30); the offline run is Blocked until the device runs |
