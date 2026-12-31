@@ -98,6 +98,7 @@ harvest log.
 | AI | Later, optional, with the person's own key |
 | Architecture | SwiftUI over a small pure Rust core and a Rust store on kafkade-core, UniFFI ([ADR 0001](adr/0001-app-architecture.md)) |
 | Data | Encrypted state plus an append-only event log; schedule computed; read-only CC0 care library ([ADR 0002](adr/0002-data-model.md)) |
+| Care library | YAML in this repository, built into a read-only database; its own versions; signed `library-vN` releases ([ADR 0003](adr/0003-care-library.md)) |
 | Code | No code copied from other projects |
 | Licence | AGPL-3.0-only with the kafkade names policy |
 | Work | Spec Kit with the kafkade preset; agents never commit |
