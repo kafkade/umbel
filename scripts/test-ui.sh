@@ -16,6 +16,11 @@ udid=$(bash scripts/sim.sh)
 xcodegen --quiet --spec apple/project.yml
 # Notification permission belongs to the install: start each run from "not asked".
 xcrun simctl uninstall "$udid" com.kafkade.umbel 2>/dev/null || true
+# Every UI test unless the caller names some: xcodebuild runs the union of its -only-testing.
+only=(-only-testing:umbelUITests)
+for arg in "$@"; do
+  if [[ "$arg" == -only-testing:* ]]; then only=(); fi
+done
 xcodebuild test -project apple/umbel.xcodeproj -scheme umbel \
   -destination "platform=iOS Simulator,id=$udid" \
-  -only-testing:umbelUITests -quiet "$@"
+  ${only[@]+"${only[@]}"} -quiet "$@"

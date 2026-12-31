@@ -317,7 +317,10 @@ impl Library {
                     }
                 }
                 w.watering(plant, last)?;
-                if matches!(fixture, Fixture::TodayMixed | Fixture::CareDue) {
+                if matches!(
+                    fixture,
+                    Fixture::TodayMixed | Fixture::CareDue | Fixture::TwentyPlants
+                ) {
                     // These fix what's due today whatever the month, so their seasons are off.
                     w.tx.execute(
                         "UPDATE care_plan SET seasonal = 0 WHERE plant_id = ?1",

@@ -24,6 +24,8 @@ bash scripts/test-umbelkit.sh       # UmbelKit tests against a real encrypted li
 xcodegen --spec apple/project.yml
 bash scripts/test-app.sh            # app unit tests only (skips umbelUITests)
 bash scripts/test-ui.sh             # UI tests on the dedicated "umbel UI" simulator
+bash scripts/check-no-network.sh    # the Release build links and imports no networking (FR-033)
+bash scripts/privacy-scan.sh        # markers through the UI, then the plaintext scanner (FR-034, FR-035)
 ```
 
 ## Scenarios
