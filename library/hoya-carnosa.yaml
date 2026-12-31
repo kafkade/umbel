@@ -67,10 +67,11 @@ sources:
       url: https://plants.ces.ncsu.edu/plants/hoya-carnosa/
       evidence: consensus
   toxicity.cat:
-    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Wax plant, Hoya carnosa)"
+    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Honey plant, Hoya carnosa)"
       url: https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list
       evidence: strong
   toxicity.dog:
-    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Wax plant, Hoya carnosa)"
+    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Honey plant, Hoya carnosa)"
       url: https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list
       evidence: strong
+reviewed_on: "2026-12-31"

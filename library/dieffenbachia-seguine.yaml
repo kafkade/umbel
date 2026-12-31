@@ -73,7 +73,14 @@ sources:
     - citation: "ASPCA Animal Poison Control, toxic plants list (Dumbcane, Dieffenbachia)"
       url: https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list
       evidence: strong
+    - citation: "NC State Extension Plant Toolbox, Dieffenbachia seguine (poison parts and symptoms)"
+      url: https://plants.ces.ncsu.edu/plants/dieffenbachia-seguine/
+      evidence: moderate
   toxicity.dog:
     - citation: "ASPCA Animal Poison Control, toxic plants list (Dumbcane, Dieffenbachia)"
       url: https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list
       evidence: strong
+    - citation: "NC State Extension Plant Toolbox, Dieffenbachia seguine (poison parts and symptoms)"
+      url: https://plants.ces.ncsu.edu/plants/dieffenbachia-seguine/
+      evidence: moderate
+reviewed_on: "2026-12-31"

@@ -62,10 +62,11 @@ sources:
       url: https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/
       evidence: consensus
   toxicity.cat:
-    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Boston fern, Nephrolepis exaltata)"
+    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Feather palm, listed as Nephrolepis exaltata; Boston fern, listed as Nephrolepis exalta bostoniensis)"
       url: https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list
       evidence: strong
   toxicity.dog:
-    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Boston fern, Nephrolepis exaltata)"
+    - citation: "ASPCA Animal Poison Control, non-toxic plants list (Feather palm, listed as Nephrolepis exaltata; Boston fern, listed as Nephrolepis exalta bostoniensis)"
       url: https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list
       evidence: strong
+reviewed_on: "2026-12-31"

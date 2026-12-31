@@ -166,7 +166,7 @@ plus `crates/build-library` and `library/` for the care library (research R5).
 | FR-024 | UmbelKit test `logNewestFirst` | Pass | UmbelKit `HistoryTests.logNewestFirst`; `cargo test -p umbel-core --test history` |
 | FR-025 | `cargo test -p umbel-core correction_supersedes` | Pass | `cargo test -p umbel-core --test history correction_supersedes`; store `notes_and_corrections`; `PhotoTimelineUITests.testNoteAndCorrections` |
 | FR-026 | UI test `PhotoTimelineUITests` | Pass | `PhotoTimelineUITests` (`testTimelineAndCaption`, `testAddAPhoto`) |
-| FR-027 | `bash scripts/build-library.sh` validates 50 benchmark plants and name lookups | Blocked | All 50 benchmark plants have entries, and the build validates all 51 with the general entry (2026-12-31); 10 are reviewed, and T080 waits for the maintainer's review of the other 40 |
+| FR-027 | `bash scripts/build-library.sh` validates 50 benchmark plants and name lookups | Pass | All 50 benchmark plants have entries, every value sourced and reviewed; the build validates all 51 with the general entry, and a library test finds each of the 50 by the name it is sold under (2026-12-31) |
 | FR-028 | Library validation: every value has a source; toxicity per animal; UI shows vet link | Pass | `bash scripts/build-library.sh` (every value sourced, toxicity per animal); `PlantFormUITests.testAddFromTheLibraryShowsItsCare` (vet links) |
 | FR-029 | UmbelKit test `overridesSurviveLibraryUpdate` (swap the library file) | Pass | UmbelKit `OverrideTests.overridesSurviveLibraryUpdate`; `CoverageUITests.testYourValuesAreMarkedAndCanBeReset` |
 | FR-030 | Covered by V1-9 offline run | Partial | No networking code (review, 2026-12-30); the offline run is Blocked until the device runs |
@@ -255,7 +255,8 @@ During implementation:
   plaintext scanner (that is Rust's `kafkade-testkit`), so UmbelKit's tests search the
   library file for known values, and the Rust store tests do the same.
 - The care library's YAML is read with `serde-saphyr` (`serde_yaml` is archived).
-- Runs on the maintainer's iPhone are deferred (maintainer, 2026-12-29). Meanwhile UI tests
+- Runs on the maintainer's iPhone are deferred (maintainer, 2026-12-29), and on 2026-12-31
+  until there is a signed build to install (T082 to T085). Meanwhile UI tests
   cover every screen and feature, each with XCTest's accessibility audit, in light and dark
   and at a large accessibility text size. The audit skips only what the system draws or
   covers: its bar buttons, and text in the tab bar's fading scroll edge. Device-only checks

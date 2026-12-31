@@ -4,7 +4,7 @@ species_id: wfo-0000307278
 accepted_name: Scindapsus pictus
 rank: species
 light_group: medium
-dryness_target: half
+dryness_target: top
 first_check: [3, 5]
 recheck: [2, 3]
 limits: [2, 14]
@@ -23,12 +23,10 @@ names:
 toxicity:
   cat:
     status: toxic
-    part: leaves and stems
-    effects: "Calcium oxalate crystals in the leaves and stems: mouth irritation, drooling, vomiting, trouble swallowing."
+    effects: "Calcium oxalate crystals: mouth irritation, drooling, vomiting, trouble swallowing."
   dog:
     status: toxic
-    part: leaves and stems
-    effects: "Calcium oxalate crystals in the leaves and stems: mouth irritation, drooling, vomiting, trouble swallowing."
+    effects: "Calcium oxalate crystals: mouth irritation, drooling, vomiting, trouble swallowing."
   human:
     status: unknown
 sources:
@@ -78,3 +76,4 @@ sources:
     - citation: "ASPCA Animal Poison Control, toxic plants list (Satin pothos, Scindapsus pictus)"
       url: https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list
       evidence: strong
+reviewed_on: "2026-12-31"

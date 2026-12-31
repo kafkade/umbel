@@ -42,6 +42,9 @@ sources:
     - citation: "University of Maryland Extension, watering indoor plants"
       url: https://extension.umd.edu/resource/watering-indoor-plants
       evidence: consensus
+    - citation: "University of Wisconsin Extension, holiday cactus (in a mix that holds water, let it dry somewhat between waterings)"
+      url: https://hort.extension.wisc.edu/articles/holiday-cactus/
+      evidence: consensus
     - citation: "NC State Extension Plant Toolbox, Schlumbergera truncata profile"
       url: https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/
       evidence: consensus
@@ -59,8 +62,11 @@ sources:
       url: https://extension.okstate.edu/fact-sheets/houseplant-care
       evidence: heuristic
   rest:
-    - citation: "University of Vermont Extension, house plant care in winter (most foliage plants slow down; a true rest is species-specific). Holiday cacti set buds from cool autumn nights rather than resting (Wisconsin Extension)"
+    - citation: "University of Vermont Extension, house plant care in winter (most foliage plants slow down; a true rest is species-specific)"
       url: https://www.uvm.edu/extension/news/houseplant-care-during-winter-months
+      evidence: consensus
+    - citation: "University of Wisconsin Extension, holiday cactus (buds form with cool nights and short days in autumn)"
+      url: https://hort.extension.wisc.edu/articles/holiday-cactus/
       evidence: consensus
   names:
     - citation: "World Flora Online Plant List, December 2026 (CC0), via umbel's benchmark"
@@ -77,3 +83,4 @@ sources:
     - citation: "NC State Extension Plant Toolbox, Schlumbergera truncata (non-toxic for cats and dogs)"
       url: https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/
       evidence: moderate
+reviewed_on: "2026-12-31"
