@@ -9,9 +9,9 @@
 
 > umbel — care for your house plants and garden. Free and open source, by kafkade.
 
-**Status: concept.** There is no app to install yet. The first version is planned in
-[docs/concept.md](docs/concept.md); the order of work is the
-[roadmap issue](https://github.com/kafkade/umbel/issues/55).
+**Status: alpha in progress.** The first version, v1: daily care, is built and being
+tested; there is no app to install yet. It's planned in [docs/concept.md](docs/concept.md);
+the order of work is the [roadmap issue](https://github.com/kafkade/umbel/issues/55).
 
 ## What it will do
 

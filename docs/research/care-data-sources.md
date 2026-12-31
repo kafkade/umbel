@@ -95,8 +95,13 @@ to them, and write umbel's own entries.
 | FDA Poisonous Plant Database | Reported decommissioned in 2022 ([AHPA](https://www.ahpa.org/blog_home.asp?display=66), not confirmed by FDA); a bibliography, never a list of risks. Don't use |
 
 What umbel's toxicity data must keep apart, from the reviews above: cats, dogs and people
-separately; species, not genus; the plant part and the effect the sources describe; and
-**unknown, which never means safe**. Present it as information that sends any suspected
+separately; the plant part and the effect the sources describe; and **unknown, which never
+means safe**. A genus-wide entry is used only where a source gives one: an entry records a
+status for cats or dogs where ASPCA lists the species, a WFO synonym of it, its genus
+("Dracaena spp."), or the genus of its former WFO name ("Calathea spp." for *Goeppertia
+makoyana*), or where an NC State species or genus profile flags cats or dogs. Another
+species in the same genus isn't enough, and people stay unknown (decided 2026-12-31; the
+rules for entries are in [library/README.md](../../library/README.md)). Present it as information that sends any suspected
 exposure to a vet or poison service, never as advice on whether to wait. The Merck
 Veterinary Manual is still to be cross-checked (its pages didn't load for this review).
 Details in [plant-care-science.md](plant-care-science.md#toxicity).
