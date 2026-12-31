@@ -58,9 +58,11 @@ log, and `docs/roadmap.md` for the stages.
   the mark; one tile colour per app, never another app's; the superellipse tile on the
   1024 grid.
 - umbel's tile colour is Leaf `#8FB573` (custom, not Flexoki), ink `#282726`.
-- The mark: "12b, Uneven, bare", three uneven stalks; the newest bud is the ember dot
-  with no ring. The mark is drawn in kafkade's private brand repository and only the
-  generated files are copied into `brand/`; see `brand/brand-guidelines.md`.
+- The mark: three uneven stalks fanning out from one point, cut from paper and lit from
+  above; the middle stalk reaches the newest bud, the ember dot. The app icon is the
+  Icon Composer document `brand/assets/app-icon/umbel.icon`. The mark is drawn in
+  kafkade's private brand repository and only the generated files are copied into
+  `brand/`; see `brand/brand-guidelines.md`.
 - Owner's taste references: the Bob Fosse aesthetic, and the app icons of Zed, Claude,
   Affinity, Monarch, Arc (The Browser Company) and Readwise, and the Misen cookware
   brand.
