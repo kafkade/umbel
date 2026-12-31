@@ -17,8 +17,9 @@ extension XCUIApplication {
             let element = issue.element
             XCTContext.runActivity(named: "Audit: \(issue.compactDescription) [\(issue.auditType.rawValue)]: \(element?.label ?? "no element") at \(element.map { "\($0.frame)" } ?? "?")") { _ in }
             // iOS 26's glass bars show the text scrolled under them, which the audit finds as
-            // text with no element to tie it to. Findings with an element still fail.
-            guard let element else { return issue.auditType == .elementDetection }
+            // text with no element to tie it to: as missing elements, and as low contrast,
+            // since the glass softens it. Findings with an element still fail.
+            guard let element else { return [.elementDetection, .contrast].contains(issue.auditType) }
             // Text in the band above the tab bar, where iOS 26's scroll-edge effect fades
             // content, misreads for contrast, Dynamic Type and clipping. The same views pass
             // higher up, and testDarkAppearanceAndLargeTextOnEveryScreen covers scaling.
