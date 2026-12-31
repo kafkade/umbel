@@ -4,7 +4,7 @@ species_id: wfo-0000979730
 accepted_name: Hedera helix
 rank: species
 light_group: medium
-dryness_target: half
+dryness_target: top
 first_check: [3, 5]
 recheck: [2, 3]
 limits: [2, 14]
@@ -76,3 +76,4 @@ sources:
     - citation: "ASPCA Animal Poison Control, toxic plants list (English ivy, Hedera helix)"
       url: https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list
       evidence: strong
+reviewed_on: "2026-12-31"

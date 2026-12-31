@@ -3,7 +3,7 @@
 species_id: wfo-0000215287
 accepted_name: Howea forsteriana
 rank: species
-light_group: low
+light_group: medium
 dryness_target: top
 first_check: [3, 5]
 recheck: [2, 3]
@@ -71,3 +71,4 @@ sources:
     - citation: "ASPCA Animal Poison Control, non-toxic plants list (Kentia palm, Howea forsteriana)"
       url: https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list
       evidence: strong
+reviewed_on: "2026-12-31"

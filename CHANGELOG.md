@@ -33,6 +33,10 @@ All notable changes to this project are documented here. The format follows
   unknown never shown as safe and a call to a vet or poison service; every source cited.
 - The care library: a general entry and the first 10 plants, every value sourced and
   reviewed, CC0.
+- The care library covers all 50 benchmark house plants, from Boston fern to bird's nest
+  fern, found by their current, former or common names, every value sourced and reviewed.
+  Fiddle-leaf fig is now marked toxic to cats and dogs, and peacock plant and prayer plant
+  non-toxic, from the ASPCA's entries for their genus.
 - Today: the plants to check, in Due, Earlier (overdue, never red) and Done today, each
   with a plain reason that says *check*, never *water*, and its rhythm mark. A new plant
   shows at once for a first look; archived and later plants stay off it. Swipe or use the
