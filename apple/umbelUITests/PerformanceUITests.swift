@@ -48,6 +48,7 @@ final class PerformanceUITests: XCTestCase {
         let fern = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Fern, '")).firstMatch
         XCTAssertTrue(app.staticTexts["200 plants in 8 rooms"].waitForExistence(timeout: 10))
         reveal(fern, in: app)
+        let place = fern.frame
         let options = XCTMeasureOptions()
         options.invocationOptions = [.manuallyStop]
         measure(metrics: [XCTClockMetric()], options: options) {
@@ -55,8 +56,9 @@ final class PerformanceUITests: XCTestCase {
             XCTAssertTrue(app.labelled("50 photos").waitForExistence(timeout: 10), "the page with its photos")
             stopMeasuring()
             app.navigationBars.buttons["Plants"].firstMatch.tap()
-            // The catalogue opens at its top again.
-            reveal(fern, in: app)
+            // The catalogue keeps its place (#76).
+            XCTAssertTrue(fern.waitForExistence(timeout: 5), "Fern in the catalogue")
+            XCTAssertEqual(fern.frame.minY, place.minY, accuracy: 1, "the catalogue where it was")
         }
     }
 

@@ -249,7 +249,9 @@ bash scripts/privacy-scan.sh     # PrivacyUITests, then kafkade-scan over the co
 ```
 
 `xcodegen --spec apple/project.yml` generates `apple/umbel.xcodeproj` (ignored); the test
-scripts run it. Put your team id in the ignored `apple/Config/Local.xcconfig` for device
+scripts run it. Its `Package.resolved` is tracked: it's the kafkade-core pin the app builds
+with and kafkade's version check reads. A kafkade-core upgrade changes the version in
+`apple/project.yml` and `apple/UmbelKit/Package.swift` and both `Package.resolved` files. Put your team id in the ignored `apple/Config/Local.xcconfig` for device
 builds.
 
 ### UI tests
