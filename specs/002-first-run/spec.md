@@ -4,7 +4,7 @@
 
 **Created**: 2027-01-01
 
-**Status**: Draft
+**Status**: Accepted
 
 **Input**: Maintainer request (2027-01-01): `/speckit-specify` for
 [#22](https://github.com/kafkade/umbel/issues/22), "first run — your first plant in under
@@ -349,3 +349,4 @@ relaunch, and adding a plant from Today works as in spec 001.
 
 | Date | Gate | Decision |
 | --- | --- | --- |
+| 2027-01-01 | Spec | Accepted by the maintainer, with D1–D3 as decided (the hemisphere preselected from the region setting and confirmed; no sample plant; no reminder step). Planning may start; implementation isn't authorized yet. |
