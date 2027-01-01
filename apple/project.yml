@@ -13,6 +13,13 @@ configFiles:
 packages:
   UmbelKit:
     path: UmbelKit
+  # kafkade-core's Swift package, at the exact version UmbelKit uses (apple/UmbelKit/Package.swift);
+  # change both together. The app imports KafkadeKeychain and KafkadeProtection itself. Xcode
+  # writes the project's Package.resolved for it, which is committed: it's the pin the app builds
+  # with, and the one kafkade's version check reads.
+  KafkadeKit:
+    url: https://github.com/kafkade/kafkade-core
+    exactVersion: 0.2.2
 targets:
   umbel:
     type: application
@@ -27,6 +34,10 @@ targets:
         buildPhase: resources
     dependencies:
       - package: UmbelKit
+      - package: KafkadeKit
+        product: KafkadeKeychain
+      - package: KafkadeKit
+        product: KafkadeProtection
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.umbel
