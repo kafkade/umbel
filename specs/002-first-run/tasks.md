@@ -36,7 +36,7 @@ task (T016 onwards) starts before T002 records the chosen mockups (FR-017).
 research R5).
 
 - [ ] T001 Mock up the welcome, the hemisphere question (suggested Northern, suggested Southern, nothing suggested), the add-plant step with "Not now", and Today after the first plant, each in light, dark and the largest text size, by extending the generator in `docs/design/mockups/batch.py` (reusing `build.py`) into `docs/design/mockups/img/`; draft the welcome's two sentences and the one-sentence privacy promise on them (spec Assumptions; FR-002, FR-003, FR-016), test data only; mark the recommended option on each sheet and show them to the maintainer
-- [ ] T002 Record the maintainer's choice, the final welcome wording and privacy sentence in a "First run" section of `docs/design/README.md` (maintainer decision; no screen task starts before this)
+- [ ] T002 Record the maintainer's choice, the final welcome wording and privacy sentence in a "First run" section of `docs/design/README.md` (maintainer decision; no screen task starts before this); check the privacy sentence against PRODUCT.md and 1.0's scope now, and against the privacy notice when #27 exists (FR-003)
 
 ---
 
@@ -50,15 +50,15 @@ research R5).
 
 - [ ] T003 [P] Write `crates/umbel-core/tests/first_run.rs`: `first_run_finished` for every row of the rule in [data-model.md "When the first run is finished"](data-model.md#when-the-first-run-is-finished), and `SettingKey::FirstRun` accepting only the values of data-model.md `setting.first_run`
 - [ ] T004 [P] Write `crates/umbel-core/tests/regions.rs`: `suggested_hemisphere` gives `south` for each southern code and `RE`, `YT`, `BV`; `north` for `US`, `GB`, `JP`, `SO`, `GF`, `GP`, `MQ`; nothing for the nine codes across the equator, `001`, `150`, `419`, `ZZ`, other unknown codes and `""`; and that lowercase input is upper-cased (research R3, data-model.md "Region hemispheres")
-- [ ] T005 [P] Add the `first_run` cases to `crates/umbel-store/tests/settings.rs`: `choose_first_run_hemisphere` writes the hemisphere and `started` in one transaction (a failed write leaves neither); `finish_first_run` writes `done` and is idempotent; `started` is refused once `done` (data-model.md `setting.first_run` transitions); a library with a hemisphere and no `first_run` reads as finished; and in `crates/umbel-store/tests/fixtures.rs`, every fixture has hemisphere `north` and `first_run` `done`
+- [ ] T005 [P] Add the `first_run` cases to `crates/umbel-store/tests/settings.rs`: `choose_first_run_hemisphere` writes the hemisphere and `started` in one transaction (a failed write leaves neither); `finish_first_run` writes `done` and is idempotent; `started` is refused once `done` (data-model.md `setting.first_run` transitions); a library with a hemisphere and no `first_run` reads as finished; after `choose_first_run_hemisphere` the `setting` table holds only keys in `SettingKey::ALL` and no value holds a region code (FR-006); and in `crates/umbel-store/tests/fixtures.rs`, every fixture has hemisphere `north` and `first_run` `done`
 
 ### Implementation for the foundation
 
 - [ ] T006 Add `SettingKey::FirstRun` (`first_run`; values per data-model.md `setting.first_run`; no default) to `SettingKey`, `ALL`, `as_str` and `check` in `crates/umbel-core/src/model.rs`
-- [ ] T007 [P] Write `crates/umbel-core/src/first_run.rs` with `first_run_finished(first_run, hemisphere_chosen, has_plants)` implementing data-model.md's rule, exported from `crates/umbel-core/src/lib.rs` (depends on T006)
-- [ ] T008 [P] Write `crates/umbel-core/src/regions.rs`: the table of every assigned ISO 3166-1 alpha-2 code as north or south per research R3 (the southern list, the nine left out, the hand-placed `RE`, `YT`, `BV`, `GF`, `GP`, `MQ`), with a comment crediting Natural Earth 1:50m admin-0 (public domain) and the 90% land rule, and `suggested_hemisphere(region: &str) -> Option<Hemisphere>`; exported from `crates/umbel-core/src/lib.rs`
+- [ ] T007 Write `crates/umbel-core/src/first_run.rs` with `first_run_finished(first_run, hemisphere_chosen, has_plants)` implementing data-model.md's rule, exported from `crates/umbel-core/src/lib.rs` (depends on T006)
+- [ ] T008 [P] Write `crates/umbel-core/src/regions.rs`: the table of every assigned ISO 3166-1 alpha-2 code as north or south per research R3 (the southern list, the nine left out, the hand-placed `RE`, `YT`, `BV`, `GF`, `GP`, `MQ`), with a comment crediting Natural Earth 1:50m admin-0 (public domain) and the 90% land rule, and `suggested_hemisphere(region: &str) -> Option<Hemisphere>` per data-model.md "Region hemispheres" (lookup): upper-case the input; codes across the equator, world regions (`001`, `150`, `419`), unknown codes and `""` give `None`; exported from `crates/umbel-core/src/lib.rs`
 - [ ] T009 Add `choose_first_run_hemisphere` and `finish_first_run` to `crates/umbel-store/src/settings.rs` (one transaction each, through `set_settings`; refuse `started` after `done`), and a `first_run_finished()` that reads `first_run`, the hemisphere and whether any plant exists (active or archived) and calls `umbel_core::first_run_finished` (depends on T006, T007)
-- [ ] T010 [P] Make every fixture in `crates/umbel-store/src/fixtures.rs` set hemisphere `north` and `first_run` `done` (data-model.md "Fixtures"), and drop the first-launch tap for fixture launches from `XCUIApplication.umbel(fixture:…)` in `apple/umbelUITests/Support.swift` (depends on T009)
+- [ ] T010 Make every fixture in `crates/umbel-store/src/fixtures.rs` set hemisphere `north` and `first_run` `done` (data-model.md "Fixtures"), and drop the first-launch tap for fixture launches from `XCUIApplication.umbel(fixture:…)` in `apple/umbelUITests/Support.swift` (depends on T009)
 - [ ] T011 Add `first_run_finished` to the `Settings` record, the methods `choose_first_run_hemisphere(hemisphere, now)` and `finish_first_run(now)`, and the free function `suggested_hemisphere(region) -> Option<Hemisphere>` in `crates/umbel-ffi/src/library.rs`, per [contracts/core-api.md](contracts/core-api.md) (depends on T008, T009)
 - [ ] T012 [P] Write `apple/UmbelKit/Tests/UmbelKitTests/FirstRunTests.swift`: a new library isn't finished; `chooseFirstRunHemisphere` then `addPlant` makes it finished even without `finishFirstRun`; `finishFirstRun` alone makes it finished; `suggestedHemisphere("AU")` is `.south`, `("EC")` is `nil`
 - [ ] T013 Add `chooseFirstRunHemisphere(_:)`, `finishFirstRun()` and `static suggestedHemisphere(region:)` to `apple/UmbelKit/Sources/UmbelKit/UmbelKit.swift` per contracts/core-api.md; run `bash scripts/build-umbelkit.sh --debug`, `bash scripts/check-rust.sh` and `bash scripts/test-umbelkit.sh` (depends on T011, T012)
@@ -78,16 +78,16 @@ or permission prompt (spec US1).
 
 ### Tests for User Story 1
 
-- [ ] T014 [P] [US1] Write `apple/umbelUITests/FirstRunUITests.swift` per [contracts/first-run-ui.md](contracts/first-run-ui.md) and quickstart 3: the library-kind path (search "devil's ivy", add, Today shows it), the name-only path (the plant in "Home"), no notification, camera, photo or location prompt on either path (FR-012, FR-014, SC-004), the region cases with `-AppleLocale en_US`, `en_AU`, `es_EC` and `en_001` (SC-007; Continue waits when nothing is preselected; a changed preselection is what's saved), closing on the add-plant step and relaunching (the welcome, with the saved hemisphere selected), and a fixture library opening on Today with no first run
-- [ ] T015 [P] [US1] Update `FlowUITests.testFirstPlantFromTheLibrary` in `apple/umbelUITests/FlowUITests.swift` to start at the welcome (SC-001's simulator stand-in), and `apple/umbelUITests/LaunchUITests.swift` to the new first screen
+- [ ] T014 [P] [US1] Write `apple/umbelUITests/FirstRunUITests.swift` per [contracts/first-run-ui.md](contracts/first-run-ui.md) and quickstart 3: the library-kind path (search "devil's ivy", add, Today shows it), the name-only path (the plant in "Home"), no notification, camera, photo or location prompt on either path (FR-012, FR-014, SC-004), the region cases with `-AppleLocale en_US`, `en_AU`, `es_EC` and `en_001` (SC-007; Continue waits when nothing is preselected; a changed preselection is what's saved), no step, switch or prompt about reminders on any path (FR-013), closing on the add-plant step and relaunching (the welcome, with the saved hemisphere selected), and a fixture library opening on Today with no first run
+- [ ] T015 [P] [US1] Update `FlowUITests.testFirstPlantFromTheLibrary` in `apple/umbelUITests/FlowUITests.swift` to start at the welcome (SC-001's simulator stand-in), `apple/umbelUITests/LaunchUITests.swift` to the new first screen, and `apple/umbelUITests/CoverageUITests.swift`: after Repair, expect the first run's welcome and walk it (the simulated library is new), and take its first-launch test through the welcome
 
 ### Implementation for User Story 1
 
 - [ ] T016 [US1] Replace `AppState.firstLaunch` with `.firstRun` (not finished) and `.hemisphereOnly` (finished without a hemisphere) in `apple/umbel/App/AppModel.swift`, from `Settings.firstRunFinished` and `hemisphere`; add `chooseFirstRunHemisphere`, `finishFirstRun` and `suggestedHemisphere` (reading `Locale.current.region?.identifier`, never logged) (depends on T013)
-- [ ] T017 [US1] Turn `apple/umbel/App/FirstLaunchView.swift` into the hemisphere step per the chosen mockup: preselect the suggestion (or the saved hemisphere), the note "Suggested from your region setting" when suggested, nothing selected and Continue disabled when there's no suggestion, the existing location note; it saves through `chooseFirstRunHemisphere` in the first run and `setHemisphere` for `.hemisphereOnly` (FR-006)
-- [ ] T018 [US1] Write `apple/umbel/App/FirstRunView.swift`: the welcome (per T002's wording), then the hemisphere step, then the add-plant step, in one `NavigationStack` with the identifiers of contracts/first-run-ui.md; after the plant is added, call `finishFirstRun` and show Today (FR-001, FR-002, FR-005, FR-008, FR-010)
-- [ ] T019 [US1] Let `apple/umbel/Plants/AddPlantFlow.swift` be embedded as the add-plant step: `LibrarySearch` and `PlantForm` unchanged, a "Not now" action in place of Cancel, and a callback when the plant is saved; a failed save keeps the person on the step with their input (FR-007, spec edge case "saving the first plant fails")
-- [ ] T020 [US1] Show `FirstRunView` for `.firstRun` and the hemisphere step alone for `.hemisphereOnly` in `apple/umbel/App/RootView.swift`
+- [ ] T017 [US1] Rename `apple/umbel/App/FirstLaunchView.swift` to `apple/umbel/App/HemisphereStep.swift` (struct `HemisphereStep`) and turn it into the hemisphere step per the chosen mockup: preselect the suggestion (or the saved hemisphere), the note "Suggested from your region setting" when suggested, nothing selected and Continue disabled when there's no suggestion, the existing location note; it saves through `chooseFirstRunHemisphere` in the first run and `setHemisphere` for `.hemisphereOnly` (FR-006)
+- [ ] T018 [US1] Write `apple/umbel/App/FirstRunView.swift`: the welcome (per T002's wording), then the hemisphere step, then the add-plant step, in one `NavigationStack` with the identifiers of contracts/first-run-ui.md; after the plant is added or "Not now" is chosen, call `finishFirstRun` and show Today (FR-001, FR-002, FR-005, FR-008, FR-009, FR-010); a failed write keeps the person on the step and says so (data-model.md `setting.first_run`)
+- [ ] T019 [US1] Let `apple/umbel/Plants/AddPlantFlow.swift` be embedded as the add-plant step: `LibrarySearch` and `PlantForm` unchanged, a "Not now" action in place of Cancel, a callback when the plant is saved and one for "Not now"; a failed save keeps the person on the step with their input (FR-007, spec edge case "saving the first plant fails")
+- [ ] T020 [US1] Show `FirstRunView` for `.firstRun` and `HemisphereStep` alone for `.hemisphereOnly` (research R4) in `apple/umbel/App/RootView.swift`
 - [ ] T021 [US1] Make `XCUIApplication.umbel()` in `apple/umbelUITests/Support.swift` walk a new library's first run (welcome, hemisphere Continue, "Not now") so every existing UI test starts where it does today; run `bash scripts/test-app.sh` and `bash scripts/test-ui.sh -only-testing:umbelUITests/FirstRunUITests -only-testing:umbelUITests/FlowUITests -only-testing:umbelUITests/LaunchUITests`
 
 **Checkpoint**: US1 works end to end on the simulator and every existing UI test passes.
@@ -107,7 +107,7 @@ light and dark (spec US2).
 
 ### Implementation for User Story 2
 
-- [ ] T023 [US2] In `apple/umbel/App/FirstRunView.swift` and `FirstLaunchView.swift`: move VoiceOver focus to each step's title when it appears (`AccessibilityFocusState`), read the suggestion note with the question, stack the choices and scroll at accessibility sizes, and cross-fade between steps under Reduce Motion with nothing timed (FR-015, FR-016; research R4)
+- [ ] T023 [US2] In `apple/umbel/App/FirstRunView.swift` and `apple/umbel/App/HemisphereStep.swift`: move VoiceOver focus to each step's title when it appears (`AccessibilityFocusState`), read the suggestion note with the question, stack the choices and scroll at accessibility sizes, and cross-fade between steps under Reduce Motion with nothing timed (FR-015, FR-016; research R4)
 - [ ] T024 [US2] Run `bash scripts/test-ui.sh -only-testing:umbelUITests/ScreensUITests -resultBundlePath /tmp/screens.xcresult` and `bash scripts/screens.sh /tmp/screens.xcresult` to refresh `docs/design/screens/`; compare with the chosen mockups
 
 **Checkpoint**: every first-run screen passes the audit at AX5 in light and dark.
@@ -128,7 +128,7 @@ run doesn't come back after relaunch or after deleting every plant (spec US3).
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Wire "Not now" in `apple/umbel/App/FirstRunView.swift` to `finishFirstRun` then Today; a failed write keeps the person on the step and says so (data-model.md `setting.first_run`)
+- [ ] T026 [US3] Check Today's empty state after "Not now" in `apple/umbel/Today/TodayView.swift` (`NoPlantsYet`): one way to add a plant and no urging copy (FR-009, FR-016); change it only if T025 shows a gap ("Not now" itself is wired in T018)
 
 **Checkpoint**: all three stories work on their own.
 
@@ -136,9 +136,9 @@ run doesn't come back after relaunch or after deleting every plant (spec US3).
 
 ## Phase 6: Polish & cross-cutting concerns
 
-- [ ] T027 [P] Extend `scripts/privacy-scan.sh` (or `apple/umbelUITests/PrivacyUITests.swift`) to go through the first run with `-AppleLocale en_AU` and check the region code appears nowhere in the container or the app's logs; run it and `bash scripts/check-no-network.sh` (FR-004, FR-006, SC-004)
+- [ ] T027 [P] Add a first-run path to `apple/umbelUITests/PrivacyUITests.swift` so the scan covers a library made by the first run, then run `bash scripts/privacy-scan.sh` and `bash scripts/check-no-network.sh` (FR-004, SC-004); the region itself is covered by T005, since a two-letter code can't be scanned for
 - [ ] T028 [P] Document `-AppleLocale` for the region tests and the fixtures' finished first run in the "UI tests" part of `AGENTS.md`
-- [ ] T029 Run sections 1 to 5 of `specs/002-first-run/quickstart.md` end to end and fix what fails
+- [ ] T029 Run sections 1 to 5 of `specs/002-first-run/quickstart.md` end to end and fix what fails, and build the app for macOS unsigned (`xcodebuild build -project apple/umbel.xcodeproj -scheme umbel -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO`) to show the first run compiles there; Mac layouts are 1.2
 
 ---
 
@@ -157,7 +157,7 @@ run doesn't come back after relaunch or after deleting every plant (spec US3).
 - **Setup (Phase 1)**: T001 can start at once; T002 needs the maintainer.
 - **Foundational (Phase 2)**: independent of Phase 1 (no screens); blocks every story.
 - **US1 (Phase 3)**: needs Phase 2 and T002.
-- **US2 (Phase 4)** and **US3 (Phase 5)**: need US1's screens (T016–T020).
+- **US2 (Phase 4)** and **US3 (Phase 5)**: need US1's screens (T016–T020); US3 needs T018 and T019, which wire "Not now".
 - **Polish and Verification**: after the stories.
 
 ### Within each group
@@ -171,7 +171,7 @@ run doesn't come back after relaunch or after deleting every plant (spec US3).
 ### Parallel opportunities
 
 - T001 with all of Phase 2.
-- T003, T004 and T005 together; T007 and T008 together; T010 with T011.
+- T003, T004 and T005 together; T008 beside T006 and T007; T010 and T011 side by side once T009 is done.
 - T014 and T015 together; T022 and T025 together once US1's screens exist; T027 and T028.
 
 ## Parallel Example: the foundation

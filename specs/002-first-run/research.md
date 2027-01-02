@@ -88,11 +88,13 @@ else was considered. Nothing here was left unresolved.
 
 - **Decision**: `RootView` shows a new `FirstRunView` instead of `FirstLaunchView`
   whenever the opened library's first run isn't finished. It has three steps in one
-  navigation: the welcome, the hemisphere question (today's `FirstLaunchView` content,
-  now with the suggestion and its note) and the add-plant step, which embeds
+  navigation: the welcome, the hemisphere question (today's `FirstLaunchView` content, renamed
+  `HemisphereStep`, now with the suggestion and its note) and the add-plant step, which embeds
   `LibrarySearch` and `PlantForm` from the add flow with a "Not now" action in place of
-  Cancel. A library whose first run is finished but has no hemisphere (only possible
-  with test fixtures or damage) shows just the hemisphere step, as today.
+  Cancel. A library whose first run is finished but has no hemisphere shows just the
+  hemisphere step. Kept as a defensive state (maintainer, 2027-01-01): since the fixtures
+  set the hemisphere, only a damaged library reaches it, and asking the hemisphere alone
+  is better than showing the welcome to someone with plants.
 - **Transitions**: a push between steps; with Reduce Motion, a cross-fade. Nothing
   advances on a timer (spec FR-016).
 - **VoiceOver**: each step's title is a header and takes focus when the step appears

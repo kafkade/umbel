@@ -97,9 +97,9 @@ crates/
 apple/
 ├── UmbelKit/Sources/UmbelKit/UmbelKit.swift   # chooseFirstRunHemisphere, finishFirstRun, suggestedHemisphere
 ├── umbel/App/AppModel.swift        # state: .firstRun when not finished
-├── umbel/App/RootView.swift        # FirstRunView instead of FirstLaunchView
+├── umbel/App/RootView.swift        # FirstRunView, or HemisphereStep alone
 ├── umbel/App/FirstRunView.swift    # new: welcome, hemisphere, add-plant step
-├── umbel/App/FirstLaunchView.swift # becomes the hemisphere step (and the hemisphere-only case)
+├── umbel/App/HemisphereStep.swift # renamed from FirstLaunchView.swift: the hemisphere step (and the hemisphere-only case)
 ├── umbel/Plants/AddPlantFlow.swift # lets the first run use LibrarySearch and PlantForm with "Not now"
 ├── umbelUITests/FirstRunUITests.swift  # new
 ├── umbelUITests/Support.swift      # XCUIApplication.umbel walks the first run
@@ -150,10 +150,10 @@ No constitution violations.
 | --- | --- | --- | --- |
 | FR-001 | `FirstRunUITests` (new library shows it; fixture library doesn't); core `first_run_finished` tests | Pending | |
 | FR-002 | Review of the chosen welcome against the mockups; `FirstRunUITests` checks the welcome's elements | Pending | |
-| FR-003 | Review of the privacy sentence against the privacy notice (#27) and 1.0's features | Pending | |
+| FR-003 | Review of the privacy sentence against PRODUCT.md and 1.0's scope now; against the privacy notice (#27) when it exists (Blocked until then) | Pending | |
 | FR-004 | Review: no account or personal fields; `scripts/check-no-network.sh`; `FirstRunUITests` paths | Pending | |
 | FR-005 | `FirstRunUITests`: the add-plant step after the welcome and the hemisphere | Pending | |
-| FR-006 | Core `regions` tests; store `choose_first_run_hemisphere` test; `FirstRunUITests` with `-AppleLocale`; `privacy-scan.sh` (region not stored) | Pending | |
+| FR-006 | Core `regions` tests; store `choose_first_run_hemisphere` test; `FirstRunUITests` with `-AppleLocale`; store test: only known setting keys, no region stored (T005) | Pending | |
 | FR-007 | `FirstRunUITests` library-kind and name-only paths use spec 001's search and form | Pending | |
 | FR-008 | `FirstRunUITests`: after Add, Today shows the plant and the first run is finished | Pending | |
 | FR-009 | `FirstRunUITests` "Not now": Today's empty state; not shown after relaunch | Pending | |
@@ -174,6 +174,18 @@ No constitution violations.
 | SC-007 | `FirstRunUITests` with `-AppleLocale en_US`, `en_AU`, `es_EC`, `en_001`; core `regions` tests | Pending | |
 
 ## Revisions
+
+### 2027-01-01: after `/speckit-analyze` (approved by the maintainer)
+
+- Tasks: "Not now" is wired in US1 (T018, T019), so the test helper works before US3;
+  `CoverageUITests` is updated (T015); T008 cites data-model.md "Region hemispheres";
+  the region is checked by a store test instead of a scan (T005, T027);
+  `FirstLaunchView.swift` becomes `HemisphereStep.swift` (T017); T014 checks there's no
+  reminder step; T029 builds for macOS; T007 and T010 are no longer marked parallel.
+- Verification: FR-003 is reviewed against PRODUCT.md until the privacy notice (#27)
+  exists; FR-006 uses the store test.
+- The hemisphere-only state stays, as a defensive case (research R4).
+- Spec amended: FR-001's wording, and the 90% rule in Assumptions.
 
 ## Approval
 
