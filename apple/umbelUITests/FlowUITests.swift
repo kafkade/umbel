@@ -22,10 +22,13 @@ final class FlowUITests: XCTestCase {
     func testFirstPlantFromTheLibrary() throws {
         let start = Date()
         let app = XCUIApplication.umbel(firstLaunch: false)
-        XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 15))
+        // Spec 002: the welcome, the hemisphere (suggested from the region), then the search.
+        XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 15))
+        app.buttons["Get started"].tap()
+        let northern = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Northern hemisphere'")).firstMatch
+        XCTAssertTrue(northern.waitForExistence(timeout: 5))
+        if !app.buttons["Continue"].isEnabled { northern.tap() }
         app.buttons["Continue"].tap()
-        XCTAssertTrue(app.staticTexts["Add your first plant"].waitForExistence(timeout: 10), "Today first")
-        app.buttons["Add a plant"].firstMatch.tap()
         let search = app.labelled("Search the care library")
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
@@ -36,7 +39,7 @@ final class FlowUITests: XCTestCase {
         app.buttons["Add"].tap()
         XCTAssertTrue(app.row("Devil's ivy").waitForExistence(timeout: 5), "on Today at once")
 
-        // Continue, Add a plant, the search, typing, the match, Add.
+        // Get started, Continue, the search, typing, the match, Add.
         let seconds = record("SC-001 first plant", since: start, steps: 6)
         XCTAssertLessThan(seconds, 60)
     }

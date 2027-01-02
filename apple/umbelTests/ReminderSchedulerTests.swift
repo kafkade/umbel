@@ -16,7 +16,7 @@ struct ReminderSchedulerTests {
         var record = ReminderRecord(requests: [], remindedOn: nil)
         var failRecordAfterPlanned = false
 
-        func settings() async throws -> Settings { Settings(hemisphere: .north, remindersOn: on, reminderTime: time) }
+        func settings() async throws -> Settings { Settings(hemisphere: .north, remindersOn: on, reminderTime: time, firstRunFinished: true) }
         func reminders(from: String, days: UInt32) async throws -> [Reminder] {
             let calendar = Calendar(identifier: .gregorian)
             let start = Clock.date(from + "T12:00:00Z")

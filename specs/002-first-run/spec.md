@@ -4,7 +4,7 @@
 
 **Created**: 2027-01-01
 
-**Status**: Draft
+**Status**: Accepted
 
 **Input**: Maintainer request (2027-01-01): `/speckit-specify` for
 [#22](https://github.com/kafkade/umbel/issues/22), "first run — your first plant in under
@@ -154,8 +154,9 @@ relaunch, and adding a plant from Today works as in spec 001.
 
 #### The first run
 
-- **FR-001**: umbel MUST show the first run when it opens a library that is new and has
-  never finished a first run, and at no other time.
+- **FR-001**: umbel MUST show the first run when it opens a library whose first run
+  isn't finished (a new library, or one closed partway through it), and at no other
+  time.
 - **FR-002**: The first run MUST begin with a welcome that says what umbel is in at
   most two short sentences and states the privacy promise in exactly one sentence.
 - **FR-003**: The privacy promise MUST be true of the release it ships in and agree with
@@ -248,7 +249,8 @@ relaunch, and adding a plant from Today works as in spec 001.
 - The device's region setting is the country or region chosen in the system's language
   and region settings, not the device's location; reading it needs no permission. Which
   hemisphere a region implies is decided on the device from the region alone; a country
-  is treated as one hemisphere when nearly all of it lies on one side of the equator.
+  is treated as one hemisphere when at least 90% of its land area lies on one side of the
+  equator (research R3).
 - English only, written so it can be translated later.
 - Test data only; no real plants or photos in tests or mockups.
 
@@ -349,3 +351,5 @@ relaunch, and adding a plant from Today works as in spec 001.
 
 | Date | Gate | Decision |
 | --- | --- | --- |
+| 2027-01-01 | Spec | Accepted by the maintainer, with D1–D3 as decided (the hemisphere preselected from the region setting and confirmed; no sample plant; no reminder step). Planning may start; implementation isn't authorized yet. |
+| 2027-01-01 | Spec amendment | After `/speckit-analyze`, accepted by the maintainer: FR-001 shows the first run for a library whose first run isn't finished (a new library, or one closed partway); Assumptions state the 90% land rule for a region's hemisphere (research R3). |

@@ -15,12 +15,23 @@ struct UmbelListStyle: ViewModifier {
 /// A primary button: leaf fill, ink label, 4-pt corners, 48 pt tall.
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.body.weight(.semibold))
-            .foregroundStyle(Palette.onLeaf)
-            .frame(maxWidth: .infinity, minHeight: Metrics.buttonHeight)
-            .background(Palette.leafFill, in: RoundedRectangle(cornerRadius: Metrics.buttonCorner))
-            .opacity(configuration.isPressed ? 0.8 : 1)
+        PrimaryLabel(configuration: configuration)
+    }
+
+    /// Disabled, it's the paper's tint with secondary ink, still readable.
+    private struct PrimaryLabel: View {
+        let configuration: Configuration
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
+            configuration.label
+                .font(.body.weight(.semibold))
+                .foregroundStyle(isEnabled ? Palette.onLeaf : Palette.inkSecondary)
+                .frame(maxWidth: .infinity, minHeight: Metrics.buttonHeight)
+                .background(isEnabled ? Palette.leafFill : Palette.leafTint,
+                            in: RoundedRectangle(cornerRadius: Metrics.buttonCorner))
+                .opacity(configuration.isPressed ? 0.8 : 1)
+        }
     }
 }
 

@@ -1,7 +1,7 @@
 import XCTest
 
-/// The app shell (tasks T029): first launch, the tabs, Settings, each with its accessibility
-/// audit.
+/// The app shell (tasks T029): the first run's hemisphere, the tabs, Settings, each with its
+/// accessibility audit.
 final class LaunchUITests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
@@ -18,11 +18,16 @@ final class LaunchUITests: XCTestCase {
     @MainActor
     func testFirstLaunchAsksForTheHemisphereOnce() throws {
         let app = launch(fresh: true)
-        XCTAssertTrue(app.staticTexts["Where are your plants?"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 15))
+        try app.audit()
+        app.buttons["Get started"].tap()
+        XCTAssertTrue(app.staticTexts["Where are your plants?"].waitForExistence(timeout: 5))
         try app.audit()
 
         app.buttons["Southern hemisphere, Winter in June"].tap()
         app.buttons["Continue"].tap()
+        XCTAssertTrue(app.buttons["Not now"].waitForExistence(timeout: 5))
+        app.buttons["Not now"].tap()
         XCTAssertTrue(app.tabBars.buttons["Today"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Add your first plant"].exists)
         try app.audit()

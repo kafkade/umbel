@@ -20,8 +20,12 @@ All notable changes to this project are documented here. The format follows
 - The app's foundation: a SwiftUI app for iPhone and Mac over a Rust core, with your
   plants kept in a library encrypted on the device through kafkade-core. It never opens
   without its key, never replaces a library it can't open, and asks before repairing one.
-- The first launch asks which half of the world your plants are in, so it knows when
-  winter is; umbel never asks for your location.
+- A first run for someone new (spec 002): a short welcome that says what umbel is and
+  that your plants are encrypted on your device and never sold or shared, with no
+  account; which half of the world your plants are in, suggested from the device's region
+  setting (never its location) and yours to change; then straight into your first plant,
+  which you see on Today. "Not now" takes you to Today, and the first run never comes
+  back.
 - Plants: add a plant by searching the care library (by accepted, common or trade name,
   or a synonym), or with just a name; a photo, a room and notes are optional. Plants
   appear as a catalogue of photos, filtered by room. Edit, move (umbel asks whether the

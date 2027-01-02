@@ -65,6 +65,16 @@ pub struct Settings {
     pub reminders_on: bool,
     /// `HH:MM`, 24-hour.
     pub reminder_time: String,
+    /// Whether this library's first run is finished (spec 002; data-model.md "When the
+    /// first run is finished").
+    pub first_run_finished: bool,
+}
+
+/// The hemisphere the device's region code suggests, or `None` (spec 002 FR-006; research
+/// R3). Pure: no library, nothing stored.
+#[uniffi::export]
+pub fn suggested_hemisphere(region: String) -> Option<Hemisphere> {
+    umbel_core::regions::suggested_hemisphere(&region).map(Hemisphere::from_model)
 }
 
 /// The person's open library. One per app; UmbelKit's actor holds it.
@@ -147,6 +157,7 @@ impl UmbelLibrary {
                 hemisphere,
                 reminders_on: text(SettingKey::Reminders)?.as_deref() == Some("on"),
                 reminder_time: text(SettingKey::ReminderTime)?.unwrap_or_default(),
+                first_run_finished: library.first_run_finished()?,
             })
         })
     }
@@ -156,6 +167,30 @@ impl UmbelLibrary {
             let now = now.store()?;
             self.lock()?
                 .set_setting(SettingKey::Hemisphere, hemisphere.model().as_str(), &now)?;
+            Ok(())
+        })
+    }
+
+    /// The hemisphere confirmed in the first run, with `first_run = started` in one
+    /// transaction (only the hemisphere once the first run is done).
+    pub fn choose_first_run_hemisphere(
+        &self,
+        hemisphere: Hemisphere,
+        now: Now,
+    ) -> Result<(), UmbelError> {
+        guard(|| {
+            let now = now.store()?;
+            self.lock()?
+                .choose_first_run_hemisphere(hemisphere.model(), &now)?;
+            Ok(())
+        })
+    }
+
+    /// Finishes the first run, for good; again changes nothing.
+    pub fn finish_first_run(&self, now: Now) -> Result<(), UmbelError> {
+        guard(|| {
+            let now = now.store()?;
+            self.lock()?.finish_first_run(&now)?;
             Ok(())
         })
     }
@@ -237,7 +272,8 @@ mod tests {
             Settings {
                 hemisphere: None,
                 reminders_on: false,
-                reminder_time: "09:00".into()
+                reminder_time: "09:00".into(),
+                first_run_finished: false,
             }
         );
         library.set_hemisphere(Hemisphere::South, now()).unwrap();
@@ -251,6 +287,23 @@ mod tests {
         assert_eq!(settings.hemisphere, Some(Hemisphere::South));
         assert!(settings.reminders_on);
         assert_eq!(settings.reminder_time, "07:30");
+    }
+
+    #[test]
+    fn the_first_run_starts_and_finishes() {
+        let dir = tempfile::tempdir().unwrap();
+        let library = UmbelLibrary::open(path(&dir), vec![5; 32], now()).unwrap();
+        library
+            .choose_first_run_hemisphere(Hemisphere::South, now())
+            .unwrap();
+        let settings = library.settings().unwrap();
+        assert_eq!(settings.hemisphere, Some(Hemisphere::South));
+        assert!(!settings.first_run_finished);
+        library.finish_first_run(now()).unwrap();
+        library.finish_first_run(now()).unwrap();
+        assert!(library.settings().unwrap().first_run_finished);
+        assert_eq!(suggested_hemisphere("AU".into()), Some(Hemisphere::South));
+        assert_eq!(suggested_hemisphere("EC".into()), None);
     }
 
     #[test]

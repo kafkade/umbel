@@ -104,6 +104,10 @@ text_enum!(
     Hemisphere { North => "north", South => "south" }
 );
 text_enum!(
+    /// `Setting` `first_run` (spec 002; data-model.md `setting.first_run`).
+    FirstRun { Started => "started", Done => "done" }
+);
+text_enum!(
     /// `Schedule.confidence` (research R4).
     Confidence { FirstGuess => "first_guess", Learning => "learning", Learned => "learned", Pinned => "pinned" }
 );
@@ -448,6 +452,7 @@ pub enum SettingKey {
     ReminderTime,
     ReminderRequests,
     RemindedOn,
+    FirstRun,
 }
 
 impl SettingKey {
@@ -457,6 +462,7 @@ impl SettingKey {
         SettingKey::ReminderTime,
         SettingKey::ReminderRequests,
         SettingKey::RemindedOn,
+        SettingKey::FirstRun,
     ];
 
     pub fn as_str(self) -> &'static str {
@@ -466,6 +472,7 @@ impl SettingKey {
             SettingKey::ReminderTime => "reminder_time",
             SettingKey::ReminderRequests => "reminder_requests",
             SettingKey::RemindedOn => "reminded_on",
+            SettingKey::FirstRun => "first_run",
         }
     }
 
@@ -479,7 +486,7 @@ impl SettingKey {
             SettingKey::Reminders => Some("off"),
             SettingKey::ReminderTime => Some("09:00"),
             SettingKey::ReminderRequests => Some("[]"),
-            SettingKey::Hemisphere | SettingKey::RemindedOn => None,
+            SettingKey::Hemisphere | SettingKey::RemindedOn | SettingKey::FirstRun => None,
         }
     }
 
@@ -491,6 +498,7 @@ impl SettingKey {
             SettingKey::ReminderTime => clock_time(value).is_some(),
             SettingKey::RemindedOn => value.parse::<LocalDate>().is_ok(),
             SettingKey::ReminderRequests => reminder_requests(value).is_some(),
+            SettingKey::FirstRun => FirstRun::parse(value).is_some(),
         };
         if ok { Ok(()) } else { invalid("Setting.value") }
     }

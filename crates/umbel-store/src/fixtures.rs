@@ -6,7 +6,7 @@
 //! earlier, 1 day ago is later.
 
 use rusqlite::{Transaction, params};
-use umbel_core::model::{CarePlan, EventKind, Mode, Payload, Soil, Task};
+use umbel_core::model::{CarePlan, EventKind, Mode, Payload, SettingKey, Soil, Task};
 use umbel_core::{Hlc, Id, LocalDate};
 
 use crate::error::{Error, Result};
@@ -346,6 +346,17 @@ impl Library {
                     }
                 }
             }
+            // A fixture library opens on Today: the hemisphere chosen and the first run done
+            // (spec 002 data-model.md "Fixtures").
+            let hlc = w.tick(start_ms);
+            for (key, value) in [(SettingKey::Hemisphere, "north"), (SettingKey::FirstRun, "done")] {
+                w.tx.execute(
+                    "INSERT INTO setting (key, value, hlc) VALUES (?1, ?2, ?3)
+                     ON CONFLICT (key) DO UPDATE SET value = excluded.value, hlc = excluded.hlc",
+                    params![key.as_str(), value, hlc],
+                )?;
+            }
+            w.tx.execute("DELETE FROM schedule", [])?;
             Ok(())
         })
     }
