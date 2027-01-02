@@ -6,27 +6,55 @@ import UmbelKit
 /// kind offered with its accepted name, and "Add without a kind" always there (spec FR-001,
 /// FR-027). Then the name, a photo, the room and notes.
 struct AddPlantFlow: View {
+    /// The first run's add-plant step (spec 002): "Not now" in place of Cancel, and what
+    /// happens after. Each returns the error to show, or nil.
+    struct FirstRun {
+        let notNow: () async -> UmbelKitError?
+        let added: () async -> UmbelKitError?
+    }
+
+    var firstRun: FirstRun?
     @Environment(\.dismiss) private var dismiss
     @State private var kind: LibraryMatch?
     @State private var choosing = true
+    @State private var problem: String?
 
     var body: some View {
         NavigationStack {
             if choosing {
-                LibrarySearch { match in
-                    kind = match
-                    choosing = false
-                }
-                .navigationTitle("New plant")
-                .navigationBarTitleDisplayModeInline()
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                if firstRun == nil {
+                    search.navigationTitle("New plant").navigationBarTitleDisplayModeInline()
+                } else {
+                    search.navigationTitle("Your first plant")
                 }
             } else {
-                PlantForm(kind: kind) { choosing = true }
+                PlantForm(kind: kind, firstRun: firstRun) { choosing = true }
             }
         }
         .tint(Palette.leafStroke)
+    }
+
+    private var search: some View {
+        LibrarySearch(intro: firstRun == nil ? nil : "Search for its kind to start from its care, or add it with just a name.") { match in
+            kind = match
+            choosing = false
+        }
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                if let firstRun {
+                    Button("Not now") {
+                        Task { problem = await firstRun.notNow().map(ErrorText.message) }
+                    }
+                } else {
+                    Button("Cancel") { dismiss() }
+                }
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if let problem {
+                Text(problem).font(.footnote).foregroundStyle(Palette.ink).padding(Metrics.md)
+            }
+        }
     }
 }
 
@@ -35,11 +63,16 @@ struct LibrarySearch: View {
     @Environment(AppModel.self) private var model
     @State private var text = ""
     @State private var matches: [LibraryMatch] = []
+    /// A line above the search, in the first run.
+    var intro: String?
     let choose: (LibraryMatch?) -> Void
 
     var body: some View {
         List {
             Section {
+                if let intro {
+                    Text(intro).foregroundStyle(Palette.inkSecondary)
+                }
                 TextField("Search by name", text: $text, axis: .vertical)
                     .autocorrectionDisabled()
                     .accessibilityLabel("Search the care library")
@@ -106,6 +139,7 @@ private struct PlantForm: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let kind: LibraryMatch?
+    var firstRun: AddPlantFlow.FirstRun?
     let changeKind: () -> Void
     @State private var name = ""
     @State private var placeId: String?
@@ -147,7 +181,15 @@ private struct PlantForm: View {
         .navigationTitle("New plant")
         .navigationBarTitleDisplayModeInline()
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+            ToolbarItem(placement: .cancellationAction) {
+                if let firstRun {
+                    Button("Not now") {
+                        Task { problem = await firstRun.notNow().map(ErrorText.message) }
+                    }
+                } else {
+                    Button("Cancel") { dismiss() }
+                }
+            }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Add") { add() }
                     .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -172,7 +214,12 @@ private struct PlantForm: View {
                                        notes: notes.isEmpty ? nil : notes, photo: photo)
             }
             switch result {
-            case .success: dismiss()
+            case .success:
+                if let firstRun {
+                    problem = await firstRun.added().map(ErrorText.message)
+                } else {
+                    dismiss()
+                }
             case .failure(let error): problem = ErrorText.message(error)
             }
         }

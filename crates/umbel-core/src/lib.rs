@@ -4,11 +4,13 @@
 pub mod actions;
 pub mod chart;
 pub mod checkin;
+pub mod first_run;
 pub mod history;
 pub mod ids;
 pub mod lookup;
 pub mod model;
 pub mod reason;
+pub mod regions;
 pub mod reminders;
 pub mod schedule;
 pub mod seasons;

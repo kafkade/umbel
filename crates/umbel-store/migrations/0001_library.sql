@@ -103,7 +103,7 @@ CREATE INDEX photo_plant ON photo (plant_id, taken_at);
 
 CREATE TABLE setting (
     key TEXT PRIMARY KEY
-        CHECK (key IN ('hemisphere', 'reminders', 'reminder_time', 'reminder_requests', 'reminded_on')),
+        CHECK (key IN ('hemisphere', 'reminders', 'reminder_time', 'reminder_requests', 'reminded_on', 'first_run')),
     value TEXT NOT NULL,
     hlc INTEGER NOT NULL
 ) WITHOUT ROWID;

@@ -127,6 +127,23 @@ public actor UmbelKit {
         try call { try $0.setHemisphere(hemisphere: hemisphere, now: now) }
     }
 
+    /// The hemisphere confirmed in the first run (spec 002; contracts/core-api.md).
+    public func chooseFirstRunHemisphere(_ hemisphere: Hemisphere) throws(UmbelKitError) {
+        let now = clock()
+        try call { try $0.chooseFirstRunHemisphere(hemisphere: hemisphere, now: now) }
+    }
+
+    /// Finishes the first run, after the first plant or "Not now".
+    public func finishFirstRun() throws(UmbelKitError) {
+        let now = clock()
+        try call { try $0.finishFirstRun(now: now) }
+    }
+
+    /// The hemisphere the device's region code suggests, or nil. Pure; nothing is stored.
+    public nonisolated static func suggestedHemisphere(region: String) -> Hemisphere? {
+        regionHemisphere(region)
+    }
+
     public func setReminders(on: Bool, time: String) throws(UmbelKitError) {
         let now = clock()
         try call { try $0.setReminders(on: on, time: time, now: now) }
@@ -237,4 +254,9 @@ extension UmbelKit {
         let now = UmbelKit.deviceNow()
         try call { try $0.loadFixture(name: name, today: today, now: now) }
     }
+}
+
+/// The generated lookup, outside the actor so its name doesn't resolve to the static method.
+private func regionHemisphere(_ region: String) -> Hemisphere? {
+    suggestedHemisphere(region: region)
 }

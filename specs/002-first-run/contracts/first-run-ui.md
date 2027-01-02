@@ -20,7 +20,8 @@ back for this library.
 - Each step's title is a header and gets VoiceOver focus when the step appears.
 - Northern and Southern are buttons labelled with their name and winter month, with the
   selected trait on the chosen one; the suggestion note ("Suggested from your region
-  setting") is read with the question.
+  setting") is read right after the choices (revised in implementation: as part of the
+  question's label, the accessibility audit took it for clipped text).
 - At accessibility text sizes the choices stack and every screen scrolls; nothing is
   cut off (`app.audit()` at AX5, light and dark).
 - With Reduce Motion, steps cross-fade instead of sliding; nothing advances by itself.

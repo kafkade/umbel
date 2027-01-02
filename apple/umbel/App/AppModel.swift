@@ -6,8 +6,10 @@ import UmbelKit
 /// What the app shows before and around the tabs.
 enum AppState: Equatable {
     case opening
-    /// The hemisphere hasn't been chosen yet (spec FR-021).
-    case firstLaunch
+    /// The library's first run isn't finished (spec 002 FR-001).
+    case firstRun
+    /// The first run is finished but no hemisphere is chosen: asked alone (research R4).
+    case hemisphereOnly
     case ready
     /// The library didn't open; nothing was created over it.
     case failed(UmbelKitError)
@@ -80,7 +82,9 @@ final class AppModel {
             #endif
             let settings = try await kit.settings()
             self.settings = settings
-            state = settings.hemisphere == nil ? .firstLaunch : .ready
+            state = if !settings.firstRunFinished { .firstRun }
+                else if settings.hemisphere == nil { .hemisphereOnly }
+                else { .ready }
             rebuildReminders()
         } catch {
             state = .failed(error)
@@ -111,6 +115,45 @@ final class AppModel {
         } catch {
             state = .failed(error)
         }
+    }
+
+    /// The hemisphere confirmed in the first run; the first run goes on. Returns the error,
+    /// if any, for the step to show.
+    func chooseFirstRunHemisphere(_ hemisphere: Hemisphere) async -> UmbelKitError? {
+        guard let kit else { return .notOpen }
+        do {
+            try await kit.chooseFirstRunHemisphere(hemisphere)
+            settings = try await kit.settings()
+            return nil
+        } catch {
+            return error
+        }
+    }
+
+    /// Finishes the first run, after the first plant or "Not now", and shows Today. A plant
+    /// already finishes it, so a failed write after one still goes on (data-model.md).
+    func finishFirstRun() async -> UmbelKitError? {
+        guard let kit else { return .notOpen }
+        var failure: UmbelKitError?
+        do {
+            try await kit.finishFirstRun()
+        } catch {
+            failure = error
+        }
+        guard let settings = try? await kit.settings(), settings.firstRunFinished else {
+            return failure ?? .notOpen
+        }
+        self.settings = settings
+        revision += 1
+        state = .ready
+        rebuildReminders()
+        return nil
+    }
+
+    /// The hemisphere the device's region setting suggests: not location, and never stored
+    /// or logged (spec 002 FR-006).
+    var suggestedHemisphere: Hemisphere? {
+        UmbelKit.suggestedHemisphere(region: Locale.current.region?.identifier ?? "")
     }
 
     /// Runs a change through UmbelKit, then tells every screen to reload. Returns the error,

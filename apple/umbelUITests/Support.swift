@@ -1,7 +1,7 @@
 import XCTest
 
 extension XCUIApplication {
-    /// umbel from an empty library, past the first launch, on the Plants tab.
+    /// umbel from an empty library (or a fixture's), past the first run, on the Plants tab.
     @MainActor
     static func umbel(fixture: String? = nil, arguments: [String] = [], firstLaunch: Bool = true,
                       dark: Bool = false) -> XCUIApplication {
@@ -11,9 +11,19 @@ extension XCUIApplication {
         if let fixture { app.launchArguments += ["-umbel-fixture", fixture] }
         app.launch()
         if firstLaunch {
-            XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 15))
-            app.buttons["Continue"].tap()
-            XCTAssertTrue(app.tabBars.buttons["Plants"].waitForExistence(timeout: 10))
+            // A fixture's library has its hemisphere and a finished first run (spec 002); a new
+            // one goes through the first run: the welcome, Northern, and "Not now".
+            if fixture == nil {
+                XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 15))
+                app.buttons["Get started"].tap()
+                let northern = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Northern hemisphere'")).firstMatch
+                XCTAssertTrue(northern.waitForExistence(timeout: 5))
+                northern.tap()
+                app.buttons["Continue"].tap()
+                XCTAssertTrue(app.buttons["Not now"].waitForExistence(timeout: 5))
+                app.buttons["Not now"].tap()
+            }
+            XCTAssertTrue(app.tabBars.buttons["Plants"].waitForExistence(timeout: 15))
             app.tabBars.buttons["Plants"].tap()
         }
         return app

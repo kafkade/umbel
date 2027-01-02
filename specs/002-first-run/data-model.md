@@ -18,9 +18,11 @@ The `setting` table is unchanged (`key` TEXT PK, `value` TEXT, `hlc`); this adds
 - **Transitions**: absent → `started` → `done`, or absent → `done` (a library whose
   hemisphere was already set). `done` is never written back to `started`; the store
   refuses `started` when the value is `done`.
-- **Migration**: none. Settings are one row per key, so older libraries simply have no
-  `first_run` row, and the rule below treats them as finished. The schema version
-  doesn't change, and older builds ignore the key.
+- **Migration**: the `setting` table's key check (migration step 1) gains `first_run`.
+  Step 1 is unreleased, so it's changed in place and its fingerprint updated; the schema
+  version stays 1 (maintainer, 2027-01-01). Libraries made before this change keep the
+  old check, but they have a hemisphere, so they count as finished and never write
+  `first_run`.
 - **Sync (1.1)**: like every setting, the row carries an `hlc`; a later `done` wins, and
   nothing writes `started` after `done`.
 

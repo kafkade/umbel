@@ -146,6 +146,35 @@ Symbols for icons. The mockups draw simple stand-in icons; the app uses SF Symbo
 headings, the plant name and the spec numerals; all other text is SF with Dynamic Type.
 The app bundles Bricolage Grotesque for those display roles only.
 
+## First run (spec 002)
+
+Mockups for [#22](https://github.com/kafkade/umbel/issues/22) (spec 002, task T001), from
+[mockups/first_run.py](mockups/first_run.py). **Chosen by the maintainer on 2027-01-01:**
+welcome option A (text-led, with the stacked lockup), the hemisphere question with its
+three states, the add-plant step with "Not now", and Today after the first plant. Option B
+(photo-led) was not chosen.
+
+| Welcome (A) | Welcome, dark | Southern suggested | Nothing suggested | Add a plant | Today |
+| --- | --- | --- | --- | --- | --- |
+| ![Welcome](mockups/img/first-run-welcome-a-light.webp) | ![Welcome, dark](mockups/img/first-run-welcome-a-dark.webp) | ![Southern suggested](mockups/img/first-run-hemisphere-south-light.webp) | ![Nothing suggested](mockups/img/first-run-hemisphere-none-light.webp) | ![Add a plant](mockups/img/first-run-add-plant-light.webp) | ![Today](mockups/img/first-run-today-light.webp) |
+
+Every screen in light and dark: [first-run-sheet.webp](mockups/img/first-run-sheet.webp);
+at AX5: [first-run-sheet-ax5.webp](mockups/img/first-run-sheet-ax5.webp).
+
+The words, as chosen:
+
+- **Welcome**: "umbel helps you look after your house plants. It learns each one's rhythm
+  from what you notice." Button: "Get started".
+- **Privacy promise**: "No account needed: your plants are encrypted on your device and
+  never sold or shared." Chosen over "stay on your device", which backups (#23) and
+  syncing your own devices (1.1) would make untrue. Checked against PRODUCT.md and 1.0's
+  scope; to be checked against the privacy notice
+  ([#27](https://github.com/kafkade/umbel/issues/27)) when it exists (spec FR-003).
+- **Hemisphere**: "Where are your plants?", with "Suggested from your region setting"
+  under a preselected choice, and Continue disabled when nothing is suggested.
+- **Add a plant**: "Your first plant", library search first, "Add without a kind", and
+  "Not now" in place of Cancel.
+
 ## Screens as built
 
 [screens/](screens/) holds the app as built, from `ScreensUITests`: every main screen in

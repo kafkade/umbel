@@ -143,7 +143,8 @@ final class CoverageUITests: XCTestCase {
         XCTAssertTrue(repair.staticTexts["umbel stopped in the middle of saving"].waitForExistence(timeout: 15))
         try repair.audit()
         repair.buttons["Repair and open"].tap()
-        XCTAssertTrue(repair.buttons["Continue"].waitForExistence(timeout: 10), "repairing opens the library")
+        // The simulated library is new, so it opens on the first run (spec 002).
+        XCTAssertTrue(repair.buttons["Get started"].waitForExistence(timeout: 10), "repairing opens the library")
         repair.terminate()
 
         let damaged = XCUIApplication.umbel(arguments: ["-umbel-simulate", "damaged"], firstLaunch: false)
@@ -165,10 +166,9 @@ final class CoverageUITests: XCTestCase {
         app.launchArguments += ["-umbel-fresh", "-umbel-fixture", "today-mixed", "-umbel-appearance", "dark",
                                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
         app.launch()
-        XCTAssertTrue(app.buttons["Continue"].waitForExistence(timeout: 15))
-        try app.audit()
-        app.buttons["Continue"].tap()
-        XCTAssertTrue(app.tabBars.buttons["Today"].waitForExistence(timeout: 10))
+        // A fixture's library opens on Today (spec 002); the first run's screens are audited
+        // in ScreensUITests.
+        XCTAssertTrue(app.tabBars.buttons["Today"].waitForExistence(timeout: 15))
         try app.audit()
 
         let shot = XCTAttachment(screenshot: app.screenshot())

@@ -11,8 +11,13 @@ struct RootView: View {
                 ProgressView()
                     .accessibilityLabel("Opening your plants")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-            case .firstLaunch:
-                FirstLaunchView()
+            case .firstRun:
+                FirstRunView()
+            case .hemisphereOnly:
+                HemisphereStep(confirm: { hemisphere in
+                    await model.chooseHemisphere(hemisphere)
+                    return nil
+                })
             case .ready:
                 MainTabs()
             case .failed(let error):

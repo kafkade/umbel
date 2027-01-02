@@ -140,3 +140,28 @@ fn fixtures_load_only_into_an_empty_library() {
     assert_eq!(Fixture::parse("today-mixed"), Some(Fixture::TodayMixed));
     assert_eq!(Fixture::parse("everything"), None);
 }
+
+/// A fixture library opens on Today: the hemisphere is chosen and the first run is done
+/// (spec 002 tasks T005; data-model.md "Fixtures").
+#[test]
+fn fixtures_have_finished_their_first_run() {
+    for fixture in [
+        Fixture::TodayMixed,
+        Fixture::CareDue,
+        Fixture::TwentyPlants,
+        Fixture::TwoHundredPlants,
+    ] {
+        let (_dir, library) = load(fixture);
+        assert_eq!(
+            library.setting(SettingKey::Hemisphere).unwrap().as_deref(),
+            Some("north"),
+            "{fixture:?}"
+        );
+        assert_eq!(
+            library.setting(SettingKey::FirstRun).unwrap().as_deref(),
+            Some("done"),
+            "{fixture:?}"
+        );
+        assert!(library.first_run_finished().unwrap(), "{fixture:?}");
+    }
+}

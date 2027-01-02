@@ -2,11 +2,12 @@
 
 use rusqlite::OptionalExtension;
 use umbel_core::LocalDate;
+use umbel_core::first_run::first_run_finished;
 use umbel_core::model::{
-    Hemisphere, ReminderRequest, SettingKey, reminder_requests, reminder_requests_text,
+    FirstRun, Hemisphere, ReminderRequest, SettingKey, reminder_requests, reminder_requests_text,
 };
 
-use crate::error::Result;
+use crate::error::{Error, Result};
 use crate::library::{Library, Now};
 
 impl Library {
@@ -65,10 +66,55 @@ impl Library {
         self.set_settings(&[(key, value)], now)
     }
 
+    /// Whether the first run is finished (spec 002; data-model.md "When the first run is
+    /// finished").
+    pub fn first_run_finished(&self) -> Result<bool> {
+        let first_run = self
+            .setting(SettingKey::FirstRun)?
+            .and_then(|value| FirstRun::parse(&value));
+        let has_plants: bool =
+            self.conn()
+                .query_row("SELECT EXISTS (SELECT 1 FROM plant)", [], |row| row.get(0))?;
+        Ok(first_run_finished(
+            first_run,
+            self.hemisphere()?.is_some(),
+            has_plants,
+        ))
+    }
+
+    /// The hemisphere confirmed in the first run: saved with `first_run = started` in one
+    /// transaction, or alone once the first run is done.
+    pub fn choose_first_run_hemisphere(&mut self, hemisphere: Hemisphere, now: &Now) -> Result<()> {
+        if self.setting(SettingKey::FirstRun)?.as_deref() == Some(FirstRun::Done.as_str()) {
+            return self.set_setting(SettingKey::Hemisphere, hemisphere.as_str(), now);
+        }
+        self.set_settings(
+            &[
+                (SettingKey::Hemisphere, hemisphere.as_str()),
+                (SettingKey::FirstRun, FirstRun::Started.as_str()),
+            ],
+            now,
+        )
+    }
+
+    /// Finishes the first run, for good.
+    pub fn finish_first_run(&mut self, now: &Now) -> Result<()> {
+        self.set_setting(SettingKey::FirstRun, FirstRun::Done.as_str(), now)
+    }
+
     /// Sets several settings in one transaction: all of them or none.
     pub fn set_settings(&mut self, values: &[(SettingKey, &str)], now: &Now) -> Result<()> {
         for (key, value) in values {
             key.check(value)?;
+        }
+        // A finished first run never starts again (data-model.md `setting.first_run`).
+        let restarts = values.iter().any(|(key, value)| {
+            *key == SettingKey::FirstRun && *value == FirstRun::Started.as_str()
+        });
+        if restarts
+            && self.setting(SettingKey::FirstRun)?.as_deref() == Some(FirstRun::Done.as_str())
+        {
+            return Err(Error::Invalid("Setting.value"));
         }
         let hlc = self.tick(now);
         self.write(|tx| {

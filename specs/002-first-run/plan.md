@@ -23,8 +23,8 @@ mockups are chosen (R5). No network, no account, no new permission.
 rusqlite with SQLCipher. Nothing new. Foundation's `Locale.current.region` for the
 region setting.
 
-**Storage**: `library.db`, one new setting key (`first_run`); no schema change or
-migration ([data-model.md](data-model.md))
+**Storage**: `library.db`, one new setting key (`first_run`), added to the key check of
+the unreleased migration step 1 ([data-model.md](data-model.md); revised 2027-01-01)
 
 **Testing**: `cargo test` (core and store, Linux and macOS); Swift Testing (UmbelKit,
 app unit tests); XCTest UI tests on the "umbel UI" simulator, with `-AppleLocale` for
@@ -126,10 +126,11 @@ No constitution violations.
 
 ## Data, security, and recovery design *(mandatory)*
 
-- **Migrations and compatibility**: no schema or format change; one new setting key.
-  Libraries made before this feature have a hemisphere and no `first_run`, so they count
-  as finished and never see the first run. Older builds ignore the key. The data schema
-  version doesn't change.
+- **Migrations and compatibility**: one new setting key; the `setting` table's key check
+  in the unreleased migration step 1 gains `first_run` and its fingerprint is updated,
+  so the schema version stays 1 (revised 2027-01-01). Libraries made before this feature
+  have a hemisphere and no `first_run`, so they count as finished and never see the first
+  run.
 - **Failure and interruption handling**: the hemisphere and `first_run = started` are
   one transaction; a failed write leaves neither and keeps the person on the step. A
   failed first plant leaves `first_run` unfinished and the person on the add-plant step
@@ -148,30 +149,30 @@ No constitution violations.
 
 | Criterion | Command or procedure | Result | Evidence |
 | --- | --- | --- | --- |
-| FR-001 | `FirstRunUITests` (new library shows it; fixture library doesn't); core `first_run_finished` tests | Pending | |
-| FR-002 | Review of the chosen welcome against the mockups; `FirstRunUITests` checks the welcome's elements | Pending | |
-| FR-003 | Review of the privacy sentence against PRODUCT.md and 1.0's scope now; against the privacy notice (#27) when it exists (Blocked until then) | Pending | |
-| FR-004 | Review: no account or personal fields; `scripts/check-no-network.sh`; `FirstRunUITests` paths | Pending | |
-| FR-005 | `FirstRunUITests`: the add-plant step after the welcome and the hemisphere | Pending | |
-| FR-006 | Core `regions` tests; store `choose_first_run_hemisphere` test; `FirstRunUITests` with `-AppleLocale`; store test: only known setting keys, no region stored (T005) | Pending | |
-| FR-007 | `FirstRunUITests` library-kind and name-only paths use spec 001's search and form | Pending | |
-| FR-008 | `FirstRunUITests`: after Add, Today shows the plant and the first run is finished | Pending | |
-| FR-009 | `FirstRunUITests` "Not now": Today's empty state; not shown after relaunch | Pending | |
-| FR-010 | `FirstRunUITests`: no sample offered; a new library has no plants until one is added | Pending | |
-| FR-011 | Core `first_run_finished` tests; `FirstRunUITests` relaunch after deleting the only plant | Pending | |
-| FR-012 | `FirstRunUITests`: no notification prompt on any path (permission starts unasked) | Pending | |
-| FR-013 | Review: no reminder step; `ReminderUITests.testNoPromptUntilOn` still passes | Pending | |
-| FR-014 | `FirstRunUITests`: no camera or photo prompt unless a photo is chosen | Pending | |
-| FR-015 | `ScreensUITests` first-run screens in light, dark and AX5 with `app.audit()`; Reduce Motion review | Pending | |
-| FR-016 | Review against the mockups: no timers, streaks, badges or urging copy | Pending | |
-| FR-017 | Mockups in `docs/design/` and the maintainer's recorded choice before the screens are built | Pending | |
-| SC-001 | Three people new to umbel, timed on a device (quickstart 6); simulator stand-in `FlowUITests.testFirstPlantFromTheLibrary` | Pending | |
-| SC-002 | A tester who uses VoiceOver daily, timed on a device (quickstart 6) | Pending | |
-| SC-003 | Each tester describes umbel after the welcome (quickstart 6) | Pending | |
-| SC-004 | `FirstRunUITests` every path; `scripts/check-no-network.sh` | Pending | |
-| SC-005 | `ScreensUITests` and `app.audit()` at AX5, light and dark | Pending | |
-| SC-006 | Core `first_run_finished` tests; `FirstRunUITests` relaunches; fixture libraries open on Today | Pending | |
-| SC-007 | `FirstRunUITests` with `-AppleLocale en_US`, `en_AU`, `es_EC`, `en_001`; core `regions` tests | Pending | |
+| FR-001 | `FirstRunUITests` (new library shows it; fixture library doesn't); core `first_run_finished` tests | Pass | `FirstRunUITests` (a new library opens on the welcome; `testAnExistingLibraryOpensOnToday`); core `first_run` tests ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-002 | Review of the chosen welcome against the mockups; `FirstRunUITests` checks the welcome's elements | Pass | Welcome as chosen (docs/design/README.md "First run"); `FirstRunUITests` finds the privacy sentence; `docs/design/screens/*-first-run-welcome.webp` ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-003 | Review of the privacy sentence against PRODUCT.md and 1.0's scope now; against the privacy notice (#27) when it exists (Blocked until then) | Partial | Checked against PRODUCT.md and 1.0's scope (the sentence holds with backups and sync); the privacy notice (#27) doesn't exist yet: Blocked until then ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-004 | Review: no account or personal fields; `scripts/check-no-network.sh`; `FirstRunUITests` paths | Pass | No account or personal fields (review); `scripts/check-no-network.sh` passed; every `FirstRunUITests` path ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-005 | `FirstRunUITests`: the add-plant step after the welcome and the hemisphere | Pass | `FirstRunUITests`: the add-plant step after the welcome and the hemisphere ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-006 | Core `regions` tests; store `choose_first_run_hemisphere` test; `FirstRunUITests` with `-AppleLocale`; store test: only known setting keys, no region stored (T005) | Pass | Core `regions` tests (249 codes); store `choose_first_run_hemisphere` and known-keys tests; `FirstRunUITests.testTheRegionSuggestsAHemisphere` (`en_AU`, `en_US`, `es_EC`, `en_001`) and `testClosingPartwayKeepsTheChoice` ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-007 | `FirstRunUITests` library-kind and name-only paths use spec 001's search and form | Pass | `FirstRunUITests` library-kind and name-only paths through spec 001's search and form ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-008 | `FirstRunUITests`: after Add, Today shows the plant and the first run is finished | Pass | `FirstRunUITests.testFirstPlantFromTheLibraryLandsOnToday` ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-009 | `FirstRunUITests` "Not now": Today's empty state; not shown after relaunch | Pass | `FirstRunUITests.testNotNowLandsOnTodayForGood` ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-010 | `FirstRunUITests`: no sample offered; a new library has no plants until one is added | Pass | No sample offered (review); `FirstRunUITests` paths ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-011 | Core `first_run_finished` tests; `FirstRunUITests` relaunch after deleting the only plant | Pass | Core `first_run` tests; `FirstRunUITests.testDeletingEveryPlantDoesNotBringItBack` ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-012 | `FirstRunUITests`: no notification prompt on any path (permission starts unasked) | Pass | `FirstRunUITests`: no system prompt on any step of any path (permission starts unasked) ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-013 | Review: no reminder step; `ReminderUITests.testNoPromptUntilOn` still passes | Pass | `FirstRunUITests`: nothing about reminders on any step; `ReminderUITests.testNoPromptUntilOn` passed in the full run ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-014 | `FirstRunUITests`: no camera or photo prompt unless a photo is chosen | Pass | `FirstRunUITests`: no camera or photo prompt unless a photo is chosen ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-015 | `ScreensUITests` first-run screens in light, dark and AX5 with `app.audit()`; Reduce Motion review | Partial | `ScreensUITests` first-run screens in light, dark and AX5 pass `app.audit()`; titles are headers with VoiceOver focus and steps cross-fade with Reduce Motion (review); manual VoiceOver Blocked until the device runs ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-016 | Review against the mockups: no timers, streaks, badges or urging copy | Pass | Review against the chosen mockups: nothing timed, no streaks, badges or urging copy ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| FR-017 | Mockups in `docs/design/` and the maintainer's recorded choice before the screens are built | Pass | Mockups chosen by the maintainer before the screens were built (docs/design/README.md "First run", 2027-01-01) ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| SC-001 | Three people new to umbel, timed on a device (quickstart 6); simulator stand-in `FlowUITests.testFirstPlantFromTheLibrary` | Blocked | People on a device (quickstart 6). Simulator stand-in `FlowUITests.testFirstPlantFromTheLibrary`: 11.0 s, 6 steps, automated ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| SC-002 | A tester who uses VoiceOver daily, timed on a device (quickstart 6) | Blocked | A tester who uses VoiceOver daily, on a device (quickstart 6) ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| SC-003 | Each tester describes umbel after the welcome (quickstart 6) | Blocked | Testers describe umbel after the welcome (quickstart 6) ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| SC-004 | `FirstRunUITests` every path; `scripts/check-no-network.sh` | Pass | `FirstRunUITests` every path; `scripts/check-no-network.sh` passed ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| SC-005 | `ScreensUITests` and `app.audit()` at AX5, light and dark | Pass | `ScreensUITests` (light, dark, AX5) with `app.audit()`: full UI run, 50 passed, 2 skipped by design ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| SC-006 | Core `first_run_finished` tests; `FirstRunUITests` relaunches; fixture libraries open on Today | Pass | Core `first_run` tests; `FirstRunUITests` relaunches; fixture libraries open on Today (store `fixtures` test) ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
+| SC-007 | `FirstRunUITests` with `-AppleLocale en_US`, `en_AU`, `es_EC`, `en_001`; core `regions` tests | Pass | `FirstRunUITests.testTheRegionSuggestsAHemisphere`; core `regions` tests ("umbel UI" simulator (iPhone 17 Pro), iOS 26.5, Debug build, 2027-01-01) |
 
 ## Revisions
 
@@ -187,8 +188,17 @@ No constitution violations.
 - The hemisphere-only state stays, as a defensive case (research R4).
 - Spec amended: FR-001's wording, and the 90% rule in Assumptions.
 
+### 2027-01-01: during implementation (approved by the maintainer)
+
+- The `setting` table checks its keys in migration step 1, so `first_run` needs a schema
+  change after all: step 1 is unreleased, so `first_run` is added to its check in place
+  and its fingerprint updated; the schema version stays 1 (research R1, data-model.md).
+- The region table places three more codes Natural Earth folds into other countries by
+  hand, all south of the equator: `CC`, `CX` and `TK` (research R3).
+
 ## Approval
 
 | Date | Gate | Decision |
 | --- | --- | --- |
 | 2027-01-01 | Plan | Approved by the maintainer as written (research R1–R6, the data model and both contracts). Tasks may be generated; implementation isn't authorized yet. |
+| 2027-01-01 | Implementation | Authorized by the maintainer (`/speckit-implement`). Screens wait for the chosen mockups (tasks T002). |

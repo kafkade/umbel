@@ -12,7 +12,10 @@ else was considered. Nothing here was left unresolved.
   finished is computed by `umbel-core` from that value, whether a hemisphere is chosen
   and whether the library has any plant (see [data-model.md](data-model.md)).
 - **Rationale**: settings are already one row per key (spec 001 data-model "setting"),
-  so a new key needs no schema migration and no format version change. Keeping it in
+  so a new key needs only the `setting` table's key check widened. (Revised during
+  implementation: that check is in migration step 1, which is unreleased, so
+  `first_run` is added to it in place and its fingerprint updated; the schema version
+  stays 1. Decided by the maintainer on 2027-01-01.) Keeping it in
   the library, not in the app's preferences, means a restored or synced library never
   shows the first run again (spec FR-011, the edge case "an existing library"). A
   library from before this feature has a hemisphere and no `first_run`, so it counts as
@@ -71,7 +74,7 @@ else was considered. Nothing here was left unresolved.
   below. Near the line but decided: Brazil (7% north) is southern; Somalia (95% north) is
   northern. Natural Earth folds some territories into their country (for example
   France's Réunion and Mayotte); ISO codes without their own feature are placed by hand
-  from where they are (`RE`, `YT`, `BV` southern; `GF`, `GP`, `MQ` northern) and listed
+  from where they are (`RE`, `YT`, `BV`, `CC`, `CX`, `TK` southern; `GF`, `GP`, `MQ` northern) and listed
   in the table with that note.
 - **Rationale**: one tap for most people, correct in the southern hemisphere by default
   (spec D1), and honest where a country is split: nothing is preselected and the person

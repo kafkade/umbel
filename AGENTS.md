@@ -276,7 +276,11 @@ builds.
 - Debug builds take launch arguments for tests: `-umbel-fresh` (a new, empty library),
   `-umbel-fixture today-mixed|care-due|twenty-plants|two-hundred-plants`,
   `-umbel-today YYYY-MM-DD` (the fixture's day), `-umbel-simulate needs-repair|damaged|locked`,
-  `-umbel-appearance dark`, and `-umbel-skip-permission`.
+  `-umbel-appearance dark`, and `-umbel-skip-permission`. A fixture's library has its
+  hemisphere (north) and a finished first run, so it opens on Today;
+  `XCUIApplication.umbel()` walks a new library's first run (Get started, Northern,
+  "Not now"). Set the device's region for the first run's suggestion with the system's
+  own `-AppleLocale en_AU` (or `en_US`, `es_EC`, `en_001`).
 - The simulator doesn't apply `XCUIDevice.shared.appearance` to the app: use
   `XCUIApplication.umbel(dark: true)`, which passes `-umbel-appearance dark`, and check
   the screenshot.
